@@ -1,0 +1,57 @@
+{
+  "_tag": {
+    "type": "UGCPlayerEntity"
+  },
+  "_entityId": "xLTjEgPq",
+  "children": [],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "gender": 0,
+  "avatarRef": {
+    "fileId": "5hvwgi4eyai-m86r4n8s-g4kq7hfea7r",
+    "filePath": "Assets\\_Prefabs\\Shark\\fish-shark-hammerhead.prefab",
+    "_tag": {
+      "type": "GFileRefer"
+    },
+    "fileType": "prefab"
+  },
+  "disableOtherAnimation": true,
+  "scale": 1.5,
+  "_preAnimClip": null,
+  "playerActionMap": {
+    "Stand_Idle@Fist": {
+      "fileId": "xmotyly3wu-m85tgy72-1qurq80bnlv-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-shark-hammerhead.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    },
+    "Run_F@Fist": {
+      "fileId": "xmotyly3wu-m85tgy72-1qurq80bnlv-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-shark-hammerhead.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    },
+    "Dash_Run_F@Fist": {
+      "fileId": "xmotyly3wu-m85tgy72-1qurq80bnlv-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-shark-hammerhead.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    }
+  }
+}
+//"{FE:{"v":"1.12.3513000","c":{"FF":4701},"s":100}

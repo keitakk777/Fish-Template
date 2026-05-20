@@ -1,0 +1,37 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "e",
+        "id": "c!~Km8^JVXSA0p566S$k",
+        "x": -47,
+        "y": 27,
+        "extraState": {
+          "X": 366,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnPlayerReconnect",
+          "OT": "Player"
+        },
+        "fields": {
+          "P1": {
+            "name": "Player",
+            "type": "Player"
+          }
+        }
+      }
+    ]
+  },
+  "graphData": {
+    "ownerType": "Entity",
+    "componentTypes": "Player",
+    "isStatic": false,
+    "platform": 2
+  }
+}
+//"{FE:{"v":"1.15.3997714","c":{"FF":5001},"s":100}

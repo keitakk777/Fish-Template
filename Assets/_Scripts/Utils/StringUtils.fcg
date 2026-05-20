@@ -1,0 +1,84 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "Convert.fcc" as Convert
+import NumberUtils from "EditorGenLib.fcc"
+import "Strings.fcc" as Strings
+
+[platform_client]
+static graph StringUtils {
+
+    func ZeroPadding(value int) string {
+        if(value < 10) {
+            return "00" + ToString(value)
+        } else if (value < 100) {
+            return "0" + ToString(value)
+        } else {
+            return ToString(value)
+        }
+    }
+
+    func GetFishNameKey(fishID string) string {
+        return LocString{"FISH_NAME_" + fishID, {} }
+    }
+
+    func GetFishPassiveKey(fishID string) string {
+        return LocString{"PASSIVE_" + fishID, {} }
+    }
+
+    func GetFishID(index int) string {
+        return "F" + ZeroPadding(index)
+    }
+
+    func GetEffectID(index int) string {
+        return "E" + ZeroPadding(index)
+    }
+
+    func GetEffectNameKey(effectID string) string {
+        return LocString{"EFFECT_NAME_" + effectID, {} }
+    }
+
+    func GetFishNumber(fishID string) int {
+        StringToInt(Split(fishID, "F")[1], out var number, out var success)
+        if(!success) {
+            return 0
+        }
+        return number
+    }
+
+    func GetEffectNumber(effectID string) int {
+        StringToInt(Split(effectID, "E")[1], out var number, out var success)
+        if(!success) {
+            return 0
+        }
+        return number
+    }
+
+    func ToDecimalFormat(value int) string {
+        var decimalStr string = NumberUtils.ToDecimalNumber(value)
+        return Split(decimalStr, ".")[0] as string
+    }
+
+    func ConvertSecondsToTime(totalSeconds int) string {
+        var minutes int = totalSeconds / 60
+        var seconds int = totalSeconds % 60
+
+        var minutesStr string
+        var secondsStr string
+
+        if(minutes < 10){
+            minutesStr = "0" + ToString(minutes)
+        } else {
+            minutesStr = ToString(minutes)
+        }
+
+        if(seconds < 10){
+            secondsStr = "0" + ToString(seconds)
+        } else {
+            secondsStr = ToString(seconds)
+        }
+
+        var timeStr string = minutesStr + ":" + secondsStr
+        return timeStr
+    }
+}

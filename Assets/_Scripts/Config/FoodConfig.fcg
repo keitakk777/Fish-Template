@@ -1,0 +1,32 @@
+import "Math.fcc" as Math
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "List.fcc" as List
+
+[platform_client]
+static graph FoodConfig {
+
+    FoodIDs List<PrefabID>
+
+    event OnAwake() {
+        FoodIDs = List<PrefabID>{
+            Res.Prefab[EResKeyPrefab.Hamburger] ,
+            Res.Prefab[EResKeyPrefab.Bakery] ,
+            Res.Prefab[EResKeyPrefab.Corn],
+            Res.Prefab[EResKeyPrefab.Takoyaki],
+            Res.Prefab[EResKeyPrefab.Taco],
+            Res.Prefab[EResKeyPrefab.Pizza],
+            Res.Prefab[EResKeyPrefab.Pasta],
+            Res.Prefab[EResKeyPrefab.Donut],
+            Res.Prefab[EResKeyPrefab.Dumplings],
+            Res.Prefab[EResKeyPrefab.Hotdog],
+            Res.Prefab[EResKeyPrefab.Onigiri],
+            Res.Prefab[EResKeyPrefab.Waffles],
+        }
+    }
+
+    func GetRandomFoodID() PrefabID {
+        return FoodIDs[Math.RandomInt(0, List.Length(FoodIDs))]
+    }
+}

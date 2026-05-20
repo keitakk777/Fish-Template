@@ -1,0 +1,37 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Workflow.fcc" as Workflow
+import "../Global/ScoreManager.fcg" as ScoreManager
+import "Convert.fcc" as Convert
+import "Map.fcc" as Map
+import "Player.fcc" as Player
+
+[platform_server]
+graph PlayerMatchScore {
+    isLooping bool = false
+    loopCount int = 0
+
+    event OnRoundStart(roundIndex int) {
+        isLooping = true
+        while(isLooping) {
+            WaitForMillisecond(1000)
+            loopCount += 1
+
+            if(loopCount % 10 == 0) {
+                DispatchEventToEntity(OnRequestSyncScore, thisEntity<Player>, PlatformType.Client, List<object>{})
+            }
+
+            if(loopCount > 3 && loopCount % 10 == 3) {
+                var scoreMap Map<entity<Player>, int> = globalEntity<ScoreManager>.GetPlayerScores()
+                // LogInfo("Score Map Entities count: " + Map.Length(scoreMap))
+                DispatchEventToEntity(OnUpdateMatchRanking, thisEntity<Player>, PlatformType.Client, List<object>{scoreMap})
+            }
+        }
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(phase<Phase>.Index == PhaseEnum.End) {
+            isLooping = false
+        }
+    }
+}

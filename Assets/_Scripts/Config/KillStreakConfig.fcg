@@ -1,0 +1,41 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+
+[platform_client]
+static graph KillStreakConfig {
+
+    StreakContent Map<int, string> = Map<int, string>{
+        2 : LocString{"TXT_DOUBLE_KIL", {} },
+        3 : LocString{"TXT_TRIPLE_KIL", {} },
+        4 : LocString{"TXT_QUADRA_KIL", {} },
+        5 : LocString{"TXT_RAMPAGE", {} },
+        6 : LocString{"TXT_DOMINATING", {} },
+        7 : LocString{"TXT_UNSTOPPABLE", {} },
+    }
+
+    func GetStreakContent(streak int) string {
+        if(streak <=7) {
+            return StreakContent[streak]
+        } else {
+            return LocString{"TXT_UNSTOPPABLE", {} }
+        }
+    }
+
+    StreakSound Map<int, PlayerSFXType> = Map<int, PlayerSFXType>{
+        2 : PlayerSFXType.DoubleKill,
+        3 : PlayerSFXType.TripleKill,
+        4 : PlayerSFXType.QuadraKill,
+        5 : PlayerSFXType.Rampage,
+        6 : PlayerSFXType.Dominating,
+        7 : PlayerSFXType.Unstoppable,
+    }
+
+    func GetStreakSound(streak int) PlayerSFXType {
+        if(streak <=7) {
+            return StreakSound[streak]
+        } else {
+            return PlayerSFXType.Unstoppable
+        }
+    }
+
+}

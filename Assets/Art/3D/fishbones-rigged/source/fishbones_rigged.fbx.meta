@@ -1,0 +1,101 @@
+{
+  "fileId": "uruz6htzcy-m98dqmo6-3svxcmqm9t6",
+  "globalscale": 1,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "FishBones.~@FFSKIN",
+        "MeshName": "FishBones",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      }
+    ],
+    "BoneInfos": [
+      {
+        "Name": "fishbones_rigged.sk",
+        "BoneNodes": [
+          {
+            "ChildBones": [],
+            "BoneName": "FishBones"
+          },
+          {
+            "ChildBones": [
+              {
+                "ChildBones": [
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [],
+                                "BoneName": "fish_5"
+                              }
+                            ],
+                            "BoneName": "fish_4"
+                          }
+                        ],
+                        "BoneName": "fish_3"
+                      }
+                    ],
+                    "BoneName": "fish_2"
+                  }
+                ],
+                "BoneName": "fish_1"
+              }
+            ],
+            "BoneName": "fish_head"
+          }
+        ],
+        "OrgExtName": ".sk"
+      }
+    ],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "fishbones_rigged",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "01 - Default"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "FishBones",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              -1,
+              797.64,
+              5.78319,
+              2,
+              301.05
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "enabletangent": false
+}

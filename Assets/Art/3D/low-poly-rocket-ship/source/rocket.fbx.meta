@@ -1,0 +1,96 @@
+{
+  "fileId": "4ab3b8mc4rq-mg6e8a3u-i158c8ormze",
+  "globalscale": 1,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Sphere.~@FFFUB",
+        "MeshName": "Sphere",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Torus.001.~@FFFUB",
+        "MeshName": "Torus.001",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "rocket",
+      "ImportSucceeded": true,
+      "MaterialCount": 2,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Textire Atlas"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Material.001"
+        }
+      ],
+      "MeshCount": 2,
+      "MeshDetail": [
+        {
+          "MeshName": "Sphere",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        },
+        {
+          "MeshName": "Torus.001",
+          "MaterialIndex": [
+            1
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              1.08087,
+              -0.688295
+            ],
+            "Rotation": [
+              12,
+              0,
+              0
+            ],
+            "Scale": [
+              20.503,
+              20.2721,
+              14.558
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "4ab3b8mc4rq-mg6e8a3u-i158c8ormze-Sphere.~@FFFUB": 0,
+    "4ab3b8mc4rq-mg6e8a3u-i158c8ormze-Torus.001.~@FFFUB": 0
+  },
+  "enabletangent": false
+}

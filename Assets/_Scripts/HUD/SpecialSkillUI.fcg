@@ -1,0 +1,64 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as Hud
+import "./PlayerSpecialSkillUI.fcg" as PlayerSpecialSkillUI
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+import "../Player/PlayerController.fcg" as PlayerController
+import "../Player/PlayerEnergy.fcg" as PlayerEnergy
+import "./DefaultUI.fcg" as DefaultUI
+[platform_client]
+graph SpecialSkillUI {
+    event OnButtonClicked(player entity<Player>, button entity<UIWidgetButton>) {
+        if(player<PlayerSpecialSkillUI>.GetIsBlock()) {
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+            player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_BLOCKING", {} })
+            return
+        }
+
+        if(button == player<PlayerSpecialSkillUI>.GetWidget(EResKeySpecialSkill.MineBtn)) {
+            if(player<PlayerSpecialSkillUI>.GetIsMineCooldown()) {
+                player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+                player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_SKILL_CD", {} })
+                return
+            }
+
+            if(player<PlayerEnergy>.GetEnergy() < player<PlayerController>.mineCost) {
+                player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+                player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_OUT_ENERGY", {} })
+                return
+            }
+
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.MineLanding)
+            player<PlayerEnergy>.ConsumeEnergy(player<PlayerController>.mineCost)
+
+            DispatchEventToEntity(OnCreateNavalMine, GetLocalPlayer(), PlatformType.Server, List<object>{player})
+
+            DispatchEventToEntity(OnMineSkillCD, player<Player>, PlatformType.Client, List<object>{})
+            DispatchEventToEntity(OnStartChargeEnergy, player<Player>, PlatformType.Client, List<object>{})
+            return
+        } 
+
+        if(button == player<PlayerSpecialSkillUI>.GetWidget(EResKeySpecialSkill.RocketBtn)) {
+            if(player<PlayerSpecialSkillUI>.GetIsRocketCooldown()) {
+                player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+                player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_SKILL_CD", {} })
+                return
+            }
+
+            if(player<PlayerEnergy>.GetEnergy() < player<PlayerController>.rocketCost) {
+                player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+                player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_OUT_ENERGY", {} })
+                return
+            }
+
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.RocketStart)
+            player<PlayerEnergy>.ConsumeEnergy(player<PlayerController>.rocketCost)
+
+            DispatchEventToEntity(OnCreateRocket, player<Player>, PlatformType.Server, List<object>{player})
+            
+            DispatchEventToEntity(OnRocketSkillCD, player<Player>, PlatformType.Client, List<object>{})
+            DispatchEventToEntity(OnStartChargeEnergy, player<Player>, PlatformType.Client, List<object>{})
+            return
+        }
+    }
+}

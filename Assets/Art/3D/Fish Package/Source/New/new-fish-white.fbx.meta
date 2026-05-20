@@ -1,0 +1,128 @@
+{
+  "fileId": "5b44t4l82yk-m99byahq-linogkvbk6n",
+  "globalscale": 10,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "fish.-white.~@FFSKIN",
+        "MeshName": "fish.-white",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      }
+    ],
+    "BoneInfos": [
+      {
+        "Name": "new-fish-white.sk",
+        "BoneNodes": [
+          {
+            "ChildBones": [
+              {
+                "ChildBones": [
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [
+                                      {
+                                        "ChildBones": [],
+                                        "BoneName": "Bone.004_end_end"
+                                      }
+                                    ],
+                                    "BoneName": "Bone.004_end"
+                                  }
+                                ],
+                                "BoneName": "Bone.004"
+                              }
+                            ],
+                            "BoneName": "Bone.003"
+                          }
+                        ],
+                        "BoneName": "Bone.002"
+                      }
+                    ],
+                    "BoneName": "Bone.001"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [],
+                                "BoneName": "Bone.006_end_end"
+                              }
+                            ],
+                            "BoneName": "Bone.006_end"
+                          }
+                        ],
+                        "BoneName": "Bone.006"
+                      }
+                    ],
+                    "BoneName": "Bone.005"
+                  }
+                ],
+                "BoneName": "Bone"
+              }
+            ],
+            "BoneName": "fish-white"
+          },
+          {
+            "ChildBones": [],
+            "BoneName": "fish.-white"
+          }
+        ],
+        "OrgExtName": ".sk"
+      }
+    ],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "new-fish-white",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "ocean-opaque.006"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "fish.-white",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              -9.59233e-15,
+              -7.44979e-10,
+              1.86264e-8
+            ],
+            "Rotation": [
+              -90,
+              4.47618e-12,
+              -4.52368e-12
+            ],
+            "Scale": [
+              150,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "enabletangent": false
+}

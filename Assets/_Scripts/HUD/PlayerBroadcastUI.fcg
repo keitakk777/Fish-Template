@@ -1,0 +1,107 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "Hud.fcc" as Hud
+import "Workflow.fcc" as Workflow
+import "../Utils/TweenCurve.fcg" as TweenCurve
+import "Playable.fcc" as Playable
+
+[platform_client]
+graph PlayerBroadcastUI {
+
+    broadcastUI entity<CustomUI>
+    broadcastItem entity<UIWidget>
+    broadcastTxt entity<UIWidget>
+
+    broadcastTween entity<Tween>
+    duration int = 3
+    isShowing bool = false
+    
+    event OnRoundStart(roundIndex int) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        CreateBroadcastUI()
+    }
+
+    event OnBeRevived() {
+        if(globalEntity<Global>.CurrentPhaseIndex == PhaseEnum.Result) {
+            isShowing = false
+            DeleteBroadcastUI()
+        }
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Result || phase<Phase>.Index == PhaseEnum.End) {
+            isShowing = false
+            DeleteBroadcastUI()
+        }
+    }
+
+    event OnShowBroadcastUI(playerName string, targetName string) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        duration = 3
+        isShowing = true
+
+        broadcastTxt<UIWidgetLabel>.Content = playerName + LocString{"TXT_KILLS_BROADCAST", {} } + targetName
+        broadcastItem<UIWidget>.Active = true
+        Reset(broadcastTween)
+        Play(broadcastTween, true)
+
+        while(isShowing && duration > 0) {
+            WaitForMillisecond(1000)
+            duration -= 1
+        }
+
+        isShowing = false
+        Pause(broadcastTween)
+        broadcastItem<UIWidget>.Active = false
+    }
+
+    func CreateBroadcastUI() {
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.Broadcast])
+        broadcastUI = _hud<CustomUI>
+        broadcastUI<CustomUI>.IsVisible = true
+        broadcastUI<CustomUI>.Depth = UILayer.Wallet
+
+        broadcastItem = GetWidget(EResKeyBroadcast.BroadcastItem)
+        broadcastItem<UIWidget>.Active = false
+
+        broadcastTxt = GetWidget(EResKeyBroadcast.BroadcastTxt)
+        CreateBroadcastTween()
+    }
+
+    func DeleteBroadcastUI() {
+        if(broadcastUI != nil) {
+            DestroyCustomUI(broadcastUI)
+            broadcastUI = nil
+        }
+    }
+
+    func GetWidget(key EResKeyBroadcast) entity<UIWidget>{
+        return GetWidgetFromCustomUI(thisEntity<Player>, broadcastUI, Res.Broadcast[key])
+    }
+
+    func CreateBroadcastTween() {
+        CreateTween(
+            broadcastItem,
+            UIWidget.AnchorPosition,
+            broadcastItem<UIWidget>.AnchorPosition,
+            broadcastItem<UIWidget>.AnchorPosition + Vector3{0, 50, 0},
+            TweenStyle.Once,
+            TweenCurve.LinearCurve,
+            500,
+            out var _tween,
+            false,
+        )
+        broadcastTween = _tween<Tween>
+    }
+}

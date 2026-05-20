@@ -1,0 +1,32 @@
+import "Workflow.fcc" as Workflow
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "CSVData.fcc" as CSVData
+import Res from "EditorGenLib.fcc"
+import "../Utils/StringUtils.fcg" as StringUtils
+
+import "../Player/PlayerModel.fcg" as PlayerModel
+import "../Player/PlayerController.fcg" as PlayerController
+
+[platform_client]
+graph FishConfigReader {
+    event OnRoundStart(roundIndex int) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        var fishID string = thisEntity<PlayerModel>.GetCurrentFishID()
+        var data List<int> = ReadFishData(fishID)
+        thisEntity<PlayerController>.SetPlayerConfig(data)
+        
+        DispatchEventToEntity(OnSetPlayerConfig, thisEntity<Player>, PlatformType.Client, List<object>{})
+    }
+
+    func ReadFishData(fishID string) List<int> {
+        var data List<int> = List<int>{}
+        var csvData List<object> = ReadCSVRow(Res.CSV[EResKeyCSV.FishConfig], StringUtils.GetFishNumber(fishID) + 1)
+        data = csvData as List<int>
+        return data
+    }
+
+}

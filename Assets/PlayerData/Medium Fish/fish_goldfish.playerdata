@@ -1,0 +1,57 @@
+{
+  "_tag": {
+    "type": "UGCPlayerEntity"
+  },
+  "_entityId": "hqG97zQH",
+  "children": [],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "gender": 0,
+  "avatarRef": {
+    "fileId": "pmk60edag1s-m86r339v-ppz4p24nye",
+    "filePath": "Assets\\_Prefabs\\Medium Fish\\fish-goldfish.prefab",
+    "_tag": {
+      "type": "GFileRefer"
+    },
+    "fileType": "prefab"
+  },
+  "disableOtherAnimation": true,
+  "scale": 1.5,
+  "_preAnimClip": null,
+  "playerActionMap": {
+    "Stand_Idle@Fist": {
+      "fileId": "gksb02mvese-m85tgwlz-y5uekvy58g-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-goldfish.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    },
+    "Run_F@Fist": {
+      "fileId": "gksb02mvese-m85tgwlz-y5uekvy58g-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-goldfish.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    },
+    "Dash_Run_F@Fist": {
+      "fileId": "gksb02mvese-m85tgwlz-y5uekvy58g-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-goldfish.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    }
+  }
+}
+//"{FE:{"v":"1.12.3513000","c":{"FF":4701},"s":100}

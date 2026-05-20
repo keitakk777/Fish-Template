@@ -1,0 +1,22 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "LevelObject.fcc" as LevelObject
+import "Playable.fcc" as Playable
+import "Math.fcc" as Math
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+import "../Player/PlayerRocketSkill.fcg" as PlayerRocketSkill
+
+[platform_client]
+graph Rocket {
+    event OnPlayerEnter(player entity<Player>) {
+        var owner = thisEntity<WaterRocket>.Owner<Player>
+        if(owner == player) {
+            return
+        }
+
+        player<PlayerSFX>.PlaySFX(PlayerSFXType.MineExplosion)
+        owner<PlayerRocketSkill>.DestroyRocket()
+
+        DispatchEventToEntity(OnRocketAttack, owner, PlatformType.Server, List<object>{owner, player})
+    }
+}

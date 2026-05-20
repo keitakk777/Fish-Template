@@ -1,0 +1,167 @@
+import "Playable.fcc" as Playable
+import "Workflow.fcc" as Workflow
+import "Hud.fcc" as Hud
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "../Utils/TweenCurve.fcg" as TweenCurve
+import "Combat.fcc" as Combat
+import "Player.fcc" as Player
+import "./PlayerEnergyUI.fcg" as PlayerEnergyUI
+import "../Player/PlayerController.fcg" as PlayerController
+import "../Player/PlayerScore.fcg" as PlayerScore
+
+[platform_client]
+graph PlayerSkillUI {
+    skillUI entity<CustomUI>
+    dashBtn entity<UIWidget>
+    cooldown entity<UIWidget>
+
+    isCooldown bool = false
+    duration int = 5000
+
+    cooldownTween entity<Tween>
+    skill entity<UIWidget>
+
+    isBlock bool = false
+    block entity<UIWidget>
+    blockDuration int = 5
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Selection) {
+            CreateSkillUI()
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Result) {
+            DeleteSkillUI()
+        }
+    }
+    
+    event OnRecreateUI() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(skillUI == nil) {
+            CreateSkillUI()
+        }
+    }
+
+    event OnSetPlayerConfig() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        duration = thisEntity<PlayerController>.dashDuration * 1000
+
+        if(skillUI == nil) {
+            CreateSkillUI()
+        }
+    }
+
+    event OnPlayerSpeedUp() {
+        isCooldown = true
+        cooldown<UIWidget>.Active = true
+
+        PlayCooldownTween()
+        WaitForMillisecond(duration)
+   
+        cooldown<UIWidget>.Active = false
+        isCooldown = false
+    }
+
+    event OnBeDead() {
+        ToggleSkillUI(false)
+    }
+
+    event OnBeRevived() {
+        if(globalEntity<Global>.CurrentPhaseIndex == PhaseEnum.Result) {
+            return
+        }
+
+        ToggleSkillUI(true)
+    }
+
+    event OnBlockDash() {
+        blockDuration = 5
+        if(isBlock) {
+            return
+        }
+        isBlock = true
+        block<UIWidget>.Active = true
+
+        while(isBlock && blockDuration > 0) {
+            WaitForMillisecond(1000)
+            blockDuration -= 1
+        }
+
+        isBlock = false
+        block<UIWidget>.Active = false
+    }
+
+    func CreateSkillUI(){
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.Ability])
+        skillUI = _hud<CustomUI>
+        skillUI<CustomUI>.Depth = UILayer.Energy
+        skillUI<CustomUI>.IsVisible = true
+
+        skill = GetWidgetFromCustomUI(thisEntity<Player>, skillUI, Res.Ability[EResKeyAbility.Skill])
+
+        dashBtn = GetWidgetFromCustomUI(thisEntity<Player>, skillUI, Res.Ability[EResKeyAbility.DashBtn])
+        cooldown = GetWidgetFromCustomUI(thisEntity<Player>, skillUI, Res.Ability[EResKeyAbility.Cooldown])
+        cooldown<UIWidget>.Active = false
+
+        block = GetWidgetFromCustomUI(thisEntity<Player>, skillUI, Res.Ability[EResKeyAbility.Block])
+        block<UIWidget>.Active = false
+    }
+
+    func DeleteSkillUI() {
+        if(skillUI != nil) {
+            DestroyCustomUI(skillUI)
+            skillUI = nil
+        }
+    }
+
+    func CreateCooldownTween() {
+        CreateTween(
+            cooldown<UIWidget>,
+            UIWidgetImage.FillAmount,
+            1.0,
+            0.0,
+            TweenStyle.Once,
+            TweenCurve.LinearCurve,
+            duration,
+            out var _tween,
+            false,  
+        )
+        cooldownTween = _tween<Tween>
+    }
+
+    func PlayCooldownTween() {
+        if(cooldownTween == nil) {
+            CreateCooldownTween()
+        }
+        Play(cooldownTween, true)
+    }
+
+
+    func GetIsCooldown() bool {
+        return isCooldown
+    }
+
+    func ToggleSkillUI(isShow bool) {
+        skill<UIWidget>.Active = isShow
+
+        // Reset block
+        block<UIWidget>.Active = false
+        isBlock = false
+    }
+
+    func GetIsBlock() bool {
+        return isBlock
+    }
+}

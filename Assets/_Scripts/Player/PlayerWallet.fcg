@@ -1,0 +1,66 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Workflow.fcc" as Workflow
+import "../HUD/PlayerWalletUI.fcg" as PlayerWalletUI
+import "../HUD/DefaultUI.fcg" as DefaultUI
+import "Math.fcc" as Math
+import "./PlayerModel.fcg" as PlayerModel
+import "./PlayerSFX.fcg" as PlayerSFX
+
+[platform_client]
+graph PlayerWallet {
+    coin int = 0
+
+    earnedCoin int = 0
+
+    event OnReadWalletData(coinData int) {
+        coin = coinData
+        thisEntity<PlayerWalletUI>.UpdateWalletUI(coin)
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        
+        if(phase<Phase>.Index == PhaseEnum.End) {
+            DispatchEventToEntity(OnSyncWalletData, thisEntity, PlatformType.Server, List<object>{coin})
+        }
+    }
+
+    func AddCoin(amount int) {
+        coin = coin + amount
+        thisEntity<PlayerWalletUI>.UpdateWalletUI(coin)
+        thisEntity<DefaultUI>.ShowTextTipUI("+" + amount, #FFBA00, 1000, 40)
+    }
+
+    func SubtractCoin(amount int) {
+        if(coin >= amount) {
+            coin = coin - amount
+            thisEntity<PlayerWalletUI>.UpdateWalletUI(coin)
+        }
+    }
+
+    func GetCoin() int {
+        return coin
+    }
+
+    func AddRandomCoin() {
+        if(thisEntity<PlayerModel>.GetCurrentFishID() != globalEntity<Global>.RandomGoldFish) {
+            return
+        }
+
+        var amount int = RandomInt(10, 21)
+        thisEntity<PlayerSFX>.PlaySFX(PlayerSFXType.Coin)
+        AddCoin(amount)
+        AddEarnedCoin(amount)
+    }
+
+    func AddEarnedCoin(amount int) {
+        earnedCoin = earnedCoin + amount
+    }
+
+    func GetEarnedCoin() int {
+        return earnedCoin
+    }
+}

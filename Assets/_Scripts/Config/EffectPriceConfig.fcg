@@ -1,0 +1,18 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+
+[platform_client]
+static graph EffectPriceConfig {
+
+    EffectPrice Map<string, int> = Map<string, int>{
+        "E001" : 0,
+        "E002" : 200,
+        "E003" : 300,
+        "E004" : 400,
+        "E005" : 500,
+        "E006" : 600,
+        "E007" : 800,
+        "E008" : 1000,
+        "E009" : 1500,
+    }
+}

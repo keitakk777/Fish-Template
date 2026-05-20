@@ -1,0 +1,128 @@
+{
+  "fileId": "tbfaffwdlv-m8xx3tur-ygngbopmn6",
+  "globalscale": 6,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "grouper-saddle.~@FFSKIN",
+        "MeshName": "grouper-saddle",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      }
+    ],
+    "BoneInfos": [
+      {
+        "Name": "new_fish_grouper_saddle.sk",
+        "BoneNodes": [
+          {
+            "ChildBones": [],
+            "BoneName": "grouper-saddle"
+          },
+          {
+            "ChildBones": [
+              {
+                "ChildBones": [
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [
+                                      {
+                                        "ChildBones": [],
+                                        "BoneName": "Bone.004_end_end"
+                                      }
+                                    ],
+                                    "BoneName": "Bone.004_end"
+                                  }
+                                ],
+                                "BoneName": "Bone.004"
+                              }
+                            ],
+                            "BoneName": "Bone.003"
+                          }
+                        ],
+                        "BoneName": "Bone.002"
+                      }
+                    ],
+                    "BoneName": "Bone.001"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [],
+                                "BoneName": "Bone.006_end_end"
+                              }
+                            ],
+                            "BoneName": "Bone.006_end"
+                          }
+                        ],
+                        "BoneName": "Bone.006"
+                      }
+                    ],
+                    "BoneName": "Bone.005"
+                  }
+                ],
+                "BoneName": "Bone"
+              }
+            ],
+            "BoneName": "grouper-saddle.001"
+          }
+        ],
+        "OrgExtName": ".sk"
+      }
+    ],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "new_fish_grouper_saddle",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "ocean-opaque.017"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "grouper-saddle",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              4.04173e-15,
+              4.47016e-10,
+              -8.70321e-9
+            ],
+            "Rotation": [
+              -90,
+              -7.82499e-12,
+              -4.71313e-12
+            ],
+            "Scale": [
+              150,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "enabletangent": false
+}

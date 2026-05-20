@@ -1,0 +1,117 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Database.fcc" as Database
+import "List.fcc" as List
+
+[platform_server]
+graph PlayerInventoryData {
+    SheetName string = "Inventory"
+    FishKey string = "Fish"
+    EffectKey string = "Effect"
+    MapCode string = ""
+
+    inventory List<int> = List<int>{}
+    effects List<int> = List<int>{}
+
+    event OnAwake() {
+        ReadData()
+        ReadEffectData()
+    }
+
+    event OnSyncInventoryData(inventoryData List<int>) {
+        inventory = inventoryData
+        WriteData()
+    }
+
+    event OnSyncEffectData(effectData List<int>) {
+        effects = effectData
+        WriteEffectData()
+    }
+
+    async func ReadData() {
+        var result List<int>
+        var count int = 0
+
+        while(result == nil && count < 10) {
+            ReadFromDataStore(SheetName, thisEntity<Player>.UserUID, FishKey, out var _result, MapCode, out var _statusCode)
+            result = _result as List<int>
+            count++
+        }
+
+        if(result == nil) {
+            InitializeInventory()
+
+        } else {
+            inventory = result
+        }
+        DispatchEventToEntity(OnReadInventoryData, thisEntity<Player>, PlatformType.Client, List<object>{inventory})
+        WriteData()
+        LogInfo("[PlayerInventoryData] ReadData: " + inventory)
+    }
+
+    async func ReadEffectData() {
+        var result List<int>
+        var count int = 0
+
+        while(result == nil && count < 10) {
+            ReadFromDataStore(SheetName, thisEntity<Player>.UserUID, EffectKey, out var _result, MapCode, out var _statusCode)
+            result = _result as List<int>
+            count++
+        }
+
+        if(result == nil) {
+            InitializeEffectInventory()
+
+        } else {
+            effects = result
+        }
+        DispatchEventToEntity(OnReadEffectData, thisEntity<Player>, PlatformType.Client, List<object>{effects})
+        WriteEffectData()
+        LogInfo("[PlayerInventoryData] ReadEffectData: " + effects)
+    }
+
+    func InitializeInventory() {
+        inventory = List<int>{}
+        Append(inventory, 1)
+        for i = 1, 27, 1 {
+            Append(inventory, 0)
+        }
+    }
+
+    func WriteData() {
+        var result List<int> = inventory
+        var errorCode = StatusCode.DataStorageTimeout
+        var count int = 0
+
+        while(errorCode == StatusCode.DataStorageTimeout && count < 10) {
+            WriteToDataStore(SheetName, thisEntity<Player>.UserUID, FishKey, result, MapCode, out var _errorCode)
+            errorCode = _errorCode
+            count++
+        }
+
+        LogInfo("[PlayerInventoryData] WriteData")
+    }
+
+    func InitializeEffectInventory() {
+        effects = List<int>{}
+        Append(effects, 1)
+        for i = 1, 10, 1 {
+            Append(effects, 0)
+        }
+    }
+
+    func WriteEffectData() {
+        var result List<int> = effects
+        var errorCode = StatusCode.DataStorageTimeout
+        var count int = 0
+
+        while(errorCode == StatusCode.DataStorageTimeout && count < 10) {
+            WriteToDataStore(SheetName, thisEntity<Player>.UserUID, EffectKey, result, MapCode, out var _errorCode)
+            errorCode = _errorCode
+            count++
+        }
+
+        LogInfo("[PlayerInventoryData] WriteEffectData")
+    }
+
+}

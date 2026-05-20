@@ -1,0 +1,35 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+
+[platform_client]
+static graph FishPriceConfig {
+
+    FishPrice Map<string, int> = Map<string, int>{
+        "F_01" : 0,
+        "F_02" : 50,
+        "F_03" : 300,
+        "F_04" : 400,
+        "F_05" : 500,   
+        "F_06" : 600,
+        "F_07" : 700,
+        "F_08" : 800,
+        "F_09" : 900,
+        "F_10" : 1000,
+        "F_11" : 1100,
+        "F_12" : 1200,
+        "F_13" : 1300,
+        "F_14" : 1400,
+        "F_15" : 1500,
+        "F_16" : 1600,
+        "F_17" : 1700,
+        "F_18" : 1800,
+        "F_19" : 1900,
+        "F_20" : 2000,
+        "F_21" : 2500,
+        "F_22" : 3000,
+        "F_23" : 3500,
+        "F_24" : 4000,
+        "F_25" : 4500,
+        "F_26" : 5000,
+    }
+}

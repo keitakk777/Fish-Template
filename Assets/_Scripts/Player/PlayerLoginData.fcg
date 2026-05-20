@@ -1,0 +1,112 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "List.fcc" as List
+import "Database.fcc" as Database
+
+[platform_server]
+graph PlayerLoginData {
+    SheetName string = "Login"
+    MapCode string = ""
+
+    TimestampKey string = "LastTimestamp"
+    RewardKey string = "Reward"
+    LoginDayKey string = "LastLoginDay"
+
+    lastTimestamp int = 0
+    rewards List<int> = List<int>{}
+    lastLoginDay int = 0
+    now int = 0
+
+    event OnAwake() {
+        now = GetServerTimestamp()
+        ReadData()
+    }
+
+    event OnSyncLoginData(lastTimestampData int, lastLoginDayData int, rewardData List<int>) {
+        lastTimestamp = lastTimestampData
+        lastLoginDay = lastLoginDayData
+        rewards = rewardData
+        WriteData()
+    }
+
+    async func ReadData() {
+        var lastTimestampResult int = 0
+        var rewardResult List<int>
+        var lastLoginDayResult int = 0
+        var count int = 0
+
+        // Read from DB
+        while(lastTimestampResult == 0 && count < 5) {
+            ReadFromDataStore(SheetName, thisEntity<Player>.UserUID, TimestampKey, out var _lastLoginDate, MapCode, out var _statusCode)
+            lastTimestampResult = _lastLoginDate as int
+            count++
+        }
+
+        count = 0
+        while(rewardResult == nil && count < 5) {
+            ReadFromDataStore(SheetName, thisEntity<Player>.UserUID, RewardKey, out var _rewards, MapCode, out var _statusCode1)
+            rewardResult = _rewards as List<int>
+            count++
+        }
+
+        count = 0
+        while(lastLoginDayResult == 0 && count < 5) {
+            ReadFromDataStore(SheetName, thisEntity<Player>.UserUID, LoginDayKey, out var _lastLoginDay, MapCode, out var _statusCode1)
+            lastLoginDayResult = _lastLoginDay as int
+            count++
+        }
+
+        if(lastTimestampResult == 0){
+            lastTimestamp = GetServerTimestamp()
+
+        } else {
+            lastTimestamp = lastTimestampResult
+        }
+
+        if(rewardResult == nil) {
+            rewards = List<int>{1, 0, 0, 0, 0, 0, 0}
+
+        } else {
+            rewards = rewardResult
+        }
+
+        if(lastLoginDayResult == 0) {
+            lastLoginDay = 1
+
+        } else {
+            lastLoginDay = lastLoginDayResult
+        }
+
+        WriteData()
+        DispatchEventToEntity(OnReadLoginData, thisEntity<Player>, PlatformType.Client, List<object>{lastTimestamp, now, lastLoginDay, rewards})
+    }
+
+    func WriteData() {
+        var errorCode = StatusCode.DataStorageTimeout
+        var count int = 0
+        while(errorCode == StatusCode.DataStorageTimeout && count < 5) {
+            WriteToDataStore(SheetName, thisEntity<Player>.UserUID, TimestampKey, lastTimestamp, MapCode, out var _errorCode)
+            errorCode = _errorCode
+            count++
+        }
+
+        errorCode = StatusCode.DataStorageTimeout
+        count = 0
+        while(errorCode == StatusCode.DataStorageTimeout && count < 5) {
+            WriteToDataStore(SheetName, thisEntity<Player>.UserUID, RewardKey, rewards, MapCode, out var _errorCode)
+            errorCode = _errorCode
+            count++
+        }
+
+        errorCode = StatusCode.DataStorageTimeout
+        count = 0
+        while(errorCode == StatusCode.DataStorageTimeout && count < 5) {
+            WriteToDataStore(SheetName, thisEntity<Player>.UserUID, LoginDayKey, lastLoginDay, MapCode, out var _errorCode)
+            errorCode = _errorCode
+            count++
+        }
+
+        LogInfo("[PlayerLoginData] Write login data, rewards: " + rewards)
+    }
+
+}

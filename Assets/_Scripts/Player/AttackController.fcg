@@ -1,0 +1,83 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Combat.fcc" as Combat
+import "Player.fcc" as Player
+import "List.fcc" as List
+import "Math.fcc" as Math
+
+// Player data
+import "./PlayerModelData.fcg" as PlayerModelData
+import "./PlayerShieldData.fcg" as PlayerShieldData
+import "./PlayerManager.fcg" as PlayerManager
+
+[platform_server]
+graph AttackController {
+    spawnPositions List<Vector3> = List<Vector3>{}
+
+    event OnGetShield(player entity<Player>) {
+        player<PlayerShieldData>.SetIsGodState(true)
+        DispatchEventToEntity(OnPlayerGetShield, player<Player>, PlatformType.Client, List<object>{})
+    }
+
+    event OnPlayerRevived(player entity<Player>, revivalSource PlayerReviveSourceType) {
+        // Revive player
+        DispatchEventToEntity(OnBeRevived, player<Player>, PlatformType.Both, List<object>{})
+        Teleport(player<Player>, GetSpawnPosition(player<Player>), player<Player>.Forward)
+        player<PlayerModelData>.ResetToFishModel()
+        player<PlayerShieldData>.SetIsGodState(true)
+
+        WaitForNextFrame()
+        DispatchEventToEntity(OnShowTipUI, player<Player>, PlatformType.Client, List<object>{player<PlayerManager>.GetLastDefeatReason(), false})
+    }
+
+    func OnBeAttacked(player entity<Player>, defeatReason DefeatReasonType) {
+        // Eliminate player
+        player<PlayerManager>.SetLastDefeatReason(defeatReason)
+        DispatchEventToEntity(OnBeDead, player<Player>, PlatformType.Client, List<object>{})
+        DispatchEventToEntity(OnPlayVFX, player<Player>, PlatformType.Client, List<object>{ PlayerVFXType.Water, player<Player>.Position})
+        
+        player<PlayerModelData>.ChangToFishBone()
+        EliminateAtNextFrame(player<Player>)
+    }
+
+    func AddSpawnPosition(position Vector3) {
+        Append(spawnPositions, position)
+    }
+
+    func GetSpawnPosition(player entity<Player>) Vector3 {
+        var result Vector3
+        var playerPositions List<Vector3> = List<Vector3>{}
+
+        for key, _player in GetAllPlayers() {
+            if(player == _player) {
+                continue
+            }
+            Append(playerPositions, _player<Player>.Position)
+        }
+
+        var maxDistance float = 0.0
+        for _, spawnPos in spawnPositions {
+            var minDistanceToPlayers float = 999999.0
+            
+            for _, playerPos in playerPositions {
+                var distance float = Distance(spawnPos, playerPos)
+                if(distance < minDistanceToPlayers) {
+                    minDistanceToPlayers = distance
+                }
+            }
+            
+            if(minDistanceToPlayers > maxDistance) {
+                maxDistance = minDistanceToPlayers
+                result = spawnPos
+            }
+        }
+        
+        return result
+    }
+
+    func ShowBroadcast(playerName string, targetName string) {
+        for key, player in GetAllPlayers() {
+            DispatchEventToEntity(OnShowBroadcastUI, player<Player>, PlatformType.Client, List<object>{playerName, targetName})
+        }
+    }
+}

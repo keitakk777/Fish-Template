@@ -1,0 +1,45 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as Hud
+import "../Player/PlayerSpeed.fcg" as PlayerSpeed
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+import "./PlayerSkillUI.fcg" as PlayerSkillUI
+import "../Player/PlayerEnergy.fcg" as PlayerEnergy
+import "../Player/PlayerLevel.fcg" as PlayerLevel
+import "./DefaultUI.fcg" as DefaultUI
+import "../Player/PlayerDashEffect.fcg" as PlayerDashEffect
+
+[platform_client]
+graph SkillUI {
+
+    event OnButtonClicked(player entity<Player>, button entity<UIWidgetButton>) {
+        if(button == player<PlayerSkillUI>.dashBtn) {
+            if(player<PlayerSkillUI>.GetIsCooldown()) {
+                player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+                player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_SKILL_CD", {} })
+                return
+            }
+
+            if(player<PlayerEnergy>.GetEnergy() < player<PlayerSpeed>.GetDashCost()) {
+                player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+                player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_OUT_ENERGY", {} })
+                return
+            }
+            
+            if(player<PlayerSkillUI>.GetIsBlock()) {
+                player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+                player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_BLOCKING", {} })
+                return
+            }
+
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.Acceleration)
+            player<PlayerEnergy>.ConsumeEnergy(player<PlayerSpeed>.GetDashCost())
+            player<PlayerLevel>.AddExpWithDash()
+
+            DispatchEventToEntity(OnPlayerSpeedUp, player<Player>, PlatformType.Both, List<object>{})
+            DispatchEventToEntity(OnStartChargeEnergy, player<Player>, PlatformType.Client, List<object>{})
+
+            DispatchEventToEntity(OnPlayDashVFX, player<Player>, PlatformType.Server, List<object>{player, player<PlayerDashEffect>.GetCurrentEffectID()})
+        }
+    }
+}

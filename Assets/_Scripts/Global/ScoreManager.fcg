@@ -1,0 +1,41 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "List.fcc" as List
+import "Workflow.fcc" as Workflow
+import "Convert.fcc" as Convert
+import "Player.fcc" as Player
+import "Map.fcc" as Map
+
+[platform_server]
+graph ScoreManager {
+    playerScores Map<entity<Player>, int> = Map<entity<Player>, int>{}
+
+    event OnPlayerQuit(player entity<Player>) {
+        Map.Remove(playerScores, player)
+    }
+
+    event OnSyncPlayerScore(player entity<Player>, score int) {
+        playerScores[player] = score
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(phase<Phase>.Index == PhaseEnum.Result) {
+            WaitForMillisecond(5000)
+
+            for key, player in GetAllPlayers() {
+                DispatchEventToEntity(OnSendPlayerScores, player, PlatformType.Client, List<object>{playerScores})
+            }
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.End) {
+            var scoreLabel string = LocString{"TXT_SCORE_TITLE", {} }
+            for key, player in GetAllPlayers() {
+                UploadGameResult(player, GameResultType.Booyah, List<string>{scoreLabel}, List<string>{ToString(playerScores[player])})
+            }
+        }
+    }
+    
+    func GetPlayerScores() Map<entity<Player>, int> {
+        return playerScores
+    }
+}

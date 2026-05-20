@@ -1,0 +1,88 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Workflow.fcc" as Workflow
+import "List.fcc" as List 
+import "../Utils/TimeConverter.fcg" as TimeConverter
+import "../HUD/PlayerRewardUI.fcg" as PlayerRewardUI
+
+[platform_client]
+graph PlayerLogin {
+    lastLoginDay int = 0
+    lastTimestamp int = 0
+    nowTimestamp int = 0
+    rewards List<int> = List<int>{}
+
+    event OnReadLoginData(lastTimestampData int, nowTimestampData int, lastLoginDayData int, rewardData List<int>) {
+        lastTimestamp = lastTimestampData
+        nowTimestamp = nowTimestampData
+        lastLoginDay = lastLoginDayData
+        rewards = rewardData
+
+        var lastDay = TimeConverter.unix_to_year_month_week_day(lastTimestamp)[3]
+        var currentDay = TimeConverter.unix_to_year_month_week_day(nowTimestamp)[3]
+        var isNewWeek bool = false
+
+        if(lastDay != currentDay) {
+            lastLoginDay += 1
+            if(lastLoginDay > 7) {
+                lastLoginDay = 1
+                isNewWeek = true
+            }
+
+            lastTimestamp = nowTimestamp
+            SetRewards(lastLoginDay, isNewWeek)
+        }
+
+        // TODO: Update reward UI
+        thisEntity<PlayerRewardUI>.CreateRewardUI()
+        thisEntity<PlayerRewardUI>.UpdateRewardUI(rewards)
+        thisEntity<PlayerRewardUI>.ToggleRedPoint(Contain(rewards, RewardStatus.NotClaimed))
+    }
+
+    event OnRecreateUI() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        thisEntity<PlayerRewardUI>.CreateRewardUI()
+        thisEntity<PlayerRewardUI>.UpdateRewardUI(rewards)
+        thisEntity<PlayerRewardUI>.ToggleRedPoint(Contain(rewards, RewardStatus.NotClaimed))
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.End) {
+            DispatchEventToEntity(OnSyncLoginData, thisEntity, PlatformType.Server, List<object>{lastTimestamp, lastLoginDay, rewards})
+        }
+    }
+
+    func SetRewards(lastLoginDay int, isNewWeek bool) {
+        if(isNewWeek) {
+            rewards = List<int>{1, 0, 0, 0, 0, 0, 0}
+            return
+        }
+
+        // Update rewards for subsequent days
+        for i = 0, lastLoginDay, 1 {
+            if(rewards[i] == RewardStatus.Claimed) {
+                continue
+            }
+            
+            rewards[i] = RewardStatus.NotClaimed
+        }
+
+        // Lock rewards for next days
+        for i = lastLoginDay, List.Length(rewards), 1 {
+            rewards[i] = RewardStatus.Locked
+        }
+    }
+
+    func UpdateReward(day int, status RewardStatus) {
+        rewards[day - 1] = status
+        DispatchEventToEntity(OnSyncLoginData, thisEntity<Player>, PlatformType.Server, List<object>{lastTimestamp, lastLoginDay, rewards})
+    }
+
+}

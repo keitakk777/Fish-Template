@@ -1,0 +1,57 @@
+{
+  "_tag": {
+    "type": "UGCPlayerEntity"
+  },
+  "_entityId": "xLTjEgPq",
+  "children": [],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "gender": 0,
+  "avatarRef": {
+    "fileId": "dq5mzyoezxp-m86r63aa-528y5c5hz12",
+    "filePath": "Assets\\_Prefabs\\Turtle\\fish-turtle-leatherback.prefab",
+    "_tag": {
+      "type": "GFileRefer"
+    },
+    "fileType": "prefab"
+  },
+  "disableOtherAnimation": true,
+  "scale": 1.5,
+  "_preAnimClip": null,
+  "playerActionMap": {
+    "Stand_Idle@Fist": {
+      "fileId": "frfbyauojom-m85th03q-en8a7x5x2wa-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-turtle-leatherback.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    },
+    "Run_F@Fist": {
+      "fileId": "frfbyauojom-m85th03q-en8a7x5x2wa-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-turtle-leatherback.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    },
+    "Dash_Run_F@Fist": {
+      "fileId": "frfbyauojom-m85th03q-en8a7x5x2wa-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-turtle-leatherback.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    }
+  }
+}
+//"{FE:{"v":"1.12.3559061","c":{"FF":4701},"s":100}

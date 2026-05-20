@@ -1,0 +1,40 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as Hud
+import "Convert.fcc" as Convert
+import "../Config/DailyRewardConfig.fcg" as DailyRewardConfig
+import Res from "EditorGenLib.fcc"
+
+[platform_client]
+graph RewardItem {
+
+    func SetData(day int) {
+        thisEntity<RewardItemWidget>.Day = day
+        thisEntity<RewardItemWidget>.DayLabel<UIWidgetLabel>.Content = LocString{"TXT_DAY", {day} }
+
+        thisEntity<RewardItemWidget>.Amount = DailyRewardConfig.DailyReward[day]
+        thisEntity<RewardItemWidget>.AmountLabel<UIWidgetLabel>.Content = "x" + ToString(DailyRewardConfig.DailyReward[day])
+    }
+
+    func SetDataForPlayer(status RewardStatus) {
+        if(status == RewardStatus.Locked) {
+            thisEntity<RewardItemWidget>.Status = RewardStatus.Locked
+
+            thisEntity<RewardItemWidget>.StatusIcon<UIWidget>.Active = true
+            thisEntity<RewardItemWidget>.StatusIcon<UIWidgetImage>.SpriteName = Res.Sprite[EResKeySprite.Lock]
+            thisEntity<RewardItemWidget>.StatusIcon<UIWidgetImage>.Color = #00FFFF
+
+        } else if (status == RewardStatus.NotClaimed) {
+            thisEntity<RewardItemWidget>.Status = RewardStatus.NotClaimed
+            thisEntity<RewardItemWidget>.StatusIcon<UIWidget>.Active = false
+
+        } else if (status == RewardStatus.Claimed) {
+            thisEntity<RewardItemWidget>.Status = RewardStatus.Claimed
+
+            thisEntity<RewardItemWidget>.StatusIcon<UIWidget>.Active = true
+            thisEntity<RewardItemWidget>.StatusIcon<UIWidgetImage>.SpriteName = Res.Sprite[EResKeySprite.Check]
+            thisEntity<RewardItemWidget>.StatusIcon<UIWidgetImage>.Color = #00FF00
+        }
+    }
+
+}

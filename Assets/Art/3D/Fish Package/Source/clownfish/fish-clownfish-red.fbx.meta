@@ -1,0 +1,137 @@
+{
+  "fileId": "bemls7idkb-m85tgu4v-a22oafmko6u",
+  "globalscale": 20,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "clownfish-red.~@FFSKIN",
+        "MeshName": "clownfish-red",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      }
+    ],
+    "BoneInfos": [
+      {
+        "Name": "fish-clownfish-red.sk",
+        "BoneNodes": [
+          {
+            "ChildBones": [
+              {
+                "ChildBones": [
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [],
+                                    "BoneName": "Bone.004_end"
+                                  }
+                                ],
+                                "BoneName": "Bone.004"
+                              }
+                            ],
+                            "BoneName": "Bone.003"
+                          }
+                        ],
+                        "BoneName": "Bone.002"
+                      }
+                    ],
+                    "BoneName": "Bone.001"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [],
+                            "BoneName": "Bone.006_end"
+                          }
+                        ],
+                        "BoneName": "Bone.006"
+                      }
+                    ],
+                    "BoneName": "Bone.005"
+                  }
+                ],
+                "BoneName": "Bone"
+              }
+            ],
+            "BoneName": "clownfish-red.001"
+          },
+          {
+            "ChildBones": [],
+            "BoneName": "clownfish-red"
+          }
+        ],
+        "OrgExtName": ".sk"
+      }
+    ],
+    "Anims": [
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Scene.Anim",
+        "Size": 8088,
+        "ClipData": {
+          "Name": "Scene",
+          "BakeStart": 0.0416666679084301,
+          "BakeStop": 1.3333333730697632,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      }
+    ],
+    "ManifestJSON": {
+      "FBXName": "fish-clownfish-red",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "ocean-opaque.001"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "clownfish-red",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "enabletangent": false
+}

@@ -1,0 +1,97 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Convert.fcc" as Convert
+
+[platform_client]
+graph PlayerController {
+
+    runSpeed int = 150
+
+    dashSpeed int = 1000
+
+    totalMana int = 100
+
+    dashCost int = 20
+
+    regenMana int = 2
+
+    manaFood int = 1
+
+    scoreRate int = 1
+
+    killCoinRate int = 0    
+
+    foodCoinRate int = 0
+
+    expDash int = 0
+
+    startLevel int = 0
+
+    expFood int = 0
+
+    visionRange int = 100
+
+    shieldDuration int = 5
+
+    dashDuration int = 5
+
+    mineCost int = 20
+    
+    rocketCost int = 30
+
+    func SetPlayerConfig(data List<int>) {
+        LogInfo("Player data config: "+ data)
+
+        StringToInt(data[1], out var _runSpeed, out var runSpeedSuccess)
+        runSpeed = _runSpeed
+
+        StringToInt(data[2], out var _dashSpeed, out var dashSpeedSuccess)
+        dashSpeed = _dashSpeed
+
+        StringToInt(data[3], out var _totalMana, out var totalManaSuccess)
+        totalMana = _totalMana
+
+        StringToInt(data[4], out var _dashCost, out var dashCostSuccess)
+        dashCost = _dashCost
+
+        StringToInt(data[5], out var _regenMana, out var regenManaSuccess)
+        regenMana = _regenMana
+
+        StringToInt(data[6], out var _manaFood, out var manaFoodSuccess)
+        manaFood = _manaFood
+
+        StringToInt(data[7], out var _scoreRate, out var scoreRateSuccess)
+        scoreRate = _scoreRate
+
+        StringToInt(data[8], out var _killCoinRate, out var killCoinRateSuccess)
+        killCoinRate = _killCoinRate
+
+        StringToInt(data[9], out var _foodCoinRate, out var foodCoinRateSuccess)
+        foodCoinRate = _foodCoinRate
+
+        StringToInt(data[10], out var _expDash, out var expDashSuccess)
+        expDash = _expDash
+
+        StringToInt(data[11], out var _startLevel, out var startLevelSuccess)
+        startLevel = _startLevel
+
+        StringToInt(data[12], out var _expFood, out var expFoodSuccess)
+        expFood = _expFood
+
+        StringToInt(data[13], out var _visionRange, out var visionRangeSuccess)
+        visionRange = _visionRange
+        DispatchEventToEntity(OnConfigVisionRange, thisEntity<Player>, PlatformType.Server, List<object>{visionRange})
+
+        StringToInt(data[14], out var _shieldDuration, out var shieldDurationSuccess)
+        shieldDuration = _shieldDuration
+
+        StringToInt(data[15], out var _dashDuration, out var dashDurationSuccess)
+        dashDuration = _dashDuration
+
+        StringToInt(data[16], out var _mineCost, out var mineCostSuccess)
+        mineCost = _mineCost
+
+        StringToInt(data[17], out var _rocketCost, out var rocketCostSuccess)
+        rocketCost = _rocketCost
+    }
+}

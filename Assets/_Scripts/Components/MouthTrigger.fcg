@@ -1,0 +1,45 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "LevelObject.fcc" as LevelObject
+import "Physics.fcc" as Physics
+import "../Global/FoodManager.fcg" as FoodManager
+import "../Global/CoinManager.fcg" as CoinManager
+
+// Level and score
+import "../Player/PlayerLevel.fcg" as PlayerLevel
+import "../Player/PlayerScore.fcg" as PlayerScore
+import "Player.fcc" as Player
+import "../Player/PlayerMouth.fcg" as PlayerMouth
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+import "../Player/PlayerVFX.fcg" as PlayerVFX
+
+// HUD
+import "../HUD/PlayerSkillUI.fcg" as PlayerSkillUI
+
+[platform_client]
+graph MouthTrigger {
+
+    event OnPlayerEnter(player entity<Player>) {
+        var owner entity<Player> = thisEntity<CustomizeTrigger>.Owner<Player>
+        if(player == owner){
+            return
+        }
+        // WaitForNextFrame()
+        DispatchEventToEntity(OnPlayerAttack, GetLocalPlayer(), PlatformType.Server, List<object>{player})
+    }
+
+    event OnTriggerEnter(target entity<Entity>) {
+        if(target == thisEntity<CustomizeTrigger>.Owner<Player>){
+            return
+        }
+
+        if(target<LevelObject>.ObjectType == ObjectType.Food) {
+            GetLocalPlayer()<FoodManager>.EatFood(target<LevelObject>)
+            DispatchEventToEntity(OnHiddenFood, GetLocalPlayer(), PlatformType.Client, List<object>{target})
+
+        } else if (target<LevelObject>.ObjectType == ObjectType.Coin) {
+            GetLocalPlayer()<CoinManager>.EatCoin(target<LevelObject>)
+            DispatchEventToEntity(OnHiddenCoin, GetLocalPlayer(), PlatformType.Client, List<object>{target})
+        }
+    }
+}

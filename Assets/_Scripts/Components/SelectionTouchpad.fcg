@@ -1,0 +1,17 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as Hud
+import "Convert.fcc" as Convert
+
+[platform_client]
+graph SelectionTouchpad {
+
+    event OnDragStart(player entity<Player>, startPosition Vector2) {
+        DispatchEventToEntity(OnTouchpadStart, thisEntity<UIWidget>.ParentUI, PlatformType.Client, List<object>{player, startPosition, thisEntity})
+    }
+
+    event OnDragEnd(player entity<Player>, endPosition Vector2) {
+        DispatchEventToEntity(OnTouchpadEnd, thisEntity<UIWidget>.ParentUI, PlatformType.Client, List<object>{player, endPosition, thisEntity})
+    }
+    
+}

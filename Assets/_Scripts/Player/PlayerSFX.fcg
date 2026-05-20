@@ -1,0 +1,67 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "Playable.fcc" as Playable
+import "Animation.fcc" as Animation
+import "Workflow.fcc" as Workflow
+
+[platform_client]
+graph PlayerSFX {
+
+    SoundMap Map<PlayerSFXType, entity<SoundEffect>>
+    SoundKeyMap Map<PlayerSFXType, EResKeySound>
+
+    event OnAwake() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        SoundMap = Map<PlayerSFXType, entity<SoundEffect>>{}
+        SoundKeyMap = Map<PlayerSFXType, EResKeySound>{}
+        
+        SoundKeyMap[PlayerSFXType.ButtonClick] = EResKeySound.ButtonClick
+        SoundKeyMap[PlayerSFXType.DisableButton] = EResKeySound.DisableButton
+        SoundKeyMap[PlayerSFXType.Swipe] = EResKeySound.Swipe
+        SoundKeyMap[PlayerSFXType.Acceleration] = EResKeySound.Acceleration
+        SoundKeyMap[PlayerSFXType.Eat] = EResKeySound.eat
+        SoundKeyMap[PlayerSFXType.LevelUp] = EResKeySound.LevelUp
+        SoundKeyMap[PlayerSFXType.Coin] = EResKeySound.Coin
+        SoundKeyMap[PlayerSFXType.Death] = EResKeySound.Death
+        SoundKeyMap[PlayerSFXType.MineLanding] = EResKeySound.MineLanding
+        SoundKeyMap[PlayerSFXType.MineExplosion] = EResKeySound.MineExplosion
+        SoundKeyMap[PlayerSFXType.RocketStart] = EResKeySound.RocketStart
+        SoundKeyMap[PlayerSFXType.Freeze] = EResKeySound.Freeze
+        SoundKeyMap[PlayerSFXType.Poison] = EResKeySound.Poison
+        SoundKeyMap[PlayerSFXType.Unlocked] = EResKeySound.Unlocked
+        SoundKeyMap[PlayerSFXType.DoubleKill] = EResKeySound.DoubleKill
+        SoundKeyMap[PlayerSFXType.TripleKill] = EResKeySound.TripleKill
+        SoundKeyMap[PlayerSFXType.QuadraKill] = EResKeySound.QuadraKill
+        SoundKeyMap[PlayerSFXType.Rampage] = EResKeySound.Ramapge
+        SoundKeyMap[PlayerSFXType.Dominating] = EResKeySound.Dominating
+        SoundKeyMap[PlayerSFXType.Unstoppable] = EResKeySound.Unstoppable
+        SoundKeyMap[PlayerSFXType.Tip] = EResKeySound.Tip
+        SoundKeyMap[PlayerSFXType.Warning] = EResKeySound.Warning
+    }
+    
+    event OnBeDead() {
+        PlaySFX(PlayerSFXType.Death)
+    }
+
+    func CreateSFX(soundType SoundEffectType, loopType LoopType) entity<SoundEffect> {
+        CreateSoundClient(out var _sound, soundType, loopType, false)
+        var sound = _sound<SoundEffect>
+        sound<SoundEffect>.Volume = 70
+        return sound
+    }
+
+    func PlaySFX(soundType PlayerSFXType){
+        if(SoundMap[soundType] == nil) {
+            SoundMap[soundType] = CreateSFX(Res.Sound[SoundKeyMap[soundType]] as SoundEffectType, LoopType.Once)
+        }
+
+        Play(SoundMap[soundType], true)
+    }
+
+    func PauseSFX(soundType PlayerSFXType){
+        Pause(SoundMap[soundType])
+    }
+}

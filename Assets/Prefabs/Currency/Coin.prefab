@@ -1,0 +1,192 @@
+{
+  "_tag": {
+    "type": "Prefab"
+  },
+  "_entityId": "0EpsZ7Cf",
+  "children": [
+    {
+      "_tag": {
+        "type": "UGCSceneEntity",
+        "resourceId": ""
+      },
+      "_entityId": "K70y2XUL",
+      "children": [],
+      "activeValue": {
+        "selfValue": true,
+        "valueTag": "activeValue"
+      },
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
+      "editorLockValue": false,
+      "editorVisibleValue": true,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 270,
+        "y": 0,
+        "z": 0
+      },
+      "BTPath": [
+        null
+      ],
+      "visible": true,
+      "VisibilityLayer": 0,
+      "modelOptimization": 0,
+      "streamingLayer": "",
+      "attributes": [
+        2,
+        4
+      ],
+      "isTrigger": false,
+      "collidable": true,
+      "physicalLayer": 0,
+      "physicalMaterial": null,
+      "aoiSetting": 0,
+      "initialTypes": {},
+      "componentList": [
+        "MeshRender",
+        "ColliderShape",
+        "Collider",
+        "Rigidbody",
+        "CustomComponent79633756"
+      ],
+      "_filters": [
+        "node.withscript"
+      ],
+      "entityTagData": {
+        "tagPointers": []
+      },
+      "materials": [
+        {
+          "fileId": "1pnjh8h6s4w-m9s7uump-tyxkqjsj8iq",
+          "filePath": "Assets\\Art\\3D\\Material\\CoinMat.mat",
+          "_tag": {
+            "type": "GFileRefer"
+          },
+          "fileType": "material"
+        }
+      ],
+      "colliders": [
+        {
+          "enable": true,
+          "colliderType": "Box",
+          "meshUUID": {
+            "fileId": "oxu1kgezbg-m9s7tvs3-r2oii1z0hbc-bitcoin.~@FFFUB",
+            "filePath": "fab://Assets\\Art\\3D\\lowpoly-gold-coin\\source\\coin.fbx\\bitcoin.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 4.4703490686970326e-8
+          },
+          "size": {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.10000009089708328
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "isTrigger": false,
+          "radius": 0.5,
+          "height": 1,
+          "physicalMaterialUUID": null,
+          "isConvexIfMesh": false
+        }
+      ],
+      "IsNPC": false,
+      "Rigidbody": {
+        "Type": 3,
+        "Mass": 1,
+        "CenterOfMass": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "UseGravity": true,
+        "Drag": 0.05,
+        "AngularDrag": 0.05,
+        "FreezePosX": false,
+        "FreezePosY": false,
+        "FreezePosZ": false,
+        "FreezeRotX": false,
+        "FreezeRotY": false,
+        "FreezeRotZ": false
+      },
+      "isCreateAsEmpty": false,
+      "ecaScripts": [],
+      "ecaProps": {
+        "CustomLevelObject": {},
+        "LevelObject": {
+          "PROP_69172813": null,
+          "PROP_16669971": false,
+          "PROP_31633675": true,
+          "PROP_94229847": {
+            "type": "CustomEnum52864735",
+            "value": "E36810446"
+          },
+          "PROP_21298934": {
+            "type": "CustomEnum62159717",
+            "value": "E83245586"
+          }
+        },
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {},
+        "MeshRender": {},
+        "ColliderShape": {},
+        "Collider": {},
+        "Rigidbody": {},
+        "CustomComponent14419904": {
+          "PROP_84638803": 500,
+          "PROP_46489566": 30
+        },
+        "CustomComponent79633756": {
+          "PROP_15865298": 5
+        }
+      },
+      "propsData": {},
+      "entityVersion": 3,
+      "mesh": {
+        "fileId": "oxu1kgezbg-m9s7tvs3-r2oii1z0hbc-bitcoin.~@FFFUB",
+        "filePath": "fab://Assets\\Art\\3D\\lowpoly-gold-coin\\source\\coin.fbx\\bitcoin.mesh",
+        "_tag": {
+          "type": "GFileRefer"
+        },
+        "fileType": "mesh"
+      },
+      "_entityName": "Coin",
+      "prefabVariant": null
+    }
+  ],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "discriminator": "ISceneLike",
+  "_entityName": "Coin"
+}
+//"{FE:{"v":"1.14.3883376","c":{"FF":5001},"s":100}

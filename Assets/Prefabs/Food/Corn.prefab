@@ -1,0 +1,192 @@
+{
+  "_tag": {
+    "type": "Prefab"
+  },
+  "_entityId": "bGym5ms8",
+  "children": [
+    {
+      "_tag": {
+        "type": "UGCSceneEntity",
+        "resourceId": ""
+      },
+      "_entityId": "qAUpKRqV",
+      "children": [],
+      "activeValue": {
+        "selfValue": true,
+        "valueTag": "activeValue"
+      },
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
+      "editorLockValue": false,
+      "editorVisibleValue": true,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "BTPath": [
+        null
+      ],
+      "visible": true,
+      "VisibilityLayer": 0,
+      "modelOptimization": 0,
+      "streamingLayer": "",
+      "attributes": [
+        2,
+        4
+      ],
+      "isTrigger": false,
+      "collidable": true,
+      "physicalLayer": 0,
+      "physicalMaterial": null,
+      "aoiSetting": 0,
+      "initialTypes": {},
+      "componentList": [
+        "MeshRender",
+        "ColliderShape",
+        "Collider",
+        "Rigidbody",
+        "CustomComponent13704528"
+      ],
+      "_filters": [],
+      "entityTagData": {
+        "tagPointers": []
+      },
+      "materials": [
+        {
+          "fileId": "22pa32mp1omi-m98dswez-nt7alac6s3",
+          "filePath": "Assets\\Art\\3D\\free-hyper-casual-street-food-pack\\textures\\StreetFoodMat.mat",
+          "_tag": {
+            "type": "GFileRefer"
+          },
+          "fileType": "material"
+        }
+      ],
+      "colliders": [
+        {
+          "enable": true,
+          "colliderType": "Box",
+          "meshUUID": {
+            "fileId": "f4k4rmhglil-m98dsia5-2wachylm035-F_Latin_Corn_LOD0.~@FFFUB",
+            "filePath": "fab://Assets\\Art\\3D\\free-hyper-casual-street-food-pack\\source\\Food.fbx\\F_Latin_Corn_LOD0.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 0.5,
+            "y": 1,
+            "z": 0.5
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "isTrigger": false,
+          "radius": 0.5,
+          "height": 1,
+          "physicalMaterialUUID": null,
+          "isConvexIfMesh": false
+        }
+      ],
+      "IsNPC": false,
+      "Rigidbody": {
+        "Type": 3,
+        "Mass": 1,
+        "CenterOfMass": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "UseGravity": true,
+        "Drag": 0.05,
+        "AngularDrag": 0.05,
+        "FreezePosX": false,
+        "FreezePosY": false,
+        "FreezePosZ": false,
+        "FreezeRotX": false,
+        "FreezeRotY": false,
+        "FreezeRotZ": false
+      },
+      "isCreateAsEmpty": false,
+      "ecaScripts": [],
+      "ecaProps": {
+        "CustomLevelObject": {},
+        "LevelObject": {
+          "PROP_69172813": null,
+          "PROP_16669971": true,
+          "PROP_94229847": {
+            "type": "CustomEnum52864735",
+            "value": "E47207720"
+          },
+          "PROP_21298934": {
+            "type": "CustomEnum62159717",
+            "value": "E27680181"
+          }
+        },
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {},
+        "MeshRender": {},
+        "ColliderShape": {},
+        "Collider": {},
+        "Rigidbody": {},
+        "CustomComponent35005664": {
+          "PROP_37147972": 1,
+          "PROP_44956593": 15
+        },
+        "CustomComponent13704528": {
+          "PROP_47534738": 5,
+          "PROP_58742940": 5000,
+          "PROP_54947423": 5,
+          "PROP_67766171": 10
+        }
+      },
+      "propsData": {},
+      "entityVersion": 3,
+      "mesh": {
+        "fileId": "f4k4rmhglil-m98dsia5-2wachylm035-F_Latin_Corn_LOD0.~@FFFUB",
+        "filePath": "fab://Assets\\Art\\3D\\free-hyper-casual-street-food-pack\\source\\Food.fbx\\F_Latin_Corn_LOD0.mesh",
+        "_tag": {
+          "type": "GFileRefer"
+        },
+        "fileType": "mesh"
+      },
+      "_entityName": "F_Latin_Corn_LOD0",
+      "prefabVariant": null
+    }
+  ],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "discriminator": "ISceneLike",
+  "_entityName": "Corn"
+}
+//"{FE:{"v":"1.14.3883376","c":{"FF":5001},"s":100}

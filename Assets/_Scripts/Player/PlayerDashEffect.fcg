@@ -1,0 +1,50 @@
+import "Workflow.fcc" as Workflow
+import "Playable.fcc" as Playable
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+
+[platform_client]
+graph PlayerDashEffect {
+    dashVFX entity<LevelObject>
+    currentEffectID string = "E001"
+
+    // event OnRoundStart(roundIndex int) {
+    //     if(thisEntity != GetLocalPlayer()) {
+    //         return
+    //     }
+
+    //     CreateDashVFX(currentEffectID, thisEntity<Player>)
+    // }
+
+    event OnPlayDashVFX(player entity<Player>, effectID string) {
+        if(dashVFX == nil) {
+            CreateDashVFX(effectID, player<Player>)
+        }
+        
+        SetActive(dashVFX, true)
+        Play(dashVFX<Effect>, true)
+
+        WaitForMillisecond(2000)
+
+        SetActive(dashVFX, false)
+        Pause(dashVFX<Effect>)
+    }
+
+    func CreateDashVFX(effectID string, player entity<Player>) {
+        CreateFromPrefab(out var _dashVFX, Res.Prefab[effectID as EResKeyPrefab])
+        dashVFX = _dashVFX<LevelObject>
+        dashVFX<Transform>.Position = player<Player>.Position
+        CreateFollow(dashVFX, player<Player>, Vector3{0, 0, 0}, CoordinateSystemType.LocalPosition, out var _follow, true)
+
+        SetActive(dashVFX, false)
+    }
+
+    func SetCurrentEffectID(effectID string) {
+        currentEffectID = effectID
+    }
+
+    func GetCurrentEffectID() string {
+        return currentEffectID
+    }
+}

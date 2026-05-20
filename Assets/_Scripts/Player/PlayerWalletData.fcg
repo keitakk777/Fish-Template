@@ -1,0 +1,66 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Database.fcc" as Database
+
+graph PlayerWalletData {
+    coin int = 0
+    SheetName string = "Wallet"
+    Key string = "Coin"
+    MapCode string = ""
+
+    hasInit bool = false
+
+    event OnAwake() {
+        if(hasInit) {
+            return
+        }
+        hasInit = true
+        ReadData()
+    }
+
+    event OnSyncWalletData(coinData int) {
+        coin = coinData
+        WriteData()
+    }
+
+    async func ReadData() {
+        var result int = -1
+        var count int = 0
+
+        // Read from DB
+        while(result == -1 && count < 10) {
+            ReadFromDataStore(SheetName, thisEntity<Player>.UserUID, Key, out var _result, MapCode, out var _statusCode)
+            result = _result as int
+            count++
+        }
+
+        LogInfo("[PlayerWalletData] ReadData: " + result)
+
+        if(result == -1) {
+            // Initialize data
+            coin = 0
+            
+        } else {
+            // Set data
+            coin = result
+        }
+
+        DispatchEventToEntity(OnReadWalletData, thisEntity<Player>, PlatformType.Client, List<object>{coin})
+        WriteData()
+    }
+
+    func WriteData() {
+        var result int = coin
+        var errorCode = StatusCode.DataStorageTimeout
+        var count int = 0
+
+        while(errorCode == StatusCode.DataStorageTimeout && count < 10) {
+            WriteToDataStore(SheetName, thisEntity<Player>.UserUID, Key, result, MapCode, out var _errorCode)
+            errorCode = _errorCode
+            count++
+        }
+
+        LogInfo("[PlayerWalletData] WriteData")
+    }
+
+}

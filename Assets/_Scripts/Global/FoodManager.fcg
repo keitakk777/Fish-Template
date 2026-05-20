@@ -1,0 +1,104 @@
+import "List.fcc" as List
+import "Math.fcc" as Math
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Workflow.fcc" as Workflow
+import "../Config/FoodConfig.fcg" as FoodConfig
+import Res from "EditorGenLib.fcc"
+import "../Player/PlayerEnergy.fcg" as PlayerEnergy
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+import "../Player/PlayerScore.fcg" as PlayerScore
+import "../Player/PlayerLevel.fcg" as PlayerLevel
+import "../Player/PlayerController.fcg" as PlayerController
+import "../Player/PlayerWallet.fcg" as PlayerWallet
+
+[platform_client]
+graph FoodManager {
+    foods List<entity<LevelObject>>
+    coinExtraTimeMissed int = 0
+
+    event OnAwake() {
+        foods = List<entity<LevelObject>>{}
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(phase<Phase>.Index == PhaseEnum.Result) {
+            DestroyAllFoods()
+        }
+    }
+    
+    event OnRoundStart(roundIndex int) {
+        if(thisEntity != GetLocalPlayer()){
+            return
+        }
+
+        for i = 0, 70, 1 {
+            CreateFromPrefab(out var _food, FoodConfig.GetRandomFoodID())
+            _food<Transform>.Position = Vector3{RandomFloat(-50, 50), 6, RandomFloat(-50, 50)}
+            Append(foods, _food)
+
+            WaitForNextFrame()
+        }
+    }
+
+    event OnHiddenFood(food entity<LevelObject>) {
+        if(food == nil) {
+            return
+        }
+        
+        SetActive(food, false)
+        WaitForMillisecond(food<Food>.ResetDuration)
+        food<Transform>.Position = Vector3{RandomFloat(-50, 50), 6, RandomFloat(-50, 50)}
+        SetActive(food, true)
+    }
+
+    func EatFood(food entity<LevelObject>) {
+        thisEntity<PlayerSFX>.PlaySFX(PlayerSFXType.Eat)
+
+        thisEntity<PlayerEnergy>.AddEnergy(food<Food>.Energy * thisEntity<PlayerController>.manaFood)
+
+        var foodExp int = food<Food>.Exp + Math.Round(food<Food>.Exp * thisEntity<PlayerController>.expFood / 100)
+        thisEntity<PlayerLevel>.AddExp(foodExp)
+
+        thisEntity<PlayerScore>.AddScore(food<Food>.Score)
+        GainExtraCoin()
+    }
+
+    func GainExtraCoin() {
+        var foodCoinRate int = GetLocalPlayer()<PlayerController>.foodCoinRate
+
+        if(foodCoinRate == 0) {
+            return
+        }
+        
+        var randomCoin int = RandomInt(5, 16)
+        var randomSeed int = RandomInt(0, 101)
+        LogInfo("Random seed: " + randomSeed)
+
+        if(randomSeed < foodCoinRate) {
+            thisEntity<PlayerWallet>.AddCoin(randomCoin)
+            thisEntity<PlayerWallet>.AddEarnedCoin(randomCoin)
+            LogInfo("Gain extra coin: " + randomCoin)
+            coinExtraTimeMissed = 0
+            DispatchEventToEntity(OnPlayVFX, thisEntity<Player>, PlatformType.Client, List<object>{PlayerVFXType.Coin, thisEntity<Player>.Position})
+
+        } else {
+            coinExtraTimeMissed += 1
+        }
+
+        if(coinExtraTimeMissed >= Round(100 / foodCoinRate)) {
+            thisEntity<PlayerWallet>.AddCoin(randomCoin)
+            thisEntity<PlayerWallet>.AddEarnedCoin(randomCoin)
+            LogInfo("[Free extra coin] Gain extra coin: " + randomCoin)
+            coinExtraTimeMissed = 0
+            DispatchEventToEntity(OnPlayVFX, thisEntity<Player>, PlatformType.Client, List<object>{PlayerVFXType.Coin, thisEntity<Player>.Position})
+        }
+    }
+
+    func DestroyAllFoods() {
+        for key, food in foods {
+            Destroy(food)
+        }
+        foods = List<entity<LevelObject>>{}
+    }
+}

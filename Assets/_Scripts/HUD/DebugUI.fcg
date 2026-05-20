@@ -1,0 +1,26 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as Hud
+import Res from "EditorGenLib.fcc"
+import "./PlayerDebugUI.fcg" as PlayerDebugUI
+import "../Player/PlayerModel.fcg" as PlayerModel
+import "../Player/PlayerLevel.fcg" as PlayerLevel
+
+[platform_client]
+graph DebugUI {
+
+    event OnButtonClicked(player entity<Player>, button entity<UIWidgetButton>) {
+        if(button == player<PlayerDebugUI>.GetWidget(EResKeyDebug.ExpBtn)) {
+            player<PlayerLevel>.AddExp(100)
+        }
+
+        if(button == player<PlayerDebugUI>.GetWidget(EResKeyDebug.BigExpBtn)) {
+            player<PlayerLevel>.AddExp(1000)
+        }
+
+        if(button == player<PlayerDebugUI>.GetWidget(EResKeyDebug.PhaseBtn)) {
+            DispatchEventToEntity(OnSkipPhase, globalEntity<Global>, PlatformType.Server, List<object>{})
+        }
+    }
+
+}

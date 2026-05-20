@@ -1,0 +1,60 @@
+import "Workflow.fcc" as Workflow
+import "Hud.fcc" as Hud
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "../Utils/StringUtils.fcg" as StringUtils
+
+[platform_client]
+graph PlayerWalletUI {
+    walletUI entity<CustomUI>
+    wallet entity<UIWidget>
+    walletTxt entity<UIWidget>
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        if(phase<Phase>.Index == PhaseEnum.End) {
+            DeleteWalletUI()
+        }
+    }
+
+    func CreateWalletUI() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.Wallet])
+        walletUI = _hud<CustomUI>
+        walletUI<CustomUI>.IsVisible = true
+        walletUI<CustomUI>.Depth = UILayer.Wallet
+
+        wallet = GetWidget(EResKeyWallet.Wallet)
+        walletTxt = GetWidget(EResKeyWallet.WalletTxt)
+        walletTxt<UIWidgetLabel>.Content = "0"
+    }
+
+    func GetWidget(key EResKeyWallet) entity<UIWidget>{
+        return GetWidgetFromCustomUI(thisEntity<Player>, walletUI, Res.Wallet[key])
+    }
+
+    func DeleteWalletUI() {
+        if(walletUI != nil) {
+            DestroyCustomUI(walletUI)
+            walletUI = nil
+        }
+    }
+
+    func UpdateWalletUI(amount int) {
+        if(walletTxt == nil) {
+            CreateWalletUI()
+        }
+        
+        walletTxt<UIWidgetLabel>.Content = StringUtils.ToDecimalFormat(amount)
+    }
+
+    func ToggleWalletUI() {
+        walletUI<CustomUI>.IsVisible = !walletUI<CustomUI>.IsVisible
+    }
+}

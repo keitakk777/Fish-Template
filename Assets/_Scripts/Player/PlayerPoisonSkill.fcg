@@ -1,0 +1,79 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "Map.fcc" as Map
+import "List.fcc" as List
+import "LevelObject.fcc" as LevelObject
+import "Player.fcc" as Player
+import "Workflow.fcc" as Workflow
+
+
+[platform_server]
+graph PlayerPoisonSkill {
+    // Object pooling for poisons
+    playerPoisons Map<entity<Player>, List<entity<LevelObject>>> = Map<entity<Player>, List<entity<LevelObject>>>{}
+    maxPoisonsPerPlayer int = 3
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(phase<Phase>.Index == PhaseEnum.Result) {
+            for player, value in playerPoisons {
+                CleanupPlayerPoisons(player)
+            }
+        }
+    }
+
+    event OnPlayerQuit(player entity<Player>) {
+        CleanupPlayerPoisons(player)
+    }
+
+    func OnCreatePoison(player entity<Player>) {
+        InitializePlayerPoisonPool(player)
+
+        var poisonList = playerPoisons[player]
+        var poison entity<LevelObject>
+
+        if(List.Length(poisonList) < maxPoisonsPerPlayer) {
+            CreateFromPrefab(out var _poison, Res.Prefab[EResKeyPrefab.Poison])
+            poison = _poison<LevelObject>
+            poison<Transform>.Position = player<Player>.Position
+            poison<PoisonField>.Owner = player<Player>
+
+        } else {
+            poison = poisonList[0]
+            poison<Transform>.Position = player<Player>.Position
+            poison<PoisonField>.Owner = player<Player>
+            SetActive(poison, true)
+            List.RemoveAt(poisonList, 0)
+        }
+
+        List.Append(poisonList, poison)
+    }
+
+    event OnPoisonDestroy(player entity<Player>, target entity<Player>, poison entity<LevelObject>) {
+        SetActive(poison, false)
+        InitializePlayerPoisonPool(player)
+        DispatchEventToEntity(OnBlockDash, target, PlatformType.Client, List<object>{})
+        DispatchEventToEntity(OnPlayEffect, player, PlatformType.Client, List<object>{target, PlayerVFXType.Poison})
+    }
+
+    // Initialize mine pool for a player
+    func InitializePlayerPoisonPool(player entity<Player>) {
+        if !Map.ContainKey(playerPoisons, player) {
+            playerPoisons[player] = List<entity<LevelObject>>{}
+        }
+    }
+
+    // Clean up all snows for a player (useful when player leaves)
+    func CleanupPlayerPoisons(player entity<Player>) {
+        if Map.ContainKey(playerPoisons, player) {
+            var poisonList = playerPoisons[player]
+            for i = 0, List.Length(poisonList), 1 {
+                var poison = poisonList[i]
+                if poison != nil {
+                    Destroy(poison)
+                }
+            }
+            List.Clear(poisonList)
+        }
+    }
+}

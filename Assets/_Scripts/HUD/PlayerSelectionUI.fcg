@@ -1,0 +1,256 @@
+import "Workflow.fcc" as Workflow
+import "Hud.fcc" as Hud
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "../Components/FishItem.fcg" as FishItem
+import "../Player/PlayerModel.fcg" as PlayerModel
+import "../Utils/TweenCurve.fcg" as TweenCurve
+import "Playable.fcc" as Playable
+import "../Utils/StringUtils.fcg" as StringUtils
+import "../Components/EffectItem.fcg" as EffectItem
+
+[platform_client]
+graph PlayerSelectionUI {
+    fishSelectionUI entity<CustomHud>
+    fishSelection entity<UIWidget>
+    readyBtn entity<UIWidget>
+
+    // Fish list view
+    fishLayout entity<UIWidget>
+    currentFishPage int = 1
+
+    fishContainer entity<UIWidget>
+    ringContainer entity<UIWidget>
+
+    titleTxt entity<UIWidget>
+
+    // Navigation buttons
+    nextBtn entity<UIWidget>
+    prevBtn entity<UIWidget>
+    fishBtn entity<UIWidget>
+    effectBtn entity<UIWidget>
+
+    // Passive description
+    passiveTxt entity<UIWidget>
+
+    // Effect list view
+    effectLayout entity<UIWidget>
+    effectContainer entity<UIWidget>
+
+    currentTab TabType = TabType.Fish
+    notUnlockedTxt entity<UIWidget>
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Selection) {
+            CreateFishSelectionUI()
+
+            UpdateFishList()
+            UpdateEffectList()
+            
+            UpdateFishContainer("F_01")
+            UpdatePassiveText("F_01")
+
+            CreateRingTween()
+            DispatchEventToEntity(OnUpdateSelectionTitle, thisEntity, PlatformType.Client, List<object>{})
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.End) {
+            DeleteFishSelectionUI()
+        }
+    }
+
+    event OnUpdateSelectionTitle() {
+        var timer int = 30
+
+        while(timer > 0) {
+            UpdateTitleText(timer)
+            WaitForMillisecond(1000)
+            timer -= 1
+        }
+
+        DeleteFishSelectionUI()
+    }
+
+    event OnRoundStart(roundIndex int) {
+        DeleteFishSelectionUI()
+    }
+
+    func CreateFishSelectionUI() {
+        if(fishSelectionUI != nil) {
+            return
+        }
+
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.FishSelection])
+        fishSelectionUI = _hud<CustomUI>
+        fishSelectionUI<CustomUI>.IsVisible = true
+        fishSelectionUI<CustomUI>.Depth = UILayer.FishSelection
+
+        fishSelection = GetWidget(EResKeyFishSelection.FishSelection)
+        readyBtn = GetWidget(EResKeyFishSelection.ReadyBtn)
+
+        fishLayout = GetWidget(EResKeyFishSelection.FishLayout)
+        fishContainer = GetWidget(EResKeyFishSelection.FishContainer)
+        ringContainer = GetWidget(EResKeyFishSelection.RingContainer)
+
+        titleTxt = GetWidget(EResKeyFishSelection.TitleTxt)
+        nextBtn = GetWidget(EResKeyFishSelection.NextBtn)
+        prevBtn = GetWidget(EResKeyFishSelection.PrevBtn)
+        prevBtn<UIWidget>.Active = false
+
+        passiveTxt = GetWidget(EResKeyFishSelection.PassiveTxt)
+        fishBtn = GetWidget(EResKeyFishSelection.FishBtn)
+        effectBtn = GetWidget(EResKeyFishSelection.EffectBtn)
+
+        effectLayout = GetWidget(EResKeyFishSelection.EffectLayout)
+        effectContainer = GetWidget(EResKeyFishSelection.EffectContainer)
+
+        notUnlockedTxt = GetWidget(EResKeyFishSelection.NotUnlockedTxt)
+        notUnlockedTxt<UIWidget>.Active = false
+        notUnlockedTxt<UIWidgetLabel>.Content = LocString{"TXT_FISH_NOT_UNLOCKED", {} }
+    }
+
+    func DeleteFishSelectionUI() {
+        if(fishSelectionUI != nil) {
+            DestroyCustomUI(fishSelectionUI)
+            fishSelectionUI = nil
+        }
+    }
+
+    func GetWidget(key EResKeyFishSelection) entity<UIWidget>{
+        return GetWidgetFromCustomUI(thisEntity<Player>, fishSelectionUI, Res.FishSelection[key])
+    }
+
+    func ToggleSelectionUI() {
+        fishSelectionUI<CustomUI>.IsVisible = false
+    }
+
+    func UpdateEffectList() {
+        var children List<entity<UIWidget>> = GetChildren(effectLayout) as List<entity<UIWidget>>
+
+        for i = 0, 9, 1 {
+            var displayIndex int = (i + 1) + ((currentFishPage - 1) * 9)
+            children[i]<EffectItem>.Init(displayIndex)
+        }
+    }
+
+    func UpdateFishList() {
+        var children List<entity<UIWidget>> = GetChildren(fishLayout) as List<entity<UIWidget>>
+
+        for i = 0, 9, 1 {
+            var displayIndex int = (i + 1) + ((currentFishPage - 1) * 9)
+            children[i]<FishItem>.Init(displayIndex)
+        }
+    }
+
+    func LoadNextFishPage() {
+        if(currentFishPage >= 3) {
+            return
+        }
+
+        currentFishPage += 1
+        UpdateFishList()
+        UpdateNavigationButtons()
+    }
+
+    func LoadPreviousFishPage() {
+        if(currentFishPage <= 1) {
+            return
+        }
+
+        currentFishPage -= 1
+        UpdateFishList()
+        UpdateNavigationButtons()
+    }
+
+    func GetFirstFishItem() entity<FishItemWidget> {
+        return GetChildren(fishLayout)[0] as entity<FishItemWidget>
+    }
+
+    func GetFirstEffectItem() entity<EffectItemWidget> {
+        return GetChildren(effectLayout)[0] as entity<EffectItemWidget>
+    }
+
+    func UpdateFishContainer(fishID string) {
+        fishContainer<UIWidgetContainer>.Resource = Res.Prefab[fishID as EResKeyPrefab]
+    }
+
+    func CreateRingTween() {
+        CreateTween(
+            ringContainer<UIWidgetContainer>,
+            UIWidgetContainer.Rotation,
+            Vector3{75, 0, 0},
+            Vector3{75, 0, 360},
+            TweenStyle.Loop,
+            TweenCurve.LinearCurve,
+            5000,
+            out var _tween,
+            true,
+        )
+    }
+
+    func UpdateTitleText(seconds int ) {
+        if(titleTxt != nil) {
+            titleTxt<UIWidgetLabel>.Content = LocString{"TXT_FISH_SELECT", {seconds} }
+        }
+    }
+    
+    func UpdateNavigationButtons() {
+        prevBtn<UIWidget>.Active = (currentFishPage > 1)
+        nextBtn<UIWidget>.Active = (currentFishPage < 3)
+    }
+
+    func UpdatePassiveText(fishID string) {
+        passiveTxt<UIWidgetLabel>.Content = StringUtils.GetFishPassiveKey(fishID)
+    }
+
+    func ChangeTab(tab TabType) {
+        currentTab = tab
+        fishLayout<UIWidget>.Active = (currentTab == TabType.Fish)
+        effectLayout<UIWidget>.Active = (currentTab == TabType.Effect)
+
+        nextBtn<UIWidget>.Active = (currentTab == TabType.Fish)
+        prevBtn<UIWidget>.Active = (currentTab == TabType.Fish)
+
+        ChangeTabButtons()
+    }
+
+    func ChangeTabButtons() {
+        if(currentTab == TabType.Fish) {
+            fishBtn<UIWidgetButton>.SpriteResource = Res.Sprite[EResKeySprite.Tab]
+            GetChildByIndex(fishBtn, 0)<UIWidgetLabel>.Color = #00FFFF
+
+            effectBtn<UIWidgetButton>.SpriteResource = Res.Sprite[EResKeySprite.None]
+            GetChildByIndex(effectBtn, 0)<UIWidgetLabel>.Color = #FFD800
+
+        } else if (currentTab == TabType.Effect) {
+            fishBtn<UIWidgetButton>.SpriteResource = Res.Sprite[EResKeySprite.None]
+            GetChildByIndex(fishBtn, 0)<UIWidgetLabel>.Color = #FFD800
+
+            effectBtn<UIWidgetButton>.SpriteResource = Res.Sprite[EResKeySprite.Tab]
+            GetChildByIndex(effectBtn, 0)<UIWidgetLabel>.Color = #00FFFF
+        }
+    }
+
+    func UpdateEffectContainer(effectID string) {
+        SetActive(effectContainer<UIWidgetContainer>, false)
+        effectContainer<UIWidgetContainer>.Resource = Res.Prefab[effectID as EResKeyPrefab] as entity<Entity>
+        SetActive(effectContainer<UIWidgetContainer>, true)
+    }
+
+    func GetCurrentTab() TabType {
+        return currentTab
+    }
+
+    func ToggleNotUnlockedText(isShow bool) {
+        notUnlockedTxt<UIWidget>.Active = isShow
+    }
+
+    func SetNotUnlockedText(text string) {
+        notUnlockedTxt<UIWidgetLabel>.Content = text
+    }
+}

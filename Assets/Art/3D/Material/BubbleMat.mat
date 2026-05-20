@@ -1,0 +1,102 @@
+{
+  "_tag": {
+    "type": "Material"
+  },
+  "_entityId": "zPCHp5zv",
+  "children": [],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "shader": {
+    "fileId": "s-ea4a068a-065d-4b63-89b5-0ebcf49e2b14",
+    "filePath": "lib://ffshaders/BRMobile/UGC/AlphaBlendColor",
+    "_tag": {
+      "type": "GFileRefer"
+    },
+    "fileType": "shader"
+  },
+  "paramValue": {
+    "_Color": {
+      "r": 52,
+      "g": 189,
+      "b": 255,
+      "a": 0.5
+    },
+    "_Brightness": 1,
+    "_MainTex": {
+      "Texture": {
+        "fileId": "5gyn4l6hrg-m9tfswvb-84bfl0licon",
+        "filePath": "Assets\\Art\\3D\\Material\\bubble_texture.png",
+        "_tag": {
+          "type": "GFileRefer"
+        },
+        "fileType": "texture"
+      },
+      "Tiling": {
+        "x": 1,
+        "y": 1
+      },
+      "Offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "_CullMode": 2,
+    "_BumpMap": {
+      "Texture": null,
+      "Tiling": {
+        "x": 1,
+        "y": 1
+      },
+      "Offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "_Mask": {
+      "Texture": null,
+      "Tiling": {
+        "x": 1,
+        "y": 1
+      },
+      "Offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "_MaskColor": {
+      "r": 64,
+      "g": 115,
+      "b": 235,
+      "a": 1
+    },
+    "_TintColor": {
+      "r": 64,
+      "g": 115,
+      "b": 235,
+      "a": 1
+    },
+    "_NormalGlossMap": {
+      "Texture": null,
+      "Tiling": {
+        "x": 1,
+        "y": 1
+      },
+      "Offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "BlendMode": "Cutoff",
+    "_Cutoff": 0.5
+  }
+}
+//"{FE:{"v":"1.12.3559061","c":{"FF":4701},"s":100}

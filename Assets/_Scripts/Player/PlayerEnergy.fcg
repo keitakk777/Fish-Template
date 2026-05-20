@@ -1,0 +1,103 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "../HUD/PlayerEnergyUI.fcg" as PlayerEnergyUI
+import "Math.fcc" as Math
+import "./PlayerSpeed.fcg" as PlayerSpeed
+import "Workflow.fcc" as Workflow
+import "./PlayerController.fcg" as PlayerController
+import "./PlayerModel.fcg" as PlayerModel
+
+[platform_client]
+graph PlayerEnergy {
+    maxEnergy int = 100
+    energy int = 0
+
+    isCharging bool = false
+    regenEnergy int = 1
+
+    event OnAwake() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        energy = maxEnergy
+        thisEntity<PlayerEnergyUI>.UpdateEnergyUI(energy, maxEnergy)
+    }
+
+    event OnSetPlayerConfig() {
+        maxEnergy = thisEntity<PlayerController>.totalMana
+        while(energy != maxEnergy) {
+            energy = maxEnergy
+            regenEnergy = thisEntity<PlayerController>.regenMana
+            thisEntity<PlayerEnergyUI>.UpdateEnergyUI(energy, maxEnergy)
+        }
+    }
+
+    event OnStartChargeEnergy() {
+        if(isCharging) {
+            return
+        }
+
+        isCharging = true
+
+        while(energy < maxEnergy && isCharging) {
+            AddEnergy(regenEnergy)
+            WaitForMillisecond(1000)
+        }
+
+        isCharging = false
+    }
+
+    event OnBeRevived() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        
+        AddEnergy(maxEnergy)
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        
+        if(phase<Phase>.Index == PhaseEnum.End) {
+            isCharging = false
+        }
+    }
+
+    func AddEnergy(amount int) {
+        energy = Clamp(energy + amount, 0, maxEnergy) as int
+        thisEntity<PlayerEnergyUI>.UpdateEnergyUI(energy, maxEnergy)
+    }
+
+    func ConsumeEnergy(amount int) {
+        energy = Clamp(energy - amount, 0, maxEnergy) as int
+        thisEntity<PlayerEnergyUI>.UpdateEnergyUI(energy, maxEnergy)
+    }
+
+    func GetEnergy() int {
+        return energy
+    }
+
+    func AddExtraEnergy() {
+        if(thisEntity<PlayerModel>.GetCurrentFishID() != globalEntity<Global>.KillManaFish && thisEntity<PlayerModel>.GetCurrentFishID() != globalEntity<Global>.PowerFish) {
+            return
+        }
+
+        var amount int = 0
+        
+        if(thisEntity<PlayerModel>.GetCurrentFishID() == globalEntity<Global>.KillManaFish) {
+            amount = Math.Round(maxEnergy * 0.25)
+
+        } else if (thisEntity<PlayerModel>.GetCurrentFishID() == globalEntity<Global>.PowerFish) {
+            amount = Math.Round(maxEnergy * 0.15)
+        }
+
+        AddEnergy(amount)
+    }
+
+    func CheckEnergyIsNotFull() bool {
+        return energy < Math.Round((maxEnergy as float) * 0.75)
+    }
+}

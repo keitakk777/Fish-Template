@@ -1,0 +1,78 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "Map.fcc" as Map
+import "List.fcc" as List
+import "LevelObject.fcc" as LevelObject
+import "Player.fcc" as Player
+import "Workflow.fcc" as Workflow
+
+[platform_server]
+graph PlayerSnowSkill {
+    // Object pooling for snows
+    playerSnows Map<entity<Player>, List<entity<LevelObject>>> = Map<entity<Player>, List<entity<LevelObject>>>{}
+    maxSnowsPerPlayer int = 3
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(phase<Phase>.Index == PhaseEnum.Result) {
+            for player, value in playerSnows {
+                CleanupPlayerSnows(player)
+            }
+        }
+    }
+
+    event OnPlayerQuit(player entity<Player>) {
+        CleanupPlayerSnows(player)
+    }
+
+    func OnCreateSnow(player entity<Player>) {
+        InitializePlayerSnowPool(player)
+
+        var snowList = playerSnows[player]
+        var snow entity<LevelObject>
+
+        if(List.Length(snowList) < maxSnowsPerPlayer) {
+            CreateFromPrefab(out var _snow, Res.Prefab[EResKeyPrefab.Snow])
+            snow = _snow<LevelObject>
+            snow<Transform>.Position = player<Player>.Position
+            snow<SnowField>.Owner = player<Player>
+
+        } else {
+            snow = snowList[0]
+            snow<Transform>.Position = player<Player>.Position
+            snow<SnowField>.Owner = player<Player>
+            SetActive(snow, true)
+            List.RemoveAt(snowList, 0)
+        }
+
+        List.Append(snowList, snow)
+    }
+
+    event OnSnowDestroy(player entity<Player>, target entity<Player>, snow entity<LevelObject>) {
+        SetActive(snow, false)
+        DispatchEventToEntity(OnPlayerSpeedDown, target, PlatformType.Server, List<object>{})
+
+        InitializePlayerSnowPool(player)
+    }
+
+    // Initialize mine pool for a player
+    func InitializePlayerSnowPool(player entity<Player>) {
+        if !Map.ContainKey(playerSnows, player) {
+            playerSnows[player] = List<entity<LevelObject>>{}
+        }
+    }
+
+    // Clean up all snows for a player (useful when player leaves)
+    func CleanupPlayerSnows(player entity<Player>) {
+        if Map.ContainKey(playerSnows, player) {
+            var snowList = playerSnows[player]
+            for i = 0, List.Length(snowList), 1 {
+                var snow = snowList[i]
+                if snow != nil {
+                    Destroy(snow)
+                }
+            }
+            List.Clear(snowList)
+        }
+    }
+}

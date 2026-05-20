@@ -1,0 +1,198 @@
+{
+  "fileId": "1wapcjqqylt-m85tgzu6-uw2u8ec36w",
+  "globalscale": 5,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "turtle-green.~@FFSKIN",
+        "MeshName": "turtle-green",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      }
+    ],
+    "BoneInfos": [
+      {
+        "Name": "fish-turtle-green.sk",
+        "BoneNodes": [
+          {
+            "ChildBones": [],
+            "BoneName": "turtle-green"
+          },
+          {
+            "ChildBones": [
+              {
+                "ChildBones": [
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [],
+                                "BoneName": "Bone.002_end"
+                              }
+                            ],
+                            "BoneName": "Bone.002"
+                          },
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [],
+                                    "BoneName": "Bone.005_end"
+                                  }
+                                ],
+                                "BoneName": "Bone.005"
+                              }
+                            ],
+                            "BoneName": "Bone.004"
+                          }
+                        ],
+                        "BoneName": "Bone.003"
+                      }
+                    ],
+                    "BoneName": "Bone.001"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [],
+                                    "BoneName": "Bone.009_end"
+                                  }
+                                ],
+                                "BoneName": "Bone.009"
+                              }
+                            ],
+                            "BoneName": "Bone.008"
+                          }
+                        ],
+                        "BoneName": "Bone.007"
+                      }
+                    ],
+                    "BoneName": "Bone.006"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [],
+                                    "BoneName": "Bone.013_end"
+                                  }
+                                ],
+                                "BoneName": "Bone.013"
+                              }
+                            ],
+                            "BoneName": "Bone.012"
+                          }
+                        ],
+                        "BoneName": "Bone.011"
+                      }
+                    ],
+                    "BoneName": "Bone.010"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [],
+                        "BoneName": "Bone.015.R_end"
+                      }
+                    ],
+                    "BoneName": "Bone.015.R"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [],
+                        "BoneName": "Bone.015.L_end"
+                      }
+                    ],
+                    "BoneName": "Bone.015.L"
+                  }
+                ],
+                "BoneName": "Bone"
+              }
+            ],
+            "BoneName": "turtle-green.001"
+          }
+        ],
+        "OrgExtName": ".sk"
+      }
+    ],
+    "Anims": [
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Scene.Anim",
+        "Size": 16960,
+        "ClipData": {
+          "Name": "Scene",
+          "BakeStart": 0.0416666679084301,
+          "BakeStop": 1.3333333730697632,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      }
+    ],
+    "ManifestJSON": {
+      "FBXName": "fish-turtle-green",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "ocean-opaque.004"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "turtle-green",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "enabletangent": false
+}

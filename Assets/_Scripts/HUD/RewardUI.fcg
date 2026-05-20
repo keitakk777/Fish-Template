@@ -1,0 +1,55 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as Hud
+import "./PlayerRewardUI.fcg" as PlayerRewardUI
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+import "./DefaultUI.fcg" as DefaultUI
+import "../Player/PlayerWallet.fcg" as PlayerWallet
+import "../Player/PlayerLogin.fcg" as PlayerLogin
+import "../Components/RewardItem.fcg" as RewardItem
+
+[platform_client]
+graph RewardUI {
+
+    event OnButtonClicked(player entity<Player>, button entity<UIWidgetButton>) {
+        if(button == player<PlayerRewardUI>.GetWidget(EResKeyDailyReward.OpenBtn) || button == player<PlayerRewardUI>.GetWidget(EResKeyDailyReward.CloseBtn)) {
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.ButtonClick)
+            player<PlayerRewardUI>.ToggleRewardUI()
+            return
+        }
+
+        var day int = button<RewardItemWidget>.Day
+        if(day != 0) {
+            var rewardStatus = button<RewardItemWidget>.Status
+            if(rewardStatus == RewardStatus.Locked) {
+                player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_REWARD_LOCKED", {} })
+                player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+                return
+
+            } else if (rewardStatus == RewardStatus.NotClaimed) {
+                player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_REWARD_SUCCESS", {} })
+                button<RewardItem>.SetDataForPlayer(RewardStatus.Claimed)
+                player<PlayerLogin>.UpdateReward(day, RewardStatus.Claimed)
+
+                // TODO: Handle claim reward logic here
+                var amount = button<RewardItemWidget>.Amount
+                ClaimReward(player, amount)
+
+                player<PlayerRewardUI>.ToggleRedPoint(false)
+
+            } else if (rewardStatus == RewardStatus.Claimed) {
+                player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_REWARD_CLAIMED", {} })
+                player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+                return
+            }
+        }
+    }
+
+    func ClaimReward(player entity<Player>, amount int) {
+        player<PlayerWallet>.AddCoin(amount)
+        player<PlayerWallet>.AddEarnedCoin(amount)
+        player<PlayerSFX>.PlaySFX(PlayerSFXType.Coin)
+        DispatchEventToEntity(OnSyncWalletData, player, PlatformType.Server, List<object>{player<PlayerWallet>.GetCoin()})
+    }
+
+}

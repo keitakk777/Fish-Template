@@ -1,0 +1,128 @@
+{
+  "fileId": "w97qyraa78-m8xx3ukm-k3l2ce384dp",
+  "globalscale": 1.5,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "shark.003.~@FFSKIN",
+        "MeshName": "shark.003",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      }
+    ],
+    "BoneInfos": [
+      {
+        "Name": "new_shark_white.sk",
+        "BoneNodes": [
+          {
+            "ChildBones": [
+              {
+                "ChildBones": [
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [
+                                      {
+                                        "ChildBones": [],
+                                        "BoneName": "Bone.004_end_end"
+                                      }
+                                    ],
+                                    "BoneName": "Bone.004_end"
+                                  }
+                                ],
+                                "BoneName": "Bone.004"
+                              }
+                            ],
+                            "BoneName": "Bone.003"
+                          }
+                        ],
+                        "BoneName": "Bone.002"
+                      }
+                    ],
+                    "BoneName": "Bone.001"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [],
+                                "BoneName": "Bone.006_end_end"
+                              }
+                            ],
+                            "BoneName": "Bone.006_end"
+                          }
+                        ],
+                        "BoneName": "Bone.006"
+                      }
+                    ],
+                    "BoneName": "Bone.005"
+                  }
+                ],
+                "BoneName": "Bone"
+              }
+            ],
+            "BoneName": "shark"
+          },
+          {
+            "ChildBones": [],
+            "BoneName": "shark.003"
+          }
+        ],
+        "OrgExtName": ".sk"
+      }
+    ],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "new_shark_white",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "ocean-opaque"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "shark.003",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              -1.69035e-9,
+              2.34693e-9,
+              -0.278585
+            ],
+            "Rotation": [
+              -90,
+              -3.53732e-8,
+              -1.28729e-7
+            ],
+            "Scale": [
+              219.488,
+              219.488,
+              219.488
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "enabletangent": false
+}

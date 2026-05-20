@@ -1,0 +1,64 @@
+{
+  "_tag": {
+    "type": "UGCPlayerEntity"
+  },
+  "_entityId": "uauvowyb",
+  "children": [],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "gender": 0,
+  "avatarRef": {
+    "fileId": "yrlq3ix2jas-m86r0kx5-bwhb6k6buxk",
+    "filePath": "Assets\\_Prefabs\\Fishes\\Clownfish\\fish-clownfish-black.prefab",
+    "_tag": {
+      "type": "GFileRefer"
+    },
+    "fileType": "prefab"
+  },
+  "disableOtherAnimation": true,
+  "scale": 1.5,
+  "_preAnimClip": {
+    "fileId": "qykqwy55ezg-m85tgsxx-hk6efe0p03r-Scene.Anim",
+    "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\clownfish\\fish-clownfish-black.fbx\\Scene.anim",
+    "_tag": {
+      "type": "GFileRefer"
+    },
+    "fileType": "anim"
+  },
+  "playerActionMap": {
+    "Stand_Idle@Fist": {
+      "fileId": "qykqwy55ezg-m85tgsxx-hk6efe0p03r-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\clownfish\\fish-clownfish-black.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    },
+    "Run_F@Fist": {
+      "fileId": "qykqwy55ezg-m85tgsxx-hk6efe0p03r-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\clownfish\\fish-clownfish-black.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    },
+    "Dash_Run_F@Fist": {
+      "fileId": "qykqwy55ezg-m85tgsxx-hk6efe0p03r-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\clownfish\\fish-clownfish-black.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    }
+  }
+}
+//"{FE:{"v":"1.13.3696926","c":{"FF":4901},"s":100}

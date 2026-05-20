@@ -1,0 +1,123 @@
+import "Playable.fcc" as Playable
+import "Workflow.fcc" as Workflow
+import "Hud.fcc" as Hud
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "../Utils/TweenCurve.fcg" as TweenCurve
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+
+[platform_client]
+graph PlayerTipUI {
+    tipUI entity<CustomUI>
+    tip entity<UIWidget>
+    tipTxt entity<UIWidget>
+
+    tipTween entity<Tween>
+    tipMap Map<TipType, string>
+
+    duration int = 3
+    isShowing bool = false
+
+    event OnAwake() {
+        tipMap = Map<TipType, string>{
+            TipType.Eat : LocString{"TXT_REASON_EAT", {} },
+            TipType.Mine : LocString{"TXT_REASON_MINE", {} },
+            TipType.Rocket : LocString{"TXT_REASON_ROCKET", {} },
+            TipType.Coin : LocString{"TXT_TIP_COIN", {} },
+            TipType.Food : LocString{"TXT_TIP_FOOD", {} },
+        }
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.End || phase<Phase>.Index == PhaseEnum.Result) {
+            DeleteTipUI()
+        }
+    }
+
+    event OnShowTipUI(tipType int, isWarning bool) {
+        if(thisEntity != GetLocalPlayer() || isShowing) {
+            return
+        }
+
+        // Set sprite based on the tip type
+        if(isWarning) {
+            thisEntity<PlayerSFX>.PlaySFX(PlayerSFXType.Warning)
+            tip<UIWidgetImage>.SpriteName = Res.Sprite[EResKeySprite.rocket_warning]
+        } else {
+            thisEntity<PlayerSFX>.PlaySFX(PlayerSFXType.Tip)
+            tip<UIWidgetImage>.SpriteName = Res.Sprite[EResKeySprite.kill_notification]
+        }
+
+        ShowTip(tipMap[tipType as TipType])
+
+        Reset(tipTween)
+        Play(tipTween, true)
+
+        isShowing = true
+        duration = 3 
+
+        while(isShowing && duration > 0) {
+            WaitForMillisecond(1000)
+            duration -= 1
+        }
+
+        isShowing = false
+        Pause(tipTween)
+        HideTip()
+    }
+
+    func CreateTipUI() {
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.Tip])
+        tipUI = _hud<CustomUI>
+        tipUI<CustomUI>.IsVisible = true
+        tipUI<CustomUI>.Depth = UILayer.Energy
+
+        tip = GetWidget(EResKeyTip.Tip)
+        tipTxt = GetWidget(EResKeyTip.TipTxt)
+        CreateTipTween()
+    }
+
+    func GetWidget(key EResKeyTip) entity<UIWidget>{
+        return GetWidgetFromCustomUI(thisEntity<Player>, tipUI, Res.Tip[key])
+    }
+
+    func DeleteTipUI() {
+        if(tipUI != nil) {
+            DestroyCustomUI(tipUI)
+            tipUI = nil
+        }
+    }
+
+    func ShowTip(content string) {
+        if(tipUI == nil) {
+            CreateTipUI()
+        }
+
+        tip<UIWidget>.Active = true
+        tipTxt<UIWidgetLabel>.Content = content
+    }
+
+    func HideTip() {
+        tip<UIWidget>.Active = false
+    }
+
+    func CreateTipTween() {
+        CreateTween(
+            tip,
+            UIWidget.Width,
+            100,
+            350,
+            TweenStyle.Once,
+            TweenCurve.LinearCurve,
+            500,
+            out var _tween,
+            false,
+        )
+        tipTween = _tween<Tween>
+    }
+}

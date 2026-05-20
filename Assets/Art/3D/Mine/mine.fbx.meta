@@ -1,0 +1,127 @@
+{
+  "fileId": "qh7s2aj2bwp-mg5z2a2k-a40q168ippn",
+  "globalscale": 50,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Sphère.001.~@FFFUB",
+        "MeshName": "Sphère.001",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "mine",
+      "ImportSucceeded": true,
+      "MaterialCount": 14,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Matériau.002"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Matériau.001"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Matériau"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "Matériau.003"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "Matériau.004"
+        },
+        {
+          "Index": 5,
+          "MaterialName": "Matériau.005"
+        },
+        {
+          "Index": 6,
+          "MaterialName": "Matériau.006"
+        },
+        {
+          "Index": 7,
+          "MaterialName": "Matériau.007"
+        },
+        {
+          "Index": 8,
+          "MaterialName": "Matériau.008"
+        },
+        {
+          "Index": 9,
+          "MaterialName": "Matériau.009"
+        },
+        {
+          "Index": 10,
+          "MaterialName": "Matériau.013"
+        },
+        {
+          "Index": 11,
+          "MaterialName": "Matériau.014"
+        },
+        {
+          "Index": 12,
+          "MaterialName": "Matériau.015"
+        },
+        {
+          "Index": 13,
+          "MaterialName": "Matériau.016"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Sphère.001",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              56.1769,
+              0
+            ],
+            "Rotation": [
+              -90,
+              5.94908e-13,
+              -180
+            ],
+            "Scale": [
+              82.4967,
+              82.4967,
+              82.4967
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "qh7s2aj2bwp-mg5z2a2k-a40q168ippn-Sphère.001.~@FFFUB": 0
+  },
+  "enabletangent": false
+}

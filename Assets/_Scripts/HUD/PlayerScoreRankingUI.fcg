@@ -1,0 +1,69 @@
+import "Convert.fcc" as Convert
+import "Hud.fcc" as Hud
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "../Player/PlayerScore.fcg" as PlayerScore
+import "../Components/LeaderboardItem.fcg" as LeaderboardItem
+
+[platform_client]
+graph PlayerScoreRankingUI {
+
+    scoreRankingUI entity<CustomUI>
+    layout entity<UIWidget>
+    yourRankTxt entity<UIWidget>
+    yourNameTxt entity<UIWidget>
+    yourScoreTxt entity<UIWidget>
+
+    event OnAwake() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        CreateScoreRankingUI()
+    }
+
+    event OnReadScoreRankingData(topPlayers List<object>, playerRank string) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        UpdateRankingUI(topPlayers)
+        UpdateYourRank(playerRank)
+    }
+
+    func CreateScoreRankingUI() {
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.ScoreRanking])
+        scoreRankingUI = _hud<CustomUI>
+        scoreRankingUI<CustomUI>.IsVisible = true
+
+        scoreRankingUI<CustomUI>.InScene = true
+        scoreRankingUI<CustomUI>.WorldPosition = Vector3{-7, 11, -69.5}
+
+        scoreRankingUI<CustomUI>.Scale = Vector3{10, 7, 10}
+        scoreRankingUI<CustomUI>.Rotation = Vector3{0, 180, 0}
+
+        layout = GetWidget(EResKeyScoreRanking.Layout)
+        yourRankTxt = GetWidget(EResKeyScoreRanking.YourNumberTxt)
+        yourNameTxt = GetWidget(EResKeyScoreRanking.YourNameTxt)
+        yourScoreTxt = GetWidget(EResKeyScoreRanking.YourScoreTxt)
+    }
+
+    func GetWidget(key EResKeyScoreRanking) entity<UIWidget>{
+        return GetWidgetFromCustomUI(thisEntity<Player>, scoreRankingUI, Res.ScoreRanking[key])
+    }
+
+    
+    func UpdateYourRank(playerRank string) {
+        yourRankTxt<UIWidgetLabel>.Content = playerRank
+        yourNameTxt<UIWidgetLabel>.Content = thisEntity<Player>.NickName
+        yourScoreTxt<UIWidgetLabel>.Content = ToString(thisEntity<PlayerScore>.GetPlayerScore())
+    }
+
+    func UpdateRankingUI(topPlayers List<object>) {
+        var children = GetChildren(layout) as List<entity<LeaderboardItemWidget>>
+        for key, leaderboardItem in children {
+            leaderboardItem<LeaderboardItem>.InitData(topPlayers[key] as List<string>)
+        }
+    }
+}

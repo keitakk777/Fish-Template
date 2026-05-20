@@ -1,0 +1,64 @@
+{
+  "_tag": {
+    "type": "UGCPlayerEntity"
+  },
+  "_entityId": "uauvowyb",
+  "children": [],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "gender": 0,
+  "avatarRef": {
+    "fileId": "wxwfhqc5t0q-m86r1qe9-i02n3nz2evg",
+    "filePath": "Assets\\_Prefabs\\Fish Koi\\fish-koi-ogon.prefab",
+    "_tag": {
+      "type": "GFileRefer"
+    },
+    "fileType": "prefab"
+  },
+  "disableOtherAnimation": true,
+  "scale": 1.5,
+  "_preAnimClip": {
+    "fileId": "13gq7t7a73h-m85th0wf-rh6dwhidgce-Scene.Anim",
+    "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\koi\\fish-koi-bekko.fbx\\Scene.anim",
+    "_tag": {
+      "type": "GFileRefer"
+    },
+    "fileType": "anim"
+  },
+  "playerActionMap": {
+    "Stand_Idle@Fist": {
+      "fileId": "6e4ebmotsky-m85th214-jvv18aeekpj-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\koi\\fish-koi-ogon.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    },
+    "Run_F@Fist": {
+      "fileId": "6e4ebmotsky-m85th214-jvv18aeekpj-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\koi\\fish-koi-ogon.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    },
+    "Dash_Run_F@Fist": {
+      "fileId": "6e4ebmotsky-m85th214-jvv18aeekpj-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\koi\\fish-koi-ogon.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    }
+  }
+}
+//"{FE:{"v":"1.12.3513000","c":{"FF":4701},"s":100}

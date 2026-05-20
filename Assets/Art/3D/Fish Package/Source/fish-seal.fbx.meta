@@ -1,0 +1,190 @@
+{
+  "fileId": "m2kqu3kqh7r-m916uyk6-sdp0v4ak7ut",
+  "globalscale": 3.5,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "seal.001.~@FFSKIN",
+        "MeshName": "seal.001",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      }
+    ],
+    "BoneInfos": [
+      {
+        "Name": "fish-seal.sk",
+        "BoneNodes": [
+          {
+            "ChildBones": [
+              {
+                "ChildBones": [
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [
+                                      {
+                                        "ChildBones": [
+                                          {
+                                            "ChildBones": [],
+                                            "BoneName": "Bone.008_end"
+                                          }
+                                        ],
+                                        "BoneName": "Bone.008"
+                                      }
+                                    ],
+                                    "BoneName": "Bone.004"
+                                  }
+                                ],
+                                "BoneName": "Bone.003"
+                              }
+                            ],
+                            "BoneName": "Bone.002"
+                          }
+                        ],
+                        "BoneName": "Bone.007"
+                      }
+                    ],
+                    "BoneName": "Bone.001"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [],
+                                "BoneName": "Bone.006_end"
+                              }
+                            ],
+                            "BoneName": "Bone.006"
+                          }
+                        ],
+                        "BoneName": "Bone.009"
+                      }
+                    ],
+                    "BoneName": "Bone.005"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [],
+                                "BoneName": "hand.003.R_end"
+                              }
+                            ],
+                            "BoneName": "hand.003.R"
+                          }
+                        ],
+                        "BoneName": "hand.002.R"
+                      }
+                    ],
+                    "BoneName": "hand.001.R"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [],
+                                "BoneName": "hand.003.L_end"
+                              }
+                            ],
+                            "BoneName": "hand.003.L"
+                          }
+                        ],
+                        "BoneName": "hand.002.L"
+                      }
+                    ],
+                    "BoneName": "hand.001.L"
+                  }
+                ],
+                "BoneName": "Bone"
+              }
+            ],
+            "BoneName": "seal.002"
+          },
+          {
+            "ChildBones": [],
+            "BoneName": "seal.001"
+          }
+        ],
+        "OrgExtName": ".sk"
+      }
+    ],
+    "Anims": [
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Scene.Anim",
+        "Size": 16720,
+        "ClipData": {
+          "Name": "Scene",
+          "BakeStart": 0.0416666679084301,
+          "BakeStop": 1.3333333730697632,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      }
+    ],
+    "ManifestJSON": {
+      "FBXName": "fish-seal",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "ocean-opaque.005"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "seal.001",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "enabletangent": false
+}

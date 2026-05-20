@@ -1,0 +1,53 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as Hud
+import Res from "EditorGenLib.fcc"
+import "Workflow.fcc" as Workflow
+
+[platform_client]
+graph PlayerDebugUI {
+
+    debugUI entity<CustomUI>
+    expBtn entity<UIWidget>
+    bigExpBtn entity<UIWidget>
+    phaseBtn entity<UIWidget>
+
+    event OnAwake() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        CreateDebugUI()
+        debugUI<CustomUI>.IsVisible = globalEntity<Global>.DebugMode
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        if(phase<Phase>.Index == PhaseEnum.End) {
+            DeleteDebugUI()
+        }
+    }
+
+    func CreateDebugUI() {
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.Debug])
+        debugUI = _hud<CustomUI>
+        debugUI<CustomUI>.IsVisible = true
+        debugUI<CustomUI>.Depth = UILayer.Energy
+        expBtn = GetWidget(EResKeyDebug.ExpBtn)
+        bigExpBtn = GetWidget(EResKeyDebug.BigExpBtn)
+        phaseBtn = GetWidget(EResKeyDebug.PhaseBtn)
+    }
+
+    func DeleteDebugUI() {
+        if(debugUI != nil) {
+            DestroyCustomUI(debugUI)
+            debugUI = nil
+        }
+    }
+
+    func GetWidget(key EResKeyDebug) entity<UIWidget>{
+        return GetWidgetFromCustomUI(thisEntity<Player>, debugUI, Res.Debug[key])
+    }
+
+}

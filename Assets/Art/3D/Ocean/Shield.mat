@@ -1,0 +1,48 @@
+{
+  "_tag": {
+    "type": "Material"
+  },
+  "_entityId": "yfzV8dx6",
+  "children": [],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "shader": {
+    "fileId": "s-ea4a068a-065d-4b63-89b5-0ebcf49e2b14",
+    "filePath": "lib://ffshaders/BRMobile/UGC/AlphaBlendColor",
+    "_tag": {
+      "type": "GFileRefer"
+    },
+    "fileType": "shader"
+  },
+  "paramValue": {
+    "_Color": {
+      "r": 255,
+      "g": 216,
+      "b": 0,
+      "a": 0.6
+    },
+    "_Brightness": 1,
+    "_MainTex": {
+      "Texture": null,
+      "Tiling": {
+        "x": 1,
+        "y": 1
+      },
+      "Offset": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "_CullMode": 2
+  }
+}
+//"{FE:{"v":"1.14.3883376","c":{"FF":5001},"s":100}

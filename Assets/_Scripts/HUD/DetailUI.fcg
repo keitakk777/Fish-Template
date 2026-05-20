@@ -1,0 +1,18 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "./PlayerDetailUI.fcg" as PlayerDetailUI
+import "Hud.fcc" as Hud
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+
+[platform_client]
+graph DetailUI {
+
+    event OnButtonClicked(player entity<Player>, button entity<UIWidgetButton>) {
+        if(button == player<PlayerDetailUI>.GetWidget(EResKeyDetail.DetailBtn)) {
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.ButtonClick)
+            // player<PlayerDetailUI>.ToggleDetailUI()
+            DispatchEventToEntity(OnShowDetailPanel, player, PlatformType.Client, List<object>{})
+        }
+    }
+
+}

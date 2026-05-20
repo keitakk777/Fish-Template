@@ -1,0 +1,89 @@
+import "Hud.fcc" as Hud
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "Workflow.fcc" as Workflow
+import "../Components/RewardItem.fcg" as RewardItem
+
+[platform_client]
+graph PlayerRewardUI {
+    rewardUI entity<CustomUI>
+    rewardPanel entity<UIWidget>
+    openBtn entity<UIWidget>
+    closeBtn entity<UIWidget>
+    background entity<UIWidget>
+    rewardLayout entity<UIWidget>
+    redPoint entity<UIWidget>
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Result || phase<Phase>.Index == PhaseEnum.End) {
+            DeleteRewardUI()
+        }
+    }
+
+    event OnBeRevived() {
+        if(globalEntity<Global>.CurrentPhaseIndex == PhaseEnum.Result) {
+            DeleteRewardUI()
+        }
+    }
+
+    func CreateRewardUI() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(rewardUI != nil) {
+            return
+        }
+
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.DailyReward])
+        rewardUI = _hud<CustomUI>
+        rewardUI<CustomUI>.IsVisible = true
+        rewardUI<CustomUI>.Depth = UILayer.Reward
+
+        rewardPanel = GetWidget(EResKeyDailyReward.RewardPanel)
+        rewardPanel<UIWidget>.Active = false
+
+        openBtn = GetWidget(EResKeyDailyReward.OpenBtn)
+        closeBtn = GetWidget(EResKeyDailyReward.CloseBtn)
+        background = GetWidget(EResKeyDailyReward.Background)
+        background<UIWidget>.Active = false
+
+        rewardLayout = GetWidget(EResKeyDailyReward.RewardLayout)
+        redPoint = GetWidget(EResKeyDailyReward.RedPoint)
+        redPoint<UIWidget>.Active = true
+    }
+
+    func GetWidget(key EResKeyDailyReward) entity<UIWidget>{
+        return GetWidgetFromCustomUI(thisEntity<Player>, rewardUI, Res.DailyReward[key])
+    }
+
+    func DeleteRewardUI() {
+        if(rewardUI != nil) {
+            DestroyCustomUI(rewardUI)
+            rewardUI = nil
+        }
+    }
+
+    func ToggleRewardUI() {
+        rewardPanel<UIWidget>.Active = !rewardPanel<UIWidget>.Active
+        background<UIWidget>.Active = rewardPanel<UIWidget>.Active
+    }
+
+    func UpdateRewardUI(rewards List<int>) {
+        var children = GetChildren(rewardLayout) as List<entity<RewardItemWidget>>
+        
+        for key, rewardItem in children {
+            rewardItem<RewardItem>.SetData(key + 1)
+            rewardItem<RewardItem>.SetDataForPlayer(rewards[key] as RewardStatus)
+        }
+    }
+
+    func ToggleRedPoint(isShow bool) {
+        redPoint<UIWidget>.Active = isShow
+    }
+}

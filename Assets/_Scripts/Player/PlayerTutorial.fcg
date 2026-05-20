@@ -1,0 +1,44 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Workflow.fcc" as Workflow
+import "./PlayerEnergy.fcg" as PlayerEnergy
+import "Player.fcc" as Player
+
+[platform_client]
+graph PlayerTutorial {
+    isLooping bool = false
+    loopCount int = 0
+    tutorialCount int = 0
+
+    event OnRoundStart(roundIndex int) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        isLooping = true
+        while(isLooping) {
+            WaitForMillisecond(1000)
+            loopCount += 1
+
+            if(loopCount % 30 == 0 && thisEntity<PlayerEnergy>.CheckEnergyIsNotFull() && thisEntity<Player>.PlayerStatus != PlayerStateType.Dead) {
+                DispatchEventToEntity(OnShowTipUI, thisEntity, PlatformType.Client, List<object>{TipType.Food, false})
+                tutorialCount += 1
+
+                if(tutorialCount == 3) {
+                    isLooping = false
+                    break
+                }
+            }
+        }
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.End || phase<Phase>.Index == PhaseEnum.Result) {
+            isLooping = false
+        }
+    }
+}

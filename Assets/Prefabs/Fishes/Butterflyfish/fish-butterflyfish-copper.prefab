@@ -1,0 +1,320 @@
+{
+  "_tag": {
+    "type": "Prefab"
+  },
+  "_entityId": "jeaHb3pV",
+  "children": [
+    {
+      "_tag": {
+        "type": "UGCSceneEntity",
+        "resourceId": ""
+      },
+      "_entityId": "jCLLGsoj",
+      "children": [],
+      "activeValue": {
+        "selfValue": true,
+        "valueTag": "activeValue"
+      },
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
+      "editorLockValue": false,
+      "editorVisibleValue": true,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "BTPath": [
+        null
+      ],
+      "visible": true,
+      "VisibilityLayer": 0,
+      "modelOptimization": 0,
+      "streamingLayer": "",
+      "attributes": [
+        2,
+        4
+      ],
+      "isTrigger": false,
+      "collidable": false,
+      "physicalLayer": 0,
+      "physicalMaterial": null,
+      "aoiSetting": 0,
+      "initialTypes": {},
+      "componentList": [
+        "AvatarAble",
+        "AnimationControllerAble",
+        "Collider",
+        "ColliderShape"
+      ],
+      "_filters": [
+        "node.withscript"
+      ],
+      "entityTagData": {
+        "tagPointers": []
+      },
+      "materials": [
+        null
+      ],
+      "colliders": [],
+      "IsNPC": false,
+      "Rigidbody": {
+        "Type": 3,
+        "Mass": 1,
+        "CenterOfMass": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "UseGravity": true,
+        "Drag": 0.05,
+        "AngularDrag": 0.05,
+        "FreezePosX": false,
+        "FreezePosY": false,
+        "FreezePosZ": false,
+        "FreezeRotX": false,
+        "FreezeRotY": false,
+        "FreezeRotZ": false
+      },
+      "isCreateAsEmpty": false,
+      "ecaScripts": [],
+      "ecaProps": {
+        "CustomLevelObject": {},
+        "LevelObject": {
+          "PROP_17285935": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "PROP_69172813": null,
+          "PROP_16669971": false,
+          "PROP_31633675": false,
+          "PROP_21860195": false,
+          "PROP_94229847": {
+            "type": "CustomEnum52864735",
+            "value": "E89369717"
+          }
+        },
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {},
+        "AvatarAble": {},
+        "MeshRender": {},
+        "AnimationControllerAble": {
+          "acRef": {
+            "fileId": "nangp90auy-m8gtmvq2-yddg4e3sp6i",
+            "filePath": "Assets\\Animations\\Fish Butterfly\\fish_butterfly_copper.ac",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ac"
+          }
+        },
+        "CustomComponent63310057": {
+          "PROP_74279055": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "PROP_90382613": 1,
+          "PROP_11732965": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "PROP_63181978": 10,
+          "PROP_34471374": 20,
+          "PROP_31860490": -1,
+          "PROP_74357430": {
+            "type": "CustomEnum66122376",
+            "value": "E34274624"
+          }
+        },
+        "Collider": {},
+        "ColliderShape": {},
+        "Rigidbody": {},
+        "CustomComponent38698421": {
+          "PROP_78694479": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "PROP_49592742": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "PROP_25842656": 0
+        }
+      },
+      "propsData": {},
+      "entityVersion": 3,
+      "_entityName": "fish-butterflyfish-copper",
+      "skeleton": {
+        "fileId": "pfn2x6n7au8-m85tgvrf-30wwg39s3vj-fish-butterflyfish-copper.sk",
+        "filePath": "Assets\\Art\\3D\\Fish Package\\Source\\im_fbx\\fish-butterflyfish-copper.fbx\\fish-butterflyfish-copper.sk",
+        "_tag": {
+          "type": "GFileRefer"
+        },
+        "fileType": "sk"
+      },
+      "boneEntity": {
+        "_tag": {
+          "type": "BoneContentEntity"
+        },
+        "_entityId": "lHbj4By5",
+        "children": [
+          {
+            "_tag": {
+              "type": "BoneMeshGroupEntity"
+            },
+            "_entityId": "awa16HED",
+            "children": [
+              {
+                "_tag": {
+                  "type": "BoneMeshEntity"
+                },
+                "_entityId": "UJeXtagZ",
+                "children": [],
+                "activeValue": {
+                  "selfValue": true,
+                  "valueTag": "activeValue"
+                },
+                "unlockedValue": {
+                  "selfValue": true,
+                  "valueTag": "unlockedValue"
+                },
+                "editorLockValue": false,
+                "editorVisibleValue": true,
+                "_mesh": {
+                  "fileId": "pfn2x6n7au8-m85tgvrf-30wwg39s3vj-butterflyfish-copper.~@FFSKIN",
+                  "filePath": "Assets\\Art\\3D\\Fish Package\\Source\\im_fbx\\fish-butterflyfish-copper.fbx\\butterflyfish-copper.mesh",
+                  "_tag": {
+                    "type": "GFileRefer"
+                  },
+                  "fileType": "mesh"
+                },
+                "_cloth": null,
+                "partType": 0,
+                "causeAnimationTypeChange": false,
+                "outwardType": 0,
+                "materials": [
+                  {
+                    "fileId": "6qlufssah8-m85q518w-6sabti6y1gf",
+                    "filePath": "Assets\\Art\\3D\\Fish Package\\Texture\\FishMat.mat",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "material"
+                  }
+                ],
+                "avatarPartInfo": {
+                  "bone": "butterflyfish-copper.001",
+                  "bindType": 0
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "_entityName": "butterflyfish-copper.mesh"
+              }
+            ],
+            "activeValue": {
+              "selfValue": true,
+              "valueTag": "activeValue"
+            },
+            "unlockedValue": null,
+            "editorLockValue": false,
+            "editorVisibleValue": true,
+            "groupId": "",
+            "enable": true,
+            "_entityName": "Appearance Group"
+          }
+        ],
+        "activeValue": {
+          "selfValue": true,
+          "valueTag": "activeValue"
+        },
+        "unlockedValue": {
+          "selfValue": true,
+          "valueTag": "unlockedValue"
+        },
+        "editorLockValue": false,
+        "editorVisibleValue": true,
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "BTPath": [
+          null
+        ],
+        "visible": true,
+        "VisibilityLayer": 0,
+        "modelOptimization": 0,
+        "streamingLayer": "",
+        "attributes": [
+          2,
+          4
+        ],
+        "isTrigger": false,
+        "collidable": true,
+        "physicalLayer": 0,
+        "physicalMaterial": null,
+        "aoiSetting": 0,
+        "initialTypes": {},
+        "componentList": [],
+        "_filters": [],
+        "_entityName": "fish-butterflyfish-copper"
+      },
+      "prefabVariant": null
+    }
+  ],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "discriminator": "ISceneLike",
+  "_entityName": "fish-butterflyfish-copper"
+}
+//"{FE:{"v":"1.14.3883376","c":{"FF":5001},"s":100}

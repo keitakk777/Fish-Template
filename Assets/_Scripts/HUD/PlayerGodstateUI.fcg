@@ -1,0 +1,82 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "Hud.fcc" as Hud
+import "Playable.fcc" as Playable
+import "../Utils/TweenCurve.fcg" as TweenCurve
+import "../Player/PlayerController.fcg" as PlayerController
+
+[platform_client]
+graph PlayerGodstateUI {
+    godStateUI entity<CustomUI>
+    fill entity<UIWidget>
+    godState entity<UIWidget>
+    fillTween entity<Tween>
+
+    duration int = 5
+
+    event OnSetPlayerConfig() {
+        duration = thisEntity<PlayerController>.shieldDuration
+    }
+    
+    event OnPlayerGetShield() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        PlayFillTween()
+        WaitForMillisecond(duration * 1000)
+        godStateUI<CustomUI>.IsVisible = false
+    }
+    
+    event OnBeRevived() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        PlayFillTween()
+        WaitForMillisecond(duration * 1000)
+        godStateUI<CustomUI>.IsVisible = false
+    }
+
+    func CreateGodstateUI() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.GodState])
+        godStateUI = _hud<CustomUI>
+        godStateUI<CustomUI>.IsVisible = true
+        godStateUI<CustomUI>.Depth = UILayer.Energy
+
+        fill = GetWidgetFromCustomUI(thisEntity<Player>, godStateUI, Res.GodState[EResKeyGodState.Fill])
+        fill<UIWidgetImage>.FillAmount = 1.0
+        godState = GetWidgetFromCustomUI(thisEntity<Player>, godStateUI, Res.GodState[EResKeyGodState.GodState])
+        CreateFillTween()
+    }
+
+    func CreateFillTween() {
+        CreateTween(
+            fill<UIWidget>,
+            UIWidgetImage.FillAmount,
+            1.0,
+            0.0,
+            TweenStyle.Once,
+            TweenCurve.LinearCurve,
+            duration * 1000,
+            out var _tween,
+            false,
+        )
+        fillTween = _tween<Tween>
+    }
+
+    func PlayFillTween() {
+        if(godStateUI == nil) {
+            CreateGodstateUI()
+        }
+        
+        godStateUI<CustomUI>.IsVisible = true
+        Play(fillTween, true)
+    }
+
+}

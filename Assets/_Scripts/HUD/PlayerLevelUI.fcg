@@ -1,0 +1,139 @@
+import "LevelObject.fcc" as LevelObject
+import "Convert.fcc" as Convert
+import "Workflow.fcc" as Workflow
+import "Hud.fcc" as Hud
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "Playable.fcc" as Playable
+
+[platform_client]
+graph PlayerLevelUI {
+    levelUI entity<CustomUI>
+    expFill entity<UIWidget>
+    levelTxt entity<UIWidget>
+    
+    levelTitle entity<Text>
+    levelTitleFollow entity<Follow>
+
+    nameTitle entity<Text>
+    nameTitleFollow entity<Follow>
+
+    event OnRoundStart(roundIndex int) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        CreateLevelUI()
+        CreateLevelTitle()
+        CreateNameTitle()
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Result || phase<Phase>.Index == PhaseEnum.End) {
+            levelUI<CustomUI>.IsVisible = false
+            DeleteLevelUI()
+            DeleteLevelTitle()
+        }
+    }
+
+    func CreateLevelUI() {
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.Level])
+        levelUI = _hud<CustomUI>
+        levelUI<CustomUI>.IsVisible = true
+        levelUI<CustomUI>.Depth = UILayer.Score
+
+        expFill = GetWidgetFromCustomUI(thisEntity<Player>, levelUI, Res.Level[EResKeyLevel.ExpFill])
+        expFill<UIWidgetImage>.FillAmount = 0.0
+
+        levelTxt = GetWidgetFromCustomUI(thisEntity<Player>, levelUI, Res.Level[EResKeyLevel.LevelTxt])
+        levelTxt<UIWidgetLabel>.Content = ToString(1)
+    }
+
+    func DeleteLevelUI() {
+        if(levelUI != nil) {
+            DestroyCustomUI(levelUI)
+            levelUI = nil
+        }
+    }
+
+    func UpdateLevelUI(level int, startValue int, endValue int) {
+        if(levelTxt == nil) {
+            CreateLevelUI()
+        }
+
+        levelTxt<UIWidgetLabel>.Content = ToString(level + 1)
+        expFill<UIWidgetImage>.FillAmount = (startValue * 1.0) / endValue
+    }
+
+    func CreateLevelTitle() {
+        if(levelTitle != nil){
+            return
+        }
+
+        CreateLevelObject(out var _levelTitle, thisEntity<Player>.Position + Vector3{0, 2.7, 0}, Res.LevelObject[EResKeyLevelObject.Text])
+        levelTitle = _levelTitle<Text>
+        levelTitle<Text>.Color = #F35353
+        levelTitle<Text>.Content = LocString{"TXT_LEVEL", {1} }
+        levelTitle<Text>.FontSize = 80
+        
+        CreateFollow(levelTitle, thisEntity<Player>, Vector3{0, 2.7, 0}, CoordinateSystemType.LocalPosition, out var _follow, true)
+        levelTitleFollow = _follow<Follow>
+    }
+
+    func UpdateLevelTitle(level int) {
+        if(levelTitle == nil) {
+            CreateLevelTitle()
+        }
+
+        levelTitle<Text>.Content = LocString{"TXT_LEVEL", {level + 1} }
+        UpdateLevelTitleOffset(level)
+    }
+
+    func UpdateLevelTitleOffset(level int) {
+        if(level == 10) {
+            levelTitle<Text>.FontSize = 80
+        } else if (level == 15) {
+            levelTitle<Text>.FontSize = 88
+        } else if (level == 20) {
+            levelTitle<Text>.FontSize = 96
+        } else {
+            levelTitle<Text>.FontSize = 104
+        }
+    }
+
+    func CreateNameTitle() {
+        if(nameTitle != nil) {
+            return
+        }
+
+        CreateLevelObject(out var _nameTitle, thisEntity<Player>.Position + Vector3{0, 3.5, 0}, Res.LevelObject[EResKeyLevelObject.Text])
+        nameTitle = _nameTitle<Text>
+        nameTitle<Text>.Color = #FFFFFF
+        nameTitle<Text>.Content = thisEntity<Player>.NickName
+        nameTitle<Text>.FontSize = 64
+
+        CreateFollow(nameTitle, thisEntity<Player>, Vector3{0, 3.5, 0}, CoordinateSystemType.LocalPosition, out var _follow, true)
+        nameTitleFollow = _follow<Follow>
+    }
+
+    func ToggleLevelUI() {
+        levelUI<CustomUI>.IsVisible = !levelUI<CustomUI>.IsVisible
+    }
+
+    func DeleteLevelTitle() {
+        if(levelTitle != nil) {
+            Destroy(levelTitle)
+            levelTitle = nil
+        }
+
+        if(nameTitle != nil) {
+            Destroy(nameTitle)
+            nameTitle = nil
+        }
+    }
+}

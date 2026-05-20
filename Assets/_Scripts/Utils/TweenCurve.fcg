@@ -1,0 +1,15 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Playable.fcc" as Playable
+
+[platform_client]
+static graph TweenCurve {
+    LinearCurve BezierCurve
+    EaseInCurve BezierCurve
+
+    event OnAwake() {
+        LinearCurve = CreateCurve({0, 0, 1, 1})
+        EaseInCurve = CreateCurve({0.42, 0, 1, 1})
+    }
+
+}

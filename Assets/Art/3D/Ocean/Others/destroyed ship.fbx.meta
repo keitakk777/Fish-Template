@@ -1,0 +1,62 @@
+{
+  "fileId": "zk2clw5b039-mfp6znmr-rvugy9okgak",
+  "globalscale": 1,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "destroyed ship.~@FFFUB",
+        "MeshName": "destroyed ship",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "destroyed ship",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "texture main"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "destroyed ship",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              5.96046e-8,
+              -9.53674e-7,
+              7.15256e-7
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "zk2clw5b039-mfp6znmr-rvugy9okgak-destroyed ship.~@FFFUB": 0
+  },
+  "enabletangent": false
+}

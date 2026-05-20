@@ -1,0 +1,85 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "fnv",
+        "id": "8]lqGt$bSzG[@Xbx2Cgu",
+        "x": 427,
+        "y": 210,
+        "extraState": [
+          {
+            "id": "_arg9276",
+            "name": "number",
+            "type": "Int",
+            "isOut": false
+          }
+        ],
+        "fields": {
+          "N": "ToDecimalNumber",
+          "R": "String",
+          "_arg9276": {
+            "name": "number",
+            "type": "Int"
+          }
+        },
+        "inputs": {
+          "D": {
+            "block": {
+              "type": "fnr",
+              "id": "iD8`v6fL:;=p-a7qt80d",
+              "extraState": {
+                "rt": "String"
+              },
+              "inputs": {
+                "R": {
+                  "shadow": {
+                    "type": "tys",
+                    "id": "Dc.qwfC2Z0o_y#Y~B@:9",
+                    "extraState": "String"
+                  },
+                  "block": {
+                    "type": "n2s",
+                    "id": "fN$|@cQfAom1?gv6GZ+%",
+                    "extraState": {
+                      "TO": "N"
+                    },
+                    "fields": {
+                      "TO": "N"
+                    },
+                    "inputs": {
+                      "V": {
+                        "shadow": {
+                          "type": "ipn",
+                          "id": "thF]Znb=4k^]0xu(aWaf",
+                          "fields": {
+                            "V": "0"
+                          }
+                        },
+                        "block": {
+                          "type": "lcg",
+                          "id": "5d)NbjQ`2dr)8n%GD`t5",
+                          "extraState": "8]lqGt$bSzG[@Xbx2Cgu_arg9276",
+                          "fields": {
+                            "VR": "number"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "graphData": {
+    "ownerType": "Entity",
+    "componentTypes": "Entity",
+    "isStatic": true,
+    "platform": 1
+  }
+}
+//"{FE:{"v":"1.14.3883376","c":{"FF":5001},"s":100}

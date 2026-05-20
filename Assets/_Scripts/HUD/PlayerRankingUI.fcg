@@ -1,0 +1,87 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "Hud.fcc" as Hud
+import "Workflow.fcc" as Workflow
+import "List.fcc" as list
+import "../Player/PlayerScore.fcg" as PlayerScore
+import "../Utils/StringUtils.fcg" as StringUtils
+import "../Components/RankingItem.fcg" as RankingItem
+
+[platform_client]
+graph PlayerRankingUI {
+    rankingUI entity<CustomUI>
+    ranking entity<UIWidget>
+    layout entity<UIWidget>
+
+    summaryTxt entity<UIWidget>
+
+    summaryReward entity<UIWidget>
+    summaryRewardTxt entity<UIWidget>
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        
+        if(phase<Phase>.Index == PhaseEnum.Result) {
+            CreateRankingUI()
+            summaryTxt<UIWidget>.Active = true
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.End) {
+            DeleteRankingUI()
+        }
+    }
+
+    func CreateRankingUI() {
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.Ranking])
+        rankingUI = _hud<CustomUI>
+        rankingUI<CustomUI>.IsVisible = true
+        rankingUI<CustomUI>.Depth = UILayer.Score
+
+        ranking = GetWidget(EResKeyRanking.Ranking)
+        ranking<UIWidget>.Active = false
+
+        layout = GetWidget(EResKeyRanking.Layout)
+
+        summaryTxt = GetWidget(EResKeyRanking.SummaryTxt)
+        summaryTxt<UIWidget>.Active = false
+
+        summaryReward = GetWidget(EResKeyRanking.SummaryReward)
+        summaryReward<UIWidget>.Active = false
+
+        summaryRewardTxt = GetWidget(EResKeyRanking.SummaryRewardTxt)
+    }
+
+    func GetWidget(key EResKeyRanking) entity<UIWidget>{
+        return GetWidgetFromCustomUI(thisEntity<Player>, rankingUI, Res.Ranking[key])
+    }
+    
+
+    func DeleteRankingUI() {
+        if(rankingUI != nil) {
+            DestroyCustomUI(rankingUI)
+            rankingUI = nil
+        }
+    }
+
+    func UpdateRankingUI(players List<entity<Player>>) {
+        if(rankingUI == nil) {
+            CreateRankingUI()
+        }
+
+        summaryTxt<UIWidget>.Active = false
+        ranking<UIWidget>.Active = true
+        var rankingItems = GetChildren(layout) as List<entity<RankingItemWidget>>
+
+        for key, player in players {
+            rankingItems[key]<RankingItem>.UpdateRankingItem(player)
+        }
+    }
+
+    func ShowSummaryReward(coin int) {
+        summaryReward<UIWidget>.Active = true
+        summaryRewardTxt<UIWidgetLabel>.Content = LocString{"TXT_SUMMARY_EARNED", {StringUtils.ToDecimalFormat(coin)} }
+    }
+}

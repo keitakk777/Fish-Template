@@ -1,0 +1,96 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "./PlayerController.fcg" as PlayerController
+import "Workflow.fcc" as Workflow
+import "./PlayerModel.fcg" as PlayerModel
+import "../HUD/PlayerSpecialSkillUI.fcg" as PlayerSpecialSkillUI
+
+[platform_client]
+graph PlayerSpeed {
+    isSpeeding bool = false
+    dashCost int = 20
+
+    runSpeed float = 1.5
+    dashSpeed float = 10.0
+
+    boostBaseSpeed float = 2.5
+    boostDuration int = 5
+    isBoosting bool = false
+
+    event OnAwake() {
+        isBoosting = false
+    }
+
+    event OnSetPlayerConfig() {
+        dashCost = thisEntity<PlayerController>.dashCost
+        runSpeed = thisEntity<PlayerController>.runSpeed / 100.0
+        dashSpeed = thisEntity<PlayerController>.dashSpeed / 100.0
+
+        SetBoostBaseSpeed()
+        DispatchEventToEntity(OnInitPlayerSpeed, thisEntity<Player>, PlatformType.Server, List<object>{runSpeed, dashSpeed})
+    }
+
+    event OnBoostSpeedCD() {
+        if(thisEntity<PlayerModel>.GetCurrentFishID() != globalEntity<Global>.KillSpeedFish && thisEntity<PlayerModel>.GetCurrentFishID() != globalEntity<Global>.PowerFish) {
+            return
+        }
+
+        while(isBoosting && boostDuration > 0) {
+            WaitForMillisecond(1000)
+            boostDuration -= 1
+            LogInfo("Boost duration: " + boostDuration)
+        }
+
+        isBoosting = false
+        DispatchEventToEntity(OnBoostBaseSpeed, GetLocalPlayer()<Player>, PlatformType.Server, List<object>{runSpeed})
+        thisEntity<PlayerSpecialSkillUI>.HidePassiveWidget()
+    }
+
+    func SetIsSpeeding(value bool) {
+        isSpeeding = value
+    }
+
+    func GetIsSpeeding() bool {
+        return isSpeeding
+    }
+
+    func GetDashCost() int {
+        return dashCost
+    }
+
+    func BoostSpeed() {
+        if(thisEntity<PlayerModel>.GetCurrentFishID() != globalEntity<Global>.KillSpeedFish && thisEntity<PlayerModel>.GetCurrentFishID() != globalEntity<Global>.PowerFish) {
+            return
+        }
+
+        ResetBoostDuration()
+
+        if(!isBoosting) {
+            DispatchEventToEntity(OnBoostBaseSpeed, GetLocalPlayer()<Player>, PlatformType.Server, List<object>{boostBaseSpeed})
+            isBoosting = true
+        }
+
+        DispatchEventToEntity(OnBoostSpeedCD, thisEntity<Player>, PlatformType.Client, List<object>{})
+        thisEntity<PlayerSpecialSkillUI>.PlayPassiveFillTween()
+    }
+
+    func SetBoostBaseSpeed() {
+        if(thisEntity<PlayerModel>.GetCurrentFishID() == globalEntity<Global>.KillSpeedFish) {
+            boostBaseSpeed = 2.5
+            boostDuration = 5
+
+        } else if (thisEntity<PlayerModel>.GetCurrentFishID() == globalEntity<Global>.PowerFish) {
+            boostBaseSpeed = 2.0
+            boostDuration = 3
+        }
+    }
+
+    func ResetBoostDuration() {
+        if(thisEntity<PlayerModel>.GetCurrentFishID() == globalEntity<Global>.KillSpeedFish) {
+            boostDuration = 5
+
+        } else if (thisEntity<PlayerModel>.GetCurrentFishID() == globalEntity<Global>.PowerFish) {
+            boostDuration = 3
+        }
+    }
+}

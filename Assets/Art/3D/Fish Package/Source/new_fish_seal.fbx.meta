@@ -1,0 +1,191 @@
+{
+  "fileId": "sz4sz6f9d8j-m8xxh68o-zv0xmoliiel",
+  "globalscale": 3.5,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "seal.001.~@FFSKIN",
+        "MeshName": "seal.001",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      }
+    ],
+    "BoneInfos": [
+      {
+        "Name": "new_fish_seal.sk",
+        "BoneNodes": [
+          {
+            "ChildBones": [],
+            "BoneName": "seal.001"
+          },
+          {
+            "ChildBones": [
+              {
+                "ChildBones": [
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [
+                                      {
+                                        "ChildBones": [
+                                          {
+                                            "ChildBones": [
+                                              {
+                                                "ChildBones": [],
+                                                "BoneName": "Bone.008_end_end"
+                                              }
+                                            ],
+                                            "BoneName": "Bone.008_end"
+                                          }
+                                        ],
+                                        "BoneName": "Bone.008"
+                                      }
+                                    ],
+                                    "BoneName": "Bone.004"
+                                  }
+                                ],
+                                "BoneName": "Bone.003"
+                              }
+                            ],
+                            "BoneName": "Bone.002"
+                          }
+                        ],
+                        "BoneName": "Bone.007"
+                      }
+                    ],
+                    "BoneName": "Bone.001"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [],
+                                    "BoneName": "Bone.006_end_end"
+                                  }
+                                ],
+                                "BoneName": "Bone.006_end"
+                              }
+                            ],
+                            "BoneName": "Bone.006"
+                          }
+                        ],
+                        "BoneName": "Bone.009"
+                      }
+                    ],
+                    "BoneName": "Bone.005"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [],
+                                    "BoneName": "hand.003.R_end_end"
+                                  }
+                                ],
+                                "BoneName": "hand.003.R_end"
+                              }
+                            ],
+                            "BoneName": "hand.003.R"
+                          }
+                        ],
+                        "BoneName": "hand.002.R"
+                      }
+                    ],
+                    "BoneName": "hand.001.R"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [],
+                                    "BoneName": "hand.003.L_end_end"
+                                  }
+                                ],
+                                "BoneName": "hand.003.L_end"
+                              }
+                            ],
+                            "BoneName": "hand.003.L"
+                          }
+                        ],
+                        "BoneName": "hand.002.L"
+                      }
+                    ],
+                    "BoneName": "hand.001.L"
+                  }
+                ],
+                "BoneName": "Bone"
+              }
+            ],
+            "BoneName": "seal.002"
+          }
+        ],
+        "OrgExtName": ".sk"
+      }
+    ],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "new_fish_seal",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "ocean-opaque.005"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "seal.001",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              1.5907e-8,
+              -0.185772,
+              -8.34465e-9
+            ],
+            "Rotation": [
+              -90,
+              0.00000109283,
+              0.00000191245
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "enabletangent": false
+}

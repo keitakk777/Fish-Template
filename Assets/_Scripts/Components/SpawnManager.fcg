@@ -1,0 +1,17 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Workflow.fcc" as Workflow
+import "../Player/AttackController.fcg" as AttackController
+
+[platform_server]
+graph SpawnManager {
+
+    event OnAwake() {
+        globalEntity<AttackController>.AddSpawnPosition(thisEntity<Transform>.Position)
+    }
+
+    event OnRoundStart(roundIndex int) {
+        SetActive(thisEntity, false)
+    }
+
+}

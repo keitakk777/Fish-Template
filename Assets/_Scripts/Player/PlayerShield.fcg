@@ -1,0 +1,71 @@
+import "Playable.fcc" as Playable
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "./PlayerLevel.fcg" as PlayerLevel
+import "./PlayerController.fcg" as PlayerController
+
+[platform_client]
+graph PlayerShield {
+    shield entity<LevelObject>
+    shieldDuration int = 5
+
+    duration int = 5
+    isActive bool = false
+
+    event OnPlayerGetShield() {
+        LogInfo("Active shield for " + thisEntity<Player>.NickName)
+        ActiveShield()
+
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        WaitForMillisecond(shieldDuration * 1000)
+        DispatchEventToEntity(OnHideShield, thisEntity<Player>, PlatformType.Server, List<object>{})
+    }
+    
+    event OnSetPlayerConfig() {
+        shieldDuration = thisEntity<PlayerController>.shieldDuration
+        LogInfo("[PlayerShield] Shield duration: " + shieldDuration)
+    }
+
+    event OnHideShield() {
+        DeactiveShield()
+    }
+
+    event OnBeRevived() {
+        LogInfo("Active shield for " + thisEntity<Player>.NickName)
+        ActiveShield()
+
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        WaitForMillisecond(shieldDuration * 1000)
+        DispatchEventToEntity(OnHideShield, thisEntity<Player>, PlatformType.Server, List<object>{})
+    }
+
+    func CreateShield() {
+        CreateFromPrefab(out var _shield, Res.Prefab[EResKeyPrefab.Shield])
+        shield = _shield<LevelObject>
+        CreateFollow(shield, thisEntity<Player>, Vector3{0, 0, 0}, CoordinateSystemType.LocalPosition, out var _follow, true)
+    }
+
+    func ActiveShield() {
+        if(shield == nil) {
+            CreateShield()
+        }
+
+        UpdateShieldSize(thisEntity<PlayerLevel>.GetLevel())
+        SetActive(shield, true)
+    }
+
+    func DeactiveShield() {
+        SetActive(shield, false)
+    }
+
+    func UpdateShieldSize(level int) {
+        shield<Transform>.Scale = Vector3{5 + level * 0.2, 5 + level * 0.2, 5 + level * 0.2}
+    }
+}

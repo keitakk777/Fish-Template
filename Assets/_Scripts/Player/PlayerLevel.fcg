@@ -1,0 +1,110 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Workflow.fcc" as Workflow
+import "../HUD/PlayerLevelUI.fcg" as PlayerLevelUI
+import "Math.fcc" as Math
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+
+// Controller
+import "./PlayerModel.fcg" as PlayerModel
+import "./PlayerMouth.fcg" as PlayerMouth
+import "./PlayerController.fcg" as PlayerController
+import "./PlayerBlackHole.fcg" as PlayerBlackHole
+import "./PlayerSpeed.fcg" as PlayerSpeed
+import "./PlayerWallet.fcg" as PlayerWallet
+
+[platform_client]
+graph PlayerLevel {
+    level int = 0
+
+    totalExp int = 0
+    prevLevelExp int = 0
+    nextLevelExp int = 0
+
+    dashExp int = 0
+
+    event OnSetPlayerConfig() {
+        dashExp = thisEntity<PlayerController>.expDash
+
+        level = thisEntity<PlayerController>.startLevel
+        totalExp = GetExpForLevel(level)
+        UpScalePlayerModel()
+        thisEntity<PlayerMouth>.UpdateMouth(level)
+
+        prevLevelExp = GetExpForLevel(level)
+        nextLevelExp = GetExpForLevel(level + 1)
+
+        thisEntity<PlayerLevelUI>.UpdateLevelUI(level, 0, nextLevelExp - prevLevelExp)
+        DispatchEventToEntity(OnUpdateLevelTitle, thisEntity<Player>, PlatformType.Server, List<object>{thisEntity<Player>, level})
+    }
+
+    func GetLevel() int {
+        return level
+    }
+
+    func AddExp(amount int){
+        totalExp += amount
+        CheckForLevelUp()
+        UpdateLevelUI()
+    }
+
+    func AddExpWithDash(){
+        if(dashExp == 0) {
+            return
+        }
+
+        totalExp += dashExp
+        CheckForLevelUp()
+        UpdateLevelUI()
+    }
+
+    func CheckForLevelUp() {
+        if(totalExp >= nextLevelExp) {
+            thisEntity<PlayerSFX>.PlaySFX(PlayerSFXType.LevelUp)
+            level++
+            UpdateLevel()
+            thisEntity<PlayerModel>.UpScale()
+            thisEntity<PlayerMouth>.UpdateMouth(level)
+            thisEntity<PlayerBlackHole>.UpdateHole(level)
+            thisEntity<PlayerWallet>.AddRandomCoin()
+
+            // Send event to server, and client will update level title
+            DispatchEventToEntity(OnUpdateLevelTitle, thisEntity<Player>, PlatformType.Server, List<object>{thisEntity<Player>, level})
+        }   
+    }
+
+    func UpdateLevel() {
+        prevLevelExp = GetExpForLevel(level)
+        nextLevelExp = GetExpForLevel(level + 1)
+        UpdateLevelUI()
+    }
+
+    func UpdateLevelUI() {
+        var startValue int = totalExp - prevLevelExp
+        var endValue int = nextLevelExp - prevLevelExp
+
+        thisEntity<PlayerLevelUI>.UpdateLevelUI(level, startValue, endValue)
+    }
+
+    func GetExpForLevel(level int) int {
+        var baseExp int = 60
+        var scaleFactor float = 1.4
+        var totalExp int = 0
+
+        for i = 0, level, 1 {
+            totalExp += Math.Round(baseExp * (Exponentiation(scaleFactor, i) as float))
+        }
+
+        return totalExp
+    }
+
+    func UpScalePlayerModel() {
+        if(level > 0) {
+            // Up scale the player model
+            for i = 0, level, 1 {
+                thisEntity<PlayerModel>.UpScale()
+            }
+        }
+    }
+
+}

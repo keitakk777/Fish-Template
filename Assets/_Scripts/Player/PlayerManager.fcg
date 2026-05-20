@@ -1,0 +1,180 @@
+import "Workflow.fcc" as Workflow
+import "Physics.fcc" as Physics
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "List.fcc" as List
+import "Map.fcc" as Map
+import "./PlayerLevelData.fcg" as PlayerLevelData
+import "./PlayerCamera.fcg" as PlayerCamera
+import "Player.fcc" as Player
+import "./AttackController.fcg" as AttackController
+import "./PlayerShieldData.fcg" as PlayerShieldData
+import Res from "EditorGenLib.fcc"
+
+[platform_server]
+graph PlayerManager {
+    // Object pooling for naval mines
+    playerMines Map<entity<Player>, List<entity<LevelObject>>> = Map<entity<Player>, List<entity<LevelObject>>>{}
+    maxMinesPerPlayer int = 3
+    lastDefeatReason DefeatReasonType
+    
+    event OnPhaseStart(phase entity<Phase>) {
+        if(phase<Phase>.Index == PhaseEnum.Result) {
+            for player, value in playerMines {
+                CleanupPlayerMines(player)
+            }
+        }
+    }
+
+    event OnPlayerAttack(target entity<Player>) {
+        var targetLevel int = target<PlayerLevelData>.GetLevel()
+        var ownerLevel int = thisEntity<PlayerLevelData>.GetLevel()
+        var targetGodState bool = target<PlayerShieldData>.GetIsGodState()
+
+        // Check if target is at a lower level
+        if(targetLevel < ownerLevel) {
+            if(target<Player>.PlayerStatus == PlayerStateType.Dead || targetGodState) {
+                return
+            }
+
+            globalEntity<AttackController>.ShowBroadcast(thisEntity<Player>.NickName, target<Player>.NickName)
+            globalEntity<AttackController>.OnBeAttacked(target<Player>, DefeatReasonType.Eat)
+            DispatchEventToEntity(OnAttackComplete, thisEntity<Player>, PlatformType.Client, List<object>{targetLevel, target<Player>.Position})
+        }
+    }
+
+    event OnFishScale(player entity<Player>, scaleRate float) {
+        DispatchEventToEntity(OnFishScale, thisEntity<Player>, PlatformType.Client, List<object>{player, scaleRate})
+    }
+
+    event OnUpdateLevelTitle(player entity<Player>, level int) {
+        player<PlayerLevelData>.SetLevel(level)
+        player<PlayerCamera>.UpdateCamera(level)
+        DispatchEventToEntity(OnUpdateLevelTitle, thisEntity<Player>, PlatformType.Client, List<object>{player, level})
+    }
+
+    event OnPlayerQuit(player entity<Player>) {
+        CleanupPlayerMines(player)
+    }
+
+    event OnCreateNavalMine(player entity<Player>) {
+        InitializePlayerMinePool(player)
+
+        var mineList = playerMines[player]
+        var mine entity<LevelObject>
+        // LogInfo("Mine list length: " + List.Length(mineList))
+
+        if(List.Length(mineList) < maxMinesPerPlayer) {
+            CreateFromPrefab(out var _mine, Res.Prefab[EResKeyPrefab.Mine])
+            mine = _mine<LevelObject>
+            mine<Transform>.Position = player<Player>.Position
+            mine<NavalMine>.Owner = player<Player>
+
+        } else {
+            mine = mineList[0]
+            mine<Transform>.Position = player<Player>.Position
+            mine<NavalMine>.Owner = player<Player>
+            SetActive(mine, true)
+            List.RemoveAt(mineList, 0)
+        }
+
+        List.Append(mineList, mine)
+    }
+
+    // Called when a mine needs to be removed from pool (explosion, timeout, etc.)
+    event OnMineDestroyed(player entity<Player>, target entity<Player>, mine entity<LevelObject>) {
+        SetActive(mine, false)
+        OnMineExplosion(player, mine)
+        DispatchEventToEntity(OnPlayEffect, thisEntity<Player>, PlatformType.Client, List<object>{target, PlayerVFXType.Boom})
+
+        InitializePlayerMinePool(player)
+        // LogInfo("Mine list length: " + List.Length(playerMines[player]))
+    }
+
+    // Initialize mine pool for a player
+    func InitializePlayerMinePool(player entity<Player>) {
+        if !Map.ContainKey(playerMines, player) {
+            playerMines[player] = List<entity<LevelObject>>{}
+        }
+    }
+
+    // Clean up all mines for a player (useful when player leaves)
+    func CleanupPlayerMines(player entity<Player>) {
+        if Map.ContainKey(playerMines, player) {
+            var mineList = playerMines[player]
+            for i = 0, List.Length(mineList), 1 {
+                var mine = mineList[i]
+                if mine != nil {
+                    Destroy(mine)
+                }
+            }
+            List.Clear(mineList)
+            LogInfo("[Server] Cleaned up all mines for player: " + player<Player>.NickName)
+        }
+    }
+
+    func OnMineExplosion(owner entity<Player>, mine entity<LevelObject>){
+        SphereOverlap(
+            5.0,
+            mine<Transform>.Position,
+            List<int>{0},
+            false,
+            out var _players,
+        )
+
+
+        for key, value in _players {
+            if(value<Player> == mine<NavalMine>.Owner || GetType(value) != GetType(owner)) {
+                continue
+            }
+
+            AttackExplosion(owner, value<Player>)
+        }
+    }
+
+    func AttackExplosion(owner entity<Player>,target entity<Player>) {
+        var targetGodState bool = target<PlayerShieldData>.GetIsGodState()
+        var targetLevel int = target<PlayerLevelData>.GetLevel()
+
+        if(target<Player>.PlayerStatus == PlayerStateType.Dead || targetGodState) {
+            return
+        }
+
+        globalEntity<AttackController>.OnBeAttacked(target<Player>, DefeatReasonType.Mine)
+        DispatchEventToEntity(OnAttackComplete, owner<Player>, PlatformType.Client, List<object>{targetLevel, target<Player>.Position})
+
+        // Show broadcast
+        globalEntity<AttackController>.ShowBroadcast(owner<Player>.NickName, target<Player>.NickName)
+    }
+
+    event OnCreateRocket(player entity<Player>) {
+        DispatchEventToEntity(OnCreateRocket, thisEntity<Player>, PlatformType.Client, List<object>{player})
+    }
+    
+    event OnRocketAttack(owner entity<Player>, target entity<Player>) {
+        var targetGodState bool = target<PlayerShieldData>.GetIsGodState()
+        var targetLevel int = target<PlayerLevelData>.GetLevel()
+
+        if(target<Player>.PlayerStatus == PlayerStateType.Dead || targetGodState) {
+            return
+        }
+
+        globalEntity<AttackController>.OnBeAttacked(target<Player>, DefeatReasonType.Rocket)
+        DispatchEventToEntity(OnAttackComplete, owner<Player>, PlatformType.Client, List<object>{targetLevel, target<Player>.Position})
+
+        // Show broadcast
+        globalEntity<AttackController>.ShowBroadcast(owner<Player>.NickName, target<Player>.NickName)
+    }
+
+    event OnPlayDashVFX(player entity<Player>, effectID string) {
+        DispatchEventToEntity(OnPlayDashVFX, thisEntity<Player>, PlatformType.Client, List<object>{player, effectID})
+    }
+
+    func SetLastDefeatReason(defeatReason DefeatReasonType) {
+        lastDefeatReason = defeatReason
+    }
+
+    func GetLastDefeatReason() DefeatReasonType {
+        return lastDefeatReason
+    }
+}

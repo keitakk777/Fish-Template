@@ -1,0 +1,51 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Player.fcc" as Player
+import "Hud.fcc" as Hud
+import "List.fcc" as List
+import "../Player/PlayerScore.fcg" as PlayerScore
+import "Workflow.fcc" as Workflow
+
+[platform_client]
+graph DefaultUI {
+    textTipUI entity<UITextTip>
+    tipUI entity<UITweenTip>
+
+    event OnAwake() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        
+        for i = 1, 32, 1 {
+            if(i == PlayerUISwitchType.MovingJoystick || i == PlayerUISwitchType.Sprint) {
+                continue
+            }
+
+            SetDefaultUIStatus(thisEntity<Player>, i as PlayerUISwitchType, CommonUISwitchValue.Close)
+        }
+    }
+
+    func ShowTextTipUI(value string, color Color, duration int, fontSize int){
+        Destroy(textTipUI)
+        CreateBuiltInUIClient(out var _hud, BuiltInUIType.TextTipsHud)
+        textTipUI = _hud<UITextTip>
+        textTipUI<UITextTip>.IsVisible = true
+        textTipUI<UITextTip>.LabelKey = value
+
+        textTipUI<UITextTip>.Duration = duration
+        textTipUI<UITextTip>.TweenerEnabled = true
+        textTipUI<UITextTip>.FontColor = color
+        textTipUI<UITextTip>.FontSize = fontSize
+        textTipUI<UITextTip>.LocalPosition = Vector3{100, -50, 0}
+    }
+
+    func CreateTweenTipUI(content string){
+        Destroy(tipUI)
+        CreateBuiltInUIClient(out var createdUI, BuiltInUIType.TweenTipsHud)
+        tipUI = createdUI as entity<UITweenTip>
+
+        tipUI<UITweenTip>.IsVisible = true
+        tipUI<UITweenTip>.Description = content
+        tipUI<UITweenTip>.EnableLocalization = true
+    }
+}

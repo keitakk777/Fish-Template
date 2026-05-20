@@ -1,0 +1,52 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "../Utils/StringUtils.fcg" as StringUtils
+import "Hud.fcc" as Hud
+import Res from "EditorGenLib.fcc"
+import "../Player/PlayerInventory.fcg" as PlayerInventory
+import "../Config/EffectPriceConfig.fcg" as EffectPriceConfig
+import "../Player/PlayerDashEffect.fcg" as PlayerDashEffect
+
+[platform_client]
+graph EffectItem {
+    
+    func Init(index int) {
+        thisEntity<EffectItemWidget>.EffectID = StringUtils.GetEffectID(index)
+        thisEntity<EffectItemWidget>.EffectNameLabel<UIWidgetLabel>.Content = StringUtils.GetEffectNameKey(thisEntity<EffectItemWidget>.EffectID)
+        thisEntity<EffectItemWidget>.Avatar<UIWidgetImage>.SpriteName = Res.Sprite[thisEntity<EffectItemWidget>.EffectID as EResKeySprite]
+
+        if(thisEntity<EffectItemWidget>.EffectID == GetLocalPlayer()<PlayerDashEffect>.GetCurrentEffectID()) {
+            ChangeSelectedOutline()
+
+        } else {
+            ChangeNormalOutline()
+        }
+
+        CheckUnlockState()
+    }
+
+    func ChangeNormalOutline() {
+        thisEntity<UIWidgetButton>.SpriteResource = Res.Sprite[EResKeySprite.outline_normal]
+        thisEntity<EffectItemWidget>.SelectButton<UIWidgetButton>.SpriteResource = Res.Sprite[EResKeySprite.btn_select]
+        thisEntity<EffectItemWidget>.SelectLabel<UIWidget>.Active = true
+    }
+
+    func ChangeSelectedOutline() {
+        thisEntity<UIWidgetButton>.SpriteResource = Res.Sprite[EResKeySprite.outline_selecting]
+        thisEntity<EffectItemWidget>.SelectButton<UIWidgetButton>.SpriteResource = Res.Sprite[EResKeySprite.btn_selecting]
+        thisEntity<EffectItemWidget>.SelectLabel<UIWidget>.Active = false
+    }
+
+    func CheckUnlockState() {
+        thisEntity<EffectItemWidget>.IsUnlocked = GetLocalPlayer()<PlayerInventory>.IsEffectUnlocked(thisEntity<EffectItemWidget>.EffectID) 
+
+        if(thisEntity<EffectItemWidget>.IsUnlocked) {
+            thisEntity<EffectItemWidget>.SelectLabel<UIWidgetLabel>.Content = LocString{"TXT_UNLOCKED", {} }
+            thisEntity<EffectItemWidget>.Lock<UIWidget>.Active = false
+
+        } else {
+            thisEntity<EffectItemWidget>.SelectLabel<UIWidgetLabel>.Content = "$ " + StringUtils.ToDecimalFormat(EffectPriceConfig.EffectPrice[thisEntity<EffectItemWidget>.EffectID])
+            thisEntity<EffectItemWidget>.Lock<UIWidget>.Active = true
+        }
+    }
+}

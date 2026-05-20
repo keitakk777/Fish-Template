@@ -1,0 +1,53 @@
+import "Workflow.fcc" as Workflow
+import "LevelObject.fcc" as LevelObject
+import "Playable.fcc" as Playable
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "./PlayerModel.fcg" as PlayerModel
+
+[platform_client]
+graph PlayerBlackHole {
+    holeTrigger entity<LevelObject>
+    holeFollow entity<Follow>
+
+    event OnRoundStart(roundIndex int) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        WaitForNextFrame()
+        
+        CreateHoleTrigger()
+    }
+
+    func CreateHoleTrigger() {
+        if(holeTrigger != nil || thisEntity<PlayerModel>.GetCurrentFishID() != globalEntity<Global>.BlackHoleFish) {
+            return
+        }
+
+        CreateFromPrefab(out var _holeTrigger, Res.Prefab[EResKeyPrefab.HoleTrigger])
+        holeTrigger = _holeTrigger<LevelObject>
+        holeTrigger<CustomizeTrigger>.Owner = thisEntity<Player>
+
+        CreateFollow(holeTrigger, thisEntity<Player>, Vector3{0, 0, 0}, CoordinateSystemType.LocalPosition, out var _follow, true)
+        holeFollow = _follow<Follow>
+    }
+
+    func UpdateHole(level int) {
+        if(thisEntity<PlayerModel>.GetCurrentFishID() != globalEntity<Global>.BlackHoleFish) {
+            return
+        }
+
+        if(holeTrigger == nil) {
+            CreateHoleTrigger()
+        }
+        
+        var scaleFactor float = GetHoleSize(level)
+        holeTrigger<Transform>.Scale = Vector3{scaleFactor, scaleFactor, scaleFactor}
+    }
+
+    func GetHoleSize(level int) float {
+        return 5 + (level * 0.5)
+    }
+}

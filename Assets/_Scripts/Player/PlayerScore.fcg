@@ -1,0 +1,199 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Workflow.fcc" as Workflow
+import "../HUD/PlayerScoreUI.fcg" as PlayerScoreUI
+import "../HUD/DefaultUI.fcg" as DefaultUI
+import "./PlayerController.fcg" as PlayerController
+import "Math.fcc" as Math
+import "./PlayerWallet.fcg" as PlayerWallet
+import "./PlayerModel.fcg" as PlayerModel
+import "List.fcc" as List
+import "Map.fcc" as Map
+import "../HUD/PlayerRankingUI.fcg" as PlayerRankingUI
+import "./PlayerSFX.fcg" as PlayerSFX
+import "../HUD/PlayerMatchRankingUI.fcg" as PlayerMatchRankingUI
+import "Convert.fcc" as Convert
+
+[platform_client]
+graph PlayerScore {
+    playerScore int = 0
+    score int = 0
+
+    playerKill int = 0
+    killScore int = 0
+    killCoins int = 10
+
+    playerScores Map<entity<Player>, int> = Map<entity<Player>, int>{}
+    sortedPlayerRanking List<entity<Player>> = List<entity<Player>>{}
+
+    event OnUpdateMatchRanking(scoreMap Map<object, object>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        playerScores = scoreMap as Map<entity<Player>, int>
+        SortPlayerScores()
+        thisEntity<PlayerMatchRankingUI>.UpdateMatchRankingUI(sortedPlayerRanking)
+    }
+
+    event OnRequestSyncScore() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        LogInfo("[Client][SyncScore] OnRequestSyncScore: " + thisEntity<Player>.NickName + " " + ToString(score))
+        DispatchEventToEntity(OnSyncPlayerScore, globalEntity<Global>, PlatformType.Server, List<object>{thisEntity<Player>, score})
+    }
+
+    event OnRoundStart(roundIndex int) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        score = 0
+        thisEntity<PlayerScoreUI>.UpdateScoreUI(score)
+    }
+
+    event OnBeRevived() {
+        if(globalEntity<Global>.CurrentPhaseIndex == PhaseEnum.Result) {
+            DispatchEventToEntity(OnSyncScoreData, thisEntity<Player>, PlatformType.Server, List<object>{killScore + playerKill, score + playerScore})
+            DispatchEventToEntity(OnSyncPlayerScore, globalEntity<Global>, PlatformType.Server, List<object>{thisEntity<Player>, score})
+        }
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Result) {
+            DispatchEventToEntity(OnSyncScoreData, thisEntity<Player>, PlatformType.Server, List<object>{killScore + playerKill, score + playerScore})
+            DispatchEventToEntity(OnSyncPlayerScore, globalEntity<Global>, PlatformType.Server, List<object>{thisEntity<Player>, score})
+        }
+    }
+
+    event OnSendPlayerScores(scoreMap Map<object, object>) {
+        if(thisEntity!= GetLocalPlayer()) {
+            return
+        }
+
+        playerScores = scoreMap as Map<entity<Player>, int>
+        SortPlayerScores()
+        var sortedPlayerRanking List<entity<Player>> = GetSortedPlayerRanking()
+        thisEntity<PlayerRankingUI>.UpdateRankingUI(sortedPlayerRanking)
+
+        var rankingCoin int = GetRankingCoin(thisEntity<Player>)
+        thisEntity<PlayerWallet>.AddCoin(rankingCoin)
+        thisEntity<PlayerWallet>.AddEarnedCoin(rankingCoin)
+
+        thisEntity<PlayerSFX>.PlaySFX(PlayerSFXType.Coin)
+        thisEntity<PlayerRankingUI>.ShowSummaryReward(thisEntity<PlayerWallet>.GetEarnedCoin())
+    }
+
+    func AddScore(amount int) {
+        var amountExtra int = Math.Round(amount * thisEntity<PlayerController>.scoreRate / 100)
+        score = score +  amountExtra
+        thisEntity<PlayerScoreUI>.UpdateScoreUI(score)
+        thisEntity<DefaultUI>.ShowTextTipUI("+" + amountExtra, #FFFFFF, 1000, 40)
+    }
+
+    func GetScore() int {
+        return score
+    }
+
+    func GetKillScore() int {
+        return killScore
+    }
+
+    func AddKillScore(amount int) {
+        killScore = killScore + amount
+        thisEntity<PlayerScoreUI>.UpdateKillScoreUI(killScore)
+        GainKillCoin()
+    }
+
+    func GainKillCoin() {
+        if(thisEntity<PlayerModel>.GetCurrentFishID() != globalEntity<Global>.KillStreakGoldFish) {
+            return
+        }
+
+        if(killScore % 5 == 0) {
+            thisEntity<PlayerWallet>.AddCoin(killCoins)
+            thisEntity<PlayerWallet>.AddEarnedCoin(killCoins)
+        }
+    }
+
+    func SortPlayerScores() List<entity<Player>> {
+        // Clear previous sorted list
+        List.Clear(sortedPlayerRanking)
+        
+        // Convert map to list of players
+        var players List<entity<Player>> = List<entity<Player>>{}
+        
+        // Iterate through all players and add to list
+        for player, playerScore in playerScores {
+            List.Append(players, player)
+        }
+
+        // Sort players by score (descending order)
+        var playerCount = List.Length(players)
+        for i = 0, playerCount - 1, 1 {
+            for j = 0, playerCount - i - 1, 1 {
+                var player1 = players[j] 
+                var player2 = players[j + 1]
+                var score1 = playerScores[player1]
+                var score2 = playerScores[player2]
+                
+                // If current score is less than next score, swap
+                if score1 < score2 {
+                    players[j] = player2
+                    players[j + 1] = player1
+                }
+            }
+        }
+        
+        // Store sorted list
+        sortedPlayerRanking = players
+        return sortedPlayerRanking
+    }
+    
+    func GetSortedPlayerRanking() List<entity<Player>> {
+        SortPlayerScores()
+        return sortedPlayerRanking
+    }
+    
+    func GetScoreForPlayer(player entity<Player>) int {
+        if Map.ContainKey(playerScores, player) {
+            return playerScores[player]
+        }
+        
+        return 0
+    }
+
+    func GetPlayerRanking(targetPlayer entity<Player>) int {
+        for key, player in sortedPlayerRanking {
+            if(targetPlayer == player) {
+                return key
+            }
+        }
+    }
+
+    func GetRankingCoin(targetPlayer entity<Player>) int {
+        return (List.Length(sortedPlayerRanking) - GetPlayerRanking(targetPlayer)) * 50 + (Math.Round(GetScoreForPlayer(targetPlayer) / 10))
+    }
+
+    event OnReadKillData(killData int) {
+        playerKill = killData
+    }
+
+    event OnReadScoreData(scoreData int) {
+        playerScore = scoreData
+    }
+
+    func GetPlayerKill() int {
+        return playerKill
+    }
+    
+    func GetPlayerScore() int {
+        return playerScore
+    }
+}

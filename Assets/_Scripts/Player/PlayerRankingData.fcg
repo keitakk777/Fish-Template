@@ -1,0 +1,85 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Database.fcc" as Database
+import "./PlayerScoreData.fcg" as PlayerScoreData
+
+[platform_server]
+graph PlayerRankingData {
+
+    SheetName string = "KillRanking"
+    ScoreSheetName string = "ScoreRanking"
+    MapCode string = ""
+    killPlayers List<object> = List<object>{}
+    scorePlayers List<object> = List<object>{}
+
+    async func ReadKillRankingData() {
+        var count int = 0
+        var result List<object>
+
+        while(result == nil && count < 10) {
+            ReadFromLeaderboardDataStoreByRank(SheetName, 1, 120, out var _result, MapCode, out var _statusCode)
+            result = _result as List<object>
+            count++
+        }
+
+        killPlayers = result
+        var playerRank string = GetPlayerKillRank()
+
+        DispatchEventToEntity(OnReadKillRankingData, thisEntity<Player>, PlatformType.Client, List<object>{killPlayers, playerRank})
+    }
+
+    async func ReadScoreRankingData() {
+        var count int = 0
+        var result List<object>
+
+        while(result == nil && count < 10) {
+            ReadFromLeaderboardDataStoreByRank(ScoreSheetName, 1, 120, out var _result, MapCode, out var _statusCode)
+            result = _result as List<object>
+            count++
+        }
+
+        scorePlayers = result
+        var playerRank string = GetPlayerScoreRank()
+
+        DispatchEventToEntity(OnReadScoreRankingData, thisEntity<Player>, PlatformType.Client, List<object>{scorePlayers, playerRank})
+    }
+
+    func WriteData() {
+        WriteToLeaderboardDataStore(SheetName, thisEntity<Player>.NickName, thisEntity<PlayerScoreData>.GetPlayerKill(), MapCode, out var _statusCode)
+        LogInfo("[PlayerRankingData] WriteData: " + thisEntity<PlayerScoreData>.GetPlayerKill())
+
+        WriteToLeaderboardDataStore(ScoreSheetName, thisEntity<Player>.NickName, thisEntity<PlayerScoreData>.GetPlayerScore(), MapCode, out var _statusCode1)
+        LogInfo("[PlayerRankingData] WriteData: " + thisEntity<PlayerScoreData>.GetPlayerScore())
+    }
+
+    func GetPlayerKillRank() string {
+        var playerName = thisEntity<Player>.NickName
+        
+        for key, player in killPlayers {
+            var playerInfo = player as List<string>
+            var name = playerInfo[1] as string
+
+            if(name == playerName) {
+                return playerInfo[0] as string
+            }
+        }
+
+        return "120+"
+    }
+
+    func GetPlayerScoreRank() string {
+        var playerName = thisEntity<Player>.NickName
+        
+        for key, player in scorePlayers {
+            var playerInfo = player as List<string>
+            var name = playerInfo[1] as string
+
+            if(name == playerName) {
+                return playerInfo[0] as string
+            }
+        }
+
+        return "120+"
+    }
+
+}

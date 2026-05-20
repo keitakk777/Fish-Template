@@ -1,0 +1,22 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Camera.fcc" as Camera
+
+[platform_server]
+graph PlayerCamera {
+    baseOffset Vector3 = Vector3{0, 2, 5}
+
+    event OnConfigVisionRange(visionRange int) {
+        baseOffset = Vector3{0, 2 * visionRange / 100, 5 * visionRange / 100}
+        LogInfo("Base offset: " + baseOffset)
+    }
+
+    func UpdateCamera(level int) {
+        thisEntity<Player>.MainCamera<Camera>.Offset = GetCameraOffset(level)
+    }
+
+    func GetCameraOffset(level int) Vector3 {
+        LogInfo("Current camera offset: " + (baseOffset + Vector3{0, level * 0.1, level * 0.3}))
+        return baseOffset + Vector3{0, level * 0.1, level * 0.3}
+    }
+}

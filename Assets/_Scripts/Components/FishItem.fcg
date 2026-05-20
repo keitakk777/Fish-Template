@@ -1,0 +1,63 @@
+import "Physics.fcc" as Physics
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as Hud
+import "Convert.fcc" as Convert
+import "../Utils/StringUtils.fcg" as StringUtils
+import Res from "EditorGenLib.fcc"
+import "../Player/PlayerModel.fcg" as PlayerModel
+import "../Player/PlayerInventory.fcg" as PlayerInventory
+import "../Config/FishPriceConfig.fcg" as FishPriceConfig
+
+[platform_client]
+graph FishItem {
+
+    func Init(index int) {
+        if(index > 26) {
+            index = 0
+        }
+
+        thisEntity<FishItemWidget>.FishID = StringUtils.GetFishID(index)
+        thisEntity<FishItemWidget>.FishNameLabel<UIWidgetLabel>.Content = StringUtils.GetFishNameKey(thisEntity<FishItemWidget>.FishID)
+        thisEntity<FishItemWidget>.Avatar<UIWidgetImage>.SpriteName = Res.Sprite[thisEntity<FishItemWidget>.FishID as EResKeySprite]
+        thisEntity<FishItemWidget>.SelectButton<UIWidget>.Active = (index != 0)
+
+        if(thisEntity<FishItemWidget>.FishID == GetLocalPlayer()<PlayerModel>.GetCurrentFishID()) {
+            ChangeSelectedOutline()
+
+        } else {
+            ChangeNormalOutline()
+        }
+
+        CheckUnlockState()
+    }
+
+    func ChangeNormalOutline() {
+        thisEntity<UIWidgetButton>.SpriteResource = Res.Sprite[EResKeySprite.outline_normal]
+        thisEntity<FishItemWidget>.SelectButton<UIWidgetButton>.SpriteResource = Res.Sprite[EResKeySprite.btn_select]
+        thisEntity<FishItemWidget>.SelectLabel<UIWidget>.Active = true
+    }
+
+    func ChangeSelectedOutline() {
+        thisEntity<UIWidgetButton>.SpriteResource = Res.Sprite[EResKeySprite.outline_selecting]
+        thisEntity<FishItemWidget>.SelectButton<UIWidgetButton>.SpriteResource = Res.Sprite[EResKeySprite.btn_selecting]
+        thisEntity<FishItemWidget>.SelectLabel<UIWidget>.Active = false
+    }
+
+    func CheckUnlockState() {
+        thisEntity<FishItemWidget>.IsUnlocked = GetLocalPlayer()<PlayerInventory>.IsFishUnlocked(thisEntity<FishItemWidget>.FishID)
+
+        if(thisEntity<FishItemWidget>.IsUnlocked) {
+            thisEntity<FishItemWidget>.SelectLabel<UIWidgetLabel>.Content = LocString{"TXT_UNLOCKED", {} }
+            thisEntity<FishItemWidget>.Lock<UIWidget>.Active = false
+
+        } else {
+            thisEntity<FishItemWidget>.SelectLabel<UIWidgetLabel>.Content = "$ " + StringUtils.ToDecimalFormat(FishPriceConfig.FishPrice[thisEntity<FishItemWidget>.FishID])
+            thisEntity<FishItemWidget>.Lock<UIWidget>.Active = true
+        }
+
+        if(thisEntity<FishItemWidget>.FishID == "F_01") {
+            thisEntity<FishItemWidget>.Lock<UIWidget>.Active = false
+        }
+    }
+}

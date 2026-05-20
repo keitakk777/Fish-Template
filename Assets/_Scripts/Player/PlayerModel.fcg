@@ -1,0 +1,44 @@
+import "Player.fcc" as Player
+import "Avatar.fcc" as Avatar
+import "Workflow.fcc" as Workflow
+import "Collection.fcc" as Collection
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+
+[platform_client]
+graph PlayerModel {
+    currentFishID string = "F_01"
+    currentScaleRate float = 1.0
+
+    event OnFishScale(player entity<Player>, scaleRate float) {
+        var fishSkeleton entity<SkeletonPart> = GetSkeletonPartByName(player, "Bone")
+        fishSkeleton<SkeletonPart>.BoneScale = Vector3{scaleRate, scaleRate, scaleRate}
+    }
+
+    event OnRoundStart(roundIndex int) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        DispatchEventToEntity(OnChangeFishModel, thisEntity<Player>, PlatformType.Server, List<object>{currentFishID})
+    }
+
+    func SetCurrentFishID(fishID string) {
+        currentFishID = fishID
+        LogInfo("Current fish ID: " + currentFishID)
+    }
+
+    func GetCurrentFishID() string {
+        return currentFishID
+    }
+
+    func UpScale() {
+        currentScaleRate += 0.2
+        DispatchEventToEntity(OnFishScale, thisEntity<Player>, PlatformType.Server, List<object>{thisEntity<Player>, currentScaleRate})
+    }
+
+    func DownScale() {
+        currentScaleRate -= 0.2
+        DispatchEventToEntity(OnFishScale, thisEntity<Player>, PlatformType.Server, List<object>{thisEntity<Player>, currentScaleRate})
+    }
+}

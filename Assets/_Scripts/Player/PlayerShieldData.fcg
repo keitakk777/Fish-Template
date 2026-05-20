@@ -1,0 +1,21 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+
+[platform_server]
+graph PlayerShieldData {
+    isGodState bool = false
+
+    event OnHideShield() {
+        SetIsGodState(false)
+        DispatchEventToEntity(OnHideShield, thisEntity<Player>, PlatformType.Client, List<object>{})
+    }
+
+    func SetIsGodState(value bool) {
+        isGodState = value
+        LogInfo("Set is god state: " + isGodState + " for " + thisEntity<Player>.NickName)
+    }
+    
+    func GetIsGodState() bool {
+        return isGodState
+    }
+}

@@ -1,0 +1,71 @@
+import "Workflow.fcc" as Workflow
+import "LevelObject.fcc" as LevelObject
+import "Playable.fcc" as Playable
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+
+[platform_client]
+graph PlayerMouth {
+    mouthTrigger entity<LevelObject>
+    mouthFollow entity<Follow>
+
+    event OnRoundStart(roundIndex int) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        CreateMouthTrigger()
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Result || phase<Phase>.Index == PhaseEnum.End) {
+            Destroy(mouthTrigger)
+            Destroy(mouthFollow)
+        }
+    }
+
+    func CreateMouthTrigger() {
+        if(mouthTrigger != nil) {
+            return
+        }
+
+        CreateFromPrefab(out var _mouthTrigger, Res.Prefab[EResKeyPrefab.MouthTrigger])
+        mouthTrigger = _mouthTrigger<LevelObject>
+        mouthTrigger<CustomizeTrigger>.Owner = thisEntity<Player>
+
+        CreateFollow(mouthTrigger, thisEntity<Player>, Vector3{0, 0, 1}, CoordinateSystemType.LocalPosition, out var _follow, true)
+        mouthFollow = _follow<Follow>
+    }
+
+    func UpdateMouth(level int) {
+        if(mouthTrigger == nil) {
+            CreateMouthTrigger()
+        }
+        
+        var scaleFactor float = GetMouthSize(level)
+        mouthTrigger<Transform>.Scale = Vector3{scaleFactor, scaleFactor, scaleFactor}
+        UpdateMouthFollow(level)
+    }
+
+    func GetMouthSize(level int) float {
+        return 1 + (level * 0.2)
+    }
+
+    func GetMouthOffset(level int) Vector3 {
+        return Vector3{0, 0, 1 + (level * 0.1)}
+    }
+
+    func UpdateMouthFollow(level int) {
+        Destroy(mouthFollow)
+        CreateFollow(mouthTrigger, thisEntity<Player>, GetMouthOffset(level), CoordinateSystemType.LocalPosition, out var _follow, true)
+        mouthFollow = _follow<Follow>
+    }
+
+    func ToggleMouth() {
+        SetActive(mouthTrigger, !mouthTrigger<Entity>.ActiveSelf)
+    }
+}

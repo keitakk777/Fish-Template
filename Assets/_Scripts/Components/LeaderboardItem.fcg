@@ -1,0 +1,13 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as Hud
+
+[platform_client]
+graph LeaderboardItem {
+
+    func InitData(playerInfo List<string>) {
+        thisEntity<LeaderboardItemWidget>.NumberLabel<UIWidgetLabel>.Content = playerInfo[0]
+        thisEntity<LeaderboardItemWidget>.PlayerNameLabel<UIWidgetLabel>.Content = playerInfo[1]
+        thisEntity<LeaderboardItemWidget>.ScoreLabel<UIWidgetLabel>.Content = playerInfo[2]
+    }
+}

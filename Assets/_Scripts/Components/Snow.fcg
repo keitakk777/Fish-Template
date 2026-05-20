@@ -1,0 +1,19 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "LevelObject.fcc" as LevelObject
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+
+[platform_client]
+graph Snow {
+
+    event OnPlayerEnter(player entity<Player>) {
+        if(player == thisEntity<SnowField>.Owner<Player>) {
+            return
+        }
+
+        LogInfo("OnPlayerEnter: " + player<Player>.NickName)
+        player<PlayerSFX>.PlaySFX(PlayerSFXType.Freeze)
+        DispatchEventToEntity(OnSnowDestroy, thisEntity<SnowField>.Owner<Player>, PlatformType.Server, List<object>{thisEntity<SnowField>.Owner<Player>, player, thisEntity<LevelObject>})
+    }
+
+}

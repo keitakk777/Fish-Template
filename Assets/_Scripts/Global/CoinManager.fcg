@@ -1,0 +1,68 @@
+import "List.fcc" as List
+import "Math.fcc" as Math
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Workflow.fcc" as Workflow
+import "../Config/FoodConfig.fcg" as FoodConfig
+import Res from "EditorGenLib.fcc"
+import "../Player/PlayerEnergy.fcg" as PlayerEnergy
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+import "../Player/PlayerWallet.fcg" as PlayerWallet
+import "../Player/PlayerScore.fcg" as PlayerScore
+
+[platform_client]
+graph CoinManager {
+
+    coins List<entity<LevelObject>>
+
+    event OnAwake() {
+        coins = List<entity<LevelObject>>{}
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(phase<Phase>.Index == PhaseEnum.Result) {
+            DestroyAllCoins()
+        }
+    }
+    
+    event OnRoundStart(roundIndex int) {
+        if(thisEntity != GetLocalPlayer()){
+            return
+        }
+
+        WaitForMillisecond(1000)
+
+        for i = 0, 30, 1 {
+            CreateFromPrefab(out var _coin, Res.Prefab[EResKeyPrefab.Coin])
+            _coin<Transform>.Position = Vector3{RandomFloat(-50, 50), 6, RandomFloat(-50, 50)}
+            Append(coins, _coin)
+
+            WaitForNextFrame()
+        }
+    }
+
+    event OnHiddenCoin(coin entity<LevelObject>) {
+        if(coin == nil) {
+            return
+        }
+
+        SetActive(coin, false)
+        WaitForMillisecond(coin<Coin>.ResetDuration)
+        coin<Transform>.Position = Vector3{RandomFloat(-50, 50), 6, RandomFloat(-50, 50)}
+        SetActive(coin, true)
+    }
+
+    func EatCoin(coin entity<LevelObject>) {
+        thisEntity<PlayerSFX>.PlaySFX(PlayerSFXType.Coin)
+        thisEntity<PlayerWallet>.AddCoin(coin<Coin>.Value)
+        thisEntity<PlayerWallet>.AddEarnedCoin(coin<Coin>.Value)
+    }
+
+    func DestroyAllCoins() {
+        for key, coin in coins {
+            Destroy(coin)
+        }
+        coins = List<entity<LevelObject>>{}
+    }
+
+}

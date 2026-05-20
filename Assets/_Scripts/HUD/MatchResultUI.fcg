@@ -1,0 +1,72 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as Hud
+import "List.fcc" as List
+import "../Global/ScoreManager.fcg" as ScoreManager
+import "Workflow.fcc" as Workflow
+import "Hostility.fcc" as Hostility
+
+[platform_server]
+graph MatchResultUI {
+    gameResultUI entity<UIMultiTeamResultPanel>
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(phase<Phase>.Index == PhaseEnum.End) {
+            // JoinNewTeam(thisEntity<Player>, out var _newTeam, out var _statusCode)
+            ShowGameResult()
+        }
+    }
+
+    func SetGameResultUI(mainScoreList List<int>, playerRank List<entity<Player>>, result GameResultType, teamRank List<entity<Team>>, teamRankDisplay List<string>){
+        CreateBuiltInUI(out var createdUI, thisEntity<Player>, BuiltInUIType.MultiTeamMatchResultHud)
+        gameResultUI = createdUI as entity<UIMultiTeamResultPanel>
+
+        gameResultUI<UIMultiTeamResultPanel>.IsVisible = true
+        gameResultUI<UIMultiTeamResultPanel>.MainScoreList = mainScoreList
+        gameResultUI<UIMultiTeamResultPanel>.MainScoreTitle = LocString{"TXT_SCORE_TITLE", {} }
+
+        gameResultUI<UIMultiTeamResultPanel>.TeamRank = teamRank
+        gameResultUI<UIMultiTeamResultPanel>.TeamRankDisplay = teamRankDisplay
+
+        gameResultUI<UIMultiTeamResultPanel>.PlayerRank = playerRank
+        gameResultUI<UIMultiTeamResultPanel>.Result = result
+    }
+    
+    func ShowGameResult(){
+        var sortedPlayerList = List.Clone(GetAllPlayers()) as List<entity<Player>>
+        var mainScoreList = List<int>{}
+        var playerRank = List<entity<Player>>{}
+        var result = GameResultType.Booyah
+
+        var teamRank = List<entity<Team>>{}
+        var teamRankDisplay = List<string>{}
+
+        var lim = List.Length(GetAllPlayers())
+
+        for i = 0, lim - 1, 1 {
+            for j = i + 1, lim, 1 {
+                var firstPlayer = sortedPlayerList[i]
+                var secondPlayer = sortedPlayerList[j]
+                var firstPlayerScore = globalEntity<ScoreManager>.playerScores[firstPlayer]
+                var secondPlayerScore = globalEntity<ScoreManager>.playerScores[secondPlayer]
+
+                if(firstPlayerScore < secondPlayerScore){
+                    var temp = sortedPlayerList[i]
+                    sortedPlayerList[i] = sortedPlayerList[j]
+                    sortedPlayerList[j] = temp
+                }
+            }
+        }
+
+        for key, player in sortedPlayerList {
+            Append(mainScoreList, globalEntity<ScoreManager>.playerScores[player])
+            Append(playerRank, player)
+
+            Append(teamRank, player<Player>.HostTeam)
+            Append(teamRankDisplay, key + 1)
+        }
+
+        SetGameResultUI(mainScoreList, playerRank, result, teamRank, teamRankDisplay)
+    }
+
+}

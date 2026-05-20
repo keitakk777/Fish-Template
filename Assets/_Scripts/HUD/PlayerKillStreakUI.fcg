@@ -1,0 +1,93 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "Hud.fcc" as Hud
+import "Convert.fcc" as Convert
+import "Workflow.fcc" as Workflow
+import "../Player/PlayerStreak.fcg" as PlayerStreak
+import "../Config/KillStreakConfig.fcg" as KillStreakConfig
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+
+[platform_client]
+graph PlayerKillStreakUI {
+    killStreakUI entity<CustomUI>
+    killStreak entity<UIWidget>
+    killStreakTxt entity<UIWidget>
+
+    duration int = 3
+    isShowing bool = false
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Stages) {
+            CreateKillStreakUI()
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Result || phase<Phase>.Index == PhaseEnum.End) {
+            DeleteKillStreakUI()
+        }
+    }
+
+    event OnShowStreakUI() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(isShowing) {
+            thisEntity<PlayerSFX>.PlaySFX(KillStreakConfig.GetStreakSound(thisEntity<PlayerStreak>.GetStreak()))
+            UpdateKillStreakText(thisEntity<PlayerStreak>.GetStreak())
+            duration = 3
+            return
+        }
+
+        thisEntity<PlayerSFX>.PlaySFX(KillStreakConfig.GetStreakSound(thisEntity<PlayerStreak>.GetStreak()))
+        UpdateKillStreakText(thisEntity<PlayerStreak>.GetStreak())
+
+        isShowing = true
+        duration = 3
+
+        ToggleKillStreak(true)
+
+        while(isShowing && duration > 0) {
+            WaitForMillisecond(1000)
+            duration = duration - 1
+
+        }
+        isShowing = false
+        ToggleKillStreak(false)
+    }
+
+    func CreateKillStreakUI() {
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.KillStreak])
+        killStreakUI = _hud<CustomUI>
+        killStreakUI<CustomUI>.IsVisible = true
+        killStreakUI<CustomUI>.Depth = UILayer.GameStart
+
+        killStreak = GetWidget(EResKeyKillStreak.KillStreak)
+        killStreak<UIWidget>.Active = false
+        killStreakTxt = GetWidget(EResKeyKillStreak.KillStreakTxt)
+    }
+
+    func DeleteKillStreakUI() {
+        if(killStreakUI != nil) {
+            DestroyCustomUI(killStreakUI)
+            killStreakUI = nil
+        }
+    }
+
+    func GetWidget(key EResKeyKillStreak) entity<UIWidget>{
+        return GetWidgetFromCustomUI(thisEntity<Player>, killStreakUI, Res.KillStreak[key])
+    }
+
+    func ToggleKillStreak(isShow bool) {
+        killStreak<UIWidget>.Active = isShow
+    }
+
+    func UpdateKillStreakText(streak int) {
+        killStreakTxt<UIWidgetLabel>.Content = KillStreakConfig.GetStreakContent(streak)
+    }
+
+}

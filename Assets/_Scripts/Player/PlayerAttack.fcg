@@ -1,0 +1,80 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "./PlayerLevel.fcg" as PlayerLevel
+import "./PlayerScore.fcg" as PlayerScore
+import "./PlayerSFX.fcg" as PlayerSFX
+import "Math.fcc" as Math
+import "./PlayerController.fcg" as PlayerController
+import "./PlayerWallet.fcg" as PlayerWallet
+import "./PlayerSpeed.fcg" as PlayerSpeed
+import "./PlayerEnergy.fcg" as PlayerEnergy
+import "./PlayerModel.fcg" as PlayerModel
+import "./PlayerStreak.fcg" as PlayerStreak
+
+[platform_client]
+graph PlayerAttack {
+    coinExtraTimeMissed int = 0
+    
+    event OnAttackComplete(targetLevel int, targetPosition Vector3) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        thisEntity<PlayerStreak>.AddStreak()
+        if(thisEntity<PlayerStreak>.GetStreak() > 1) {
+            DispatchEventToEntity(OnShowStreakUI, thisEntity<Player>, PlatformType.Client, List<object>{})
+        }
+
+        thisEntity<PlayerScore>.AddScore((targetLevel + 1) * 10)
+        thisEntity<PlayerLevel>.AddExp((targetLevel + 1) * 10)
+        thisEntity<PlayerScore>.AddKillScore(1)
+        thisEntity<PlayerSFX>.PlaySFX(PlayerSFXType.Death)
+        thisEntity<PlayerSpeed>.BoostSpeed()
+        thisEntity<PlayerEnergy>.AddExtraEnergy()
+        GetShield()
+
+        GainExtraCoin()
+        DispatchEventToEntity(OnPlayVFX, thisEntity<Player>, PlatformType.Client, List<object>{PlayerVFXType.Water, targetPosition})
+    }
+
+    func GainExtraCoin() {
+        var killCoinRate int = GetLocalPlayer()<PlayerController>.killCoinRate
+
+        if(killCoinRate == 0) {
+            return
+        }
+        
+        var randomCoin int = RandomInt(10, 31)
+        var randomSeed int = RandomInt(0, 101)
+        LogInfo("Random seed: " + randomSeed)
+
+        if(randomSeed < killCoinRate) {
+            GetLocalPlayer()<PlayerWallet>.AddCoin(randomCoin)
+            GetLocalPlayer()<PlayerWallet>.AddEarnedCoin(randomCoin)
+            LogInfo("Gain extra coin: " + randomCoin)
+            coinExtraTimeMissed = 0
+            DispatchEventToEntity(OnPlayVFX, thisEntity<Player>, PlatformType.Client, List<object>{PlayerVFXType.Coin, thisEntity<Player>.Position})
+
+        } else {
+            coinExtraTimeMissed += 1
+        }
+
+        if(coinExtraTimeMissed >= Round(100 / killCoinRate)) {
+            GetLocalPlayer()<PlayerWallet>.AddCoin(randomCoin)
+            GetLocalPlayer()<PlayerWallet>.AddEarnedCoin(randomCoin)
+            LogInfo("[Free extra coin] Gain extra coin: " + randomCoin)
+
+            coinExtraTimeMissed = 0
+            DispatchEventToEntity(OnPlayVFX, thisEntity<Player>, PlatformType.Client, List<object>{PlayerVFXType.Coin, thisEntity<Player>.Position})
+        }
+    }
+
+    func GetShield() {
+        if(thisEntity<PlayerModel>.GetCurrentFishID() != globalEntity<Global>.ShieldFish) {
+            return
+        }
+
+        LogInfo("Get shield for " + thisEntity<Player>.NickName)
+        DispatchEventToEntity(OnGetShield, globalEntity<Global>, PlatformType.Both, List<object>{thisEntity<Player>})
+    }
+}

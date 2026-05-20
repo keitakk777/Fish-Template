@@ -1,0 +1,71 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "Hud.fcc" as Hud
+import "Workflow.fcc" as Workflow
+import "../Components/MatchRankingItem.fcg" as MatchRankingItem
+import "../Player/PlayerScore.fcg" as PlayerScore
+import "Convert.fcc" as Convert
+
+[platform_client]
+graph PlayerMatchRankingUI {
+    matchRankingUI entity<CustomUI>
+    layout entity<UIWidget>
+
+    event OnRoundStart(roundIndex int) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        CreateMatchRankingUI()
+    }
+
+    event OnBeRevived() {
+        if(globalEntity<Global>.CurrentPhaseIndex == PhaseEnum.Result) {
+            DeleteMatchRankingUI()
+        }
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Result || phase<Phase>.Index == PhaseEnum.End) {
+            DeleteMatchRankingUI()
+        }
+    }
+
+    func CreateMatchRankingUI() {
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.MatchRanking])
+        matchRankingUI = _hud<CustomUI>
+        matchRankingUI<CustomUI>.IsVisible = true
+        matchRankingUI<CustomUI>.Depth = UILayer.Score
+
+        layout = GetWidget(EResKeyMatchRanking.Layout)
+    }
+
+    func GetWidget(key EResKeyMatchRanking) entity<UIWidget>{
+        return GetWidgetFromCustomUI(thisEntity<Player>, matchRankingUI, Res.MatchRanking[key])
+    }
+
+    func DeleteMatchRankingUI() {
+        if(matchRankingUI != nil) {
+            DestroyCustomUI(matchRankingUI)
+            matchRankingUI = nil
+        }
+    }
+
+    func UpdateMatchRankingUI(players List<entity<Player>>) {
+        var children = GetChildren(layout) as List<entity<RankingItemWidget>>
+
+        for key, rankingItem in children {
+            if(players[key] == nil) {
+                continue
+            }
+
+            LogInfo("Update ranking item: " + players[key]<Player>.NickName + " " + ToString(thisEntity<PlayerScore>.GetScoreForPlayer(players[key])))
+            rankingItem<MatchRankingItem>.UpdateData(players[key], thisEntity<PlayerScore>.GetScoreForPlayer(players[key]))
+        }
+    }
+}

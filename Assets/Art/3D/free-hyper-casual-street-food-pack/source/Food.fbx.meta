@@ -1,0 +1,392 @@
+{
+  "fileId": "f4k4rmhglil-m98dsia5-2wachylm035",
+  "globalscale": 4,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "F_Asia_Dumplings_LOD0.~@FFFUB",
+        "MeshName": "F_Asia_Dumplings_LOD0",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "F_Asia_Onigiri_LOD0.~@FFFUB",
+        "MeshName": "F_Asia_Onigiri_LOD0",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "F_Asia_Takoyaki_Small_LOD0.~@FFFUB",
+        "MeshName": "F_Asia_Takoyaki_Small_LOD0",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "F_Europe_Bakery_Donut_Chocolate_LOD0.~@FFFUB",
+        "MeshName": "F_Europe_Bakery_Donut_Chocolate_LOD0",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "F_Europe_Bakery_French_Baguette_Half_LOD0.~@FFFUB",
+        "MeshName": "F_Europe_Bakery_French_Baguette_Half_LOD0",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "F_Europe_Bakery_Waffles_LOD0.~@FFFUB",
+        "MeshName": "F_Europe_Bakery_Waffles_LOD0",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "F_Europe_Burger_Hamburger_LOD0.~@FFFUB",
+        "MeshName": "F_Europe_Burger_Hamburger_LOD0",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "F_Europe_Hotdog_Hotdog_Classic_LOD0.~@FFFUB",
+        "MeshName": "F_Europe_Hotdog_Hotdog_Classic_LOD0",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "F_Europe_Pasta_LOD0.~@FFFUB",
+        "MeshName": "F_Europe_Pasta_LOD0",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "F_Europe_Pizza_Pepperoni_LOD0.~@FFFUB",
+        "MeshName": "F_Europe_Pizza_Pepperoni_LOD0",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "F_Latin_Corn_LOD0.~@FFFUB",
+        "MeshName": "F_Latin_Corn_LOD0",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "F_Latin_Taco_Classic_LOD0.~@FFFUB",
+        "MeshName": "F_Latin_Taco_Classic_LOD0",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Food",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "streetFood"
+        }
+      ],
+      "MeshCount": 12,
+      "MeshDetail": [
+        {
+          "MeshName": "F_Latin_Corn_LOD0",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              -3.07532,
+              0.2212,
+              2.32214
+            ],
+            "Rotation": [
+              -71.8867,
+              -9.17946,
+              -56.8539
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "F_Latin_Taco_Classic_LOD0",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              -3.07532,
+              0.208399,
+              -1.85786
+            ],
+            "Rotation": [
+              10.5155,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "F_Europe_Bakery_Waffles_LOD0",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              -3.07532,
+              -3.68128e-7,
+              0.0701442
+            ],
+            "Rotation": [
+              -0.00000432571,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "F_Asia_Onigiri_LOD0",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              3.38868,
+              0.1032,
+              2.17014
+            ],
+            "Rotation": [
+              -0.00000432571,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "F_Asia_Takoyaki_Small_LOD0",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              1.60468,
+              -2.09582e-7,
+              2.17014
+            ],
+            "Rotation": [
+              -0.00000432571,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "F_Europe_Bakery_Donut_Chocolate_LOD0",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              3.38868,
+              -5.20332e-7,
+              -1.94586
+            ],
+            "Rotation": [
+              -0.00000432571,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "F_Europe_Bakery_French_Baguette_Half_LOD0",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              -0.69132,
+              0.2148,
+              0.0701442
+            ],
+            "Rotation": [
+              5.87073,
+              90.0002,
+              5.87073
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "F_Europe_Burger_Hamburger_LOD0",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              3.38868,
+              -3.68128e-7,
+              0.0701442
+            ],
+            "Rotation": [
+              -0.00000432571,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "F_Europe_Hotdog_Hotdog_Classic_LOD0",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              1.60468,
+              0.199999,
+              -2.00986
+            ],
+            "Rotation": [
+              -0.00000432571,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "F_Europe_Pasta_LOD0",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              -0.723319,
+              -5.20332e-7,
+              -1.94586
+            ],
+            "Rotation": [
+              -0.00000432571,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "F_Europe_Pizza_Pepperoni_LOD0",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              1.60468,
+              -3.68128e-7,
+              0.0701442
+            ],
+            "Rotation": [
+              -0.00000432571,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "F_Asia_Dumplings_LOD0",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              -0.69532,
+              -2.09582e-7,
+              2.17014
+            ],
+            "Rotation": [
+              -0.00000432571,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "f4k4rmhglil-m98dsia5-2wachylm035-F_Asia_Dumplings_LOD0.~@FFFUB": 0,
+    "f4k4rmhglil-m98dsia5-2wachylm035-F_Asia_Onigiri_LOD0.~@FFFUB": 0,
+    "f4k4rmhglil-m98dsia5-2wachylm035-F_Asia_Takoyaki_Small_LOD0.~@FFFUB": 0,
+    "f4k4rmhglil-m98dsia5-2wachylm035-F_Europe_Bakery_Donut_Chocolate_LOD0.~@FFFUB": 0,
+    "f4k4rmhglil-m98dsia5-2wachylm035-F_Europe_Bakery_French_Baguette_Half_LOD0.~@FFFUB": 0,
+    "f4k4rmhglil-m98dsia5-2wachylm035-F_Europe_Bakery_Waffles_LOD0.~@FFFUB": 0,
+    "f4k4rmhglil-m98dsia5-2wachylm035-F_Europe_Burger_Hamburger_LOD0.~@FFFUB": 0,
+    "f4k4rmhglil-m98dsia5-2wachylm035-F_Europe_Hotdog_Hotdog_Classic_LOD0.~@FFFUB": 0,
+    "f4k4rmhglil-m98dsia5-2wachylm035-F_Europe_Pasta_LOD0.~@FFFUB": 0,
+    "f4k4rmhglil-m98dsia5-2wachylm035-F_Europe_Pizza_Pepperoni_LOD0.~@FFFUB": 0,
+    "f4k4rmhglil-m98dsia5-2wachylm035-F_Latin_Corn_LOD0.~@FFFUB": 0,
+    "f4k4rmhglil-m98dsia5-2wachylm035-F_Latin_Taco_Classic_LOD0.~@FFFUB": 0
+  },
+  "enabletangent": false
+}

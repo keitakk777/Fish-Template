@@ -1,0 +1,19 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Workflow.fcc" as Workflow
+import "List.fcc" as List
+import "Player.fcc" as Player
+
+[platform_server]
+graph GlobalManager {
+    
+    event OnSkipPhase() {
+        EndCurrentPhase()
+    }
+
+    event OnReconnect(player entity<Player>) {
+        if(globalEntity<Global>.CurrentPhaseIndex == PhaseEnum.Selection) {
+            DispatchEventToEntity(OnRecreateUI, player, PlatformType.Client, List<object>{})
+        }
+    }
+}

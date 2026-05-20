@@ -1,0 +1,64 @@
+{
+  "_tag": {
+    "type": "UGCPlayerEntity"
+  },
+  "_entityId": "xLTjEgPq",
+  "children": [],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "gender": 0,
+  "avatarRef": {
+    "fileId": "6n67iejrzam-m86r64ql-zpzm83gipma",
+    "filePath": "Assets\\_Prefabs\\Fishes\\Turtle\\fish-turtle-green.prefab",
+    "_tag": {
+      "type": "GFileRefer"
+    },
+    "fileType": "prefab"
+  },
+  "disableOtherAnimation": true,
+  "scale": 1.5,
+  "_preAnimClip": {
+    "fileId": "1wapcjqqylt-m85tgzu6-uw2u8ec36w-Scene.Anim",
+    "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-turtle-green.fbx\\Scene.anim",
+    "_tag": {
+      "type": "GFileRefer"
+    },
+    "fileType": "anim"
+  },
+  "playerActionMap": {
+    "Stand_Idle@Fist": {
+      "fileId": "1wapcjqqylt-m85tgzu6-uw2u8ec36w-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-turtle-green.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    },
+    "Run_F@Fist": {
+      "fileId": "1wapcjqqylt-m85tgzu6-uw2u8ec36w-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-turtle-green.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    },
+    "Dash_Run_F@Fist": {
+      "fileId": "1wapcjqqylt-m85tgzu6-uw2u8ec36w-Scene.Anim",
+      "filePath": "fab://Assets\\Art\\3D\\Fish Package\\Source\\fish-turtle-green.fbx\\Scene.anim",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "anim"
+    }
+  }
+}
+//"{FE:{"v":"1.13.3696926","c":{"FF":4901},"s":100}

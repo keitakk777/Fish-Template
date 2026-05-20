@@ -1,0 +1,115 @@
+import "Workflow.fcc" as Workflow
+import "Hud.fcc" as Hud
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "../Utils/StringUtils.fcg" as StringUtils
+
+[platform_client]
+graph PlayerGameStartUI {
+
+    gameStartUI entity<CustomUI>
+
+    gameStart entity<UIWidget>
+    gameStartTxt entity<UIWidget>
+
+    timer entity<UIWidget>
+    timerTxt entity<UIWidget>
+
+    gameDuration int = 360
+    isLooping bool = false
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Selection) {
+            CreateGameStartUI()
+            var timer int = 30
+
+            while(timer > 0) {
+                WaitForMillisecond(1000)
+                UpdateGameStartUI(timer)
+                timer -= 1
+            }
+            WaitForMillisecond(1000)
+            HideStartGame()
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Result) {
+            isLooping = false
+            HideTimer()
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.End) {
+            DeleteGameStartUI()
+        }
+    }
+
+    event OnBeRevived() {
+        if(globalEntity<Global>.CurrentPhaseIndex == PhaseEnum.Result) {
+            isLooping = false
+            HideTimer()
+        }
+    }
+
+    event OnRoundStart(roundIndex int) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        HideStartGame()
+        ShowTimer()
+
+        isLooping = true
+        while(isLooping) {
+            UpdateTimer(gameDuration)
+            WaitForMillisecond(1000)
+            gameDuration -= 1
+        }
+        isLooping = false
+        HideTimer()
+    }
+    
+    func CreateGameStartUI() {
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.GameStart])
+        gameStartUI = _hud<CustomUI>
+        gameStartUI<CustomUI>.IsVisible = true
+        gameStartUI<CustomUI>.Depth = UILayer.GameStart
+
+        gameStart = GetWidgetFromCustomUI(thisEntity<Player>, gameStartUI, Res.GameStart[EResKeyGameStart.GameStart])
+        gameStart<UIWidget>.Active = true
+        gameStartTxt = GetWidgetFromCustomUI(thisEntity<Player>, gameStartUI, Res.GameStart[EResKeyGameStart.GameStartTxt])
+
+        timer = GetWidgetFromCustomUI(thisEntity<Player>, gameStartUI, Res.GameStart[EResKeyGameStart.Timer])
+        timer<UIWidget>.Active = false
+        timerTxt = GetWidgetFromCustomUI(thisEntity<Player>, gameStartUI, Res.GameStart[EResKeyGameStart.TimerTxt])
+    }
+
+    func UpdateGameStartUI(time int) {
+        gameStartTxt<UIWidgetLabel>.Content = LocString{"TXT_GAME_START", {time} }
+    }
+
+    func DeleteGameStartUI() {
+        if(gameStartUI != nil) {
+            DestroyCustomUI(gameStartUI)
+            gameStartUI = nil
+        }
+    }
+
+    func HideStartGame() {
+        gameStart<UIWidget>.Active = false
+    }
+
+    func ShowTimer() {
+        timer<UIWidget>.Active = true
+    }
+    
+    func UpdateTimer(time int) {
+        timerTxt<UIWidgetLabel>.Content = StringUtils.ConvertSecondsToTime(time)
+    }
+
+    func HideTimer() {
+        timer<UIWidget>.Active = false
+    }
+}

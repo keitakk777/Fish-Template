@@ -1,0 +1,40 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Workflow.fcc" as Workflow
+import "../Utils/StringUtils.fcg" as StringUtils
+
+[platform_client]
+graph PlayerInventory {
+    inventory List<int> = List<int>{}
+    effects List<int> = List<int>{}
+
+    event OnReadInventoryData(inventoryData List<int>) {
+        inventory = inventoryData
+    }
+
+    event OnReadEffectData(effectData List<int>) {
+        effects = effectData
+    }
+
+    func AddFish(fishID string) {
+        var fishNumber int = StringUtils.GetFishNumber(fishID)
+        inventory[fishNumber - 1] = 1
+        DispatchEventToEntity(OnSyncInventoryData, thisEntity, PlatformType.Server, List<object>{inventory})
+    }
+
+    func IsFishUnlocked(fishID string) bool {
+        var fishNumber int = StringUtils.GetFishNumber(fishID)
+        return inventory[fishNumber - 1] == 1
+    }
+
+    func AddEffect(effectID string) {
+        var effectNumber int = StringUtils.GetEffectNumber(effectID)
+        effects[effectNumber - 1] = 1
+        DispatchEventToEntity(OnSyncEffectData, thisEntity, PlatformType.Server, List<object>{effects})
+    }
+
+    func IsEffectUnlocked(effectID string) bool {
+        var effectNumber int = StringUtils.GetEffectNumber(effectID)
+        return effects[effectNumber - 1] == 1
+    }
+}

@@ -1,0 +1,68 @@
+import "Workflow.fcc" as Workflow
+import "Hud.fcc" as Hud
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "../Player/PlayerScore.fcg" as PlayerScore
+import "Player.fcc" as Player
+
+[platform_client]
+graph PlayerEnergyUI {
+    energyUI entity<CustomUI>
+    energy entity<UIWidget>
+    energyFill entity<UIWidget>
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.End) {
+            DeleteEnergyUI()
+        }
+    }
+
+    event OnBeDead() {
+        ToggleEnergyUI(false)
+    }
+
+    event OnBeRevived() {
+        if(globalEntity<Global>.CurrentPhaseIndex == PhaseEnum.Result) {
+            return
+        }
+
+        ToggleEnergyUI(true)
+    }
+
+    func CreateEnergyUI() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.Energy])
+        energyUI = _hud<CustomUI>
+        energyUI<CustomUI>.IsVisible = true
+        energyUI<CustomUI>.Depth = UILayer.Energy
+
+        energy = GetWidgetFromCustomUI(thisEntity<Player>, energyUI, Res.Energy[EResKeyEnergy.Energy])
+        energyFill = GetWidgetFromCustomUI(thisEntity<Player>, energyUI, Res.Energy[EResKeyEnergy.EnergyFill])
+    }
+
+    func DeleteEnergyUI() {
+        if(energyUI != nil){
+            DestroyCustomUI(energyUI)
+            energyUI = nil
+        }
+    }
+
+    func ToggleEnergyUI(isShow bool) {
+        energy<UIWidget>.Active = isShow
+    }
+
+    func UpdateEnergyUI(energy int, maxEnergy int) {
+        if(energyUI == nil) {
+            CreateEnergyUI()
+        }
+        energyFill<UIWidgetImage>.FillAmount = (energy * 1.0) / maxEnergy
+    }
+}

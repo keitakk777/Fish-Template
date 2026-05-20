@@ -1,0 +1,107 @@
+import "Hud.fcc" as Hud
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "../Utils/StringUtils.fcg" as StringUtils
+import "../Player/PlayerModel.fcg" as PlayerModel
+import "Workflow.fcc" as Workflow
+import "../Config/FishClass.fcg" as FishClass
+
+[platform_client]
+graph PlayerDetailUI {
+    detailUI entity<CustomUI>
+    detailBtn entity<UIWidget>
+    detailPanel entity<UIWidget>
+    detailTxt entity<UIWidget>
+    detailIcon entity<UIWidget>
+
+    isShowing bool = false
+    duration int = 5
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+        
+        if(phase<Phase>.Index == PhaseEnum.Result || phase<Phase>.Index == PhaseEnum.End) {
+            isShowing = false
+            detailPanel<UIWidget>.Active = false
+            DeleteDetailUI()
+        }
+    }
+
+    event OnBeRevived() {
+        if(globalEntity<Global>.CurrentPhaseIndex == PhaseEnum.Result) {
+            isShowing = false
+            detailPanel<UIWidget>.Active = false
+            DeleteDetailUI() 
+        }
+    }
+
+    event OnShowDetailPanel() {
+        if(isShowing) {
+            isShowing = false
+            detailPanel<UIWidget>.Active = false
+            return
+        }
+
+        duration = 5
+        isShowing = true
+        detailPanel<UIWidget>.Active = true
+
+        while(isShowing && duration > 0) {
+            WaitForMillisecond(1000)
+            duration -= 1
+        }
+
+        detailPanel<UIWidget>.Active = false
+        isShowing = false
+    }
+    
+    event OnSetPlayerConfig() {
+        WaitForNextFrame()
+        UpdateDetailUI(thisEntity<PlayerModel>.GetCurrentFishID())
+    }
+
+    func CreateDetailUI() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.Detail])
+        detailUI = _hud<CustomUI>
+        detailUI<CustomUI>.IsVisible = true
+        detailUI<CustomUI>.Depth = UILayer.Energy
+
+        detailBtn = GetWidget(EResKeyDetail.DetailBtn)
+
+        detailPanel = GetWidget(EResKeyDetail.DetailPanel)
+        detailPanel<UIWidget>.Active = false
+        detailTxt = GetWidget(EResKeyDetail.DetailTxt)
+        detailIcon = GetWidget(EResKeyDetail.DetailIcon)
+    }
+
+    func GetWidget(key EResKeyDetail) entity<UIWidget>{
+        return GetWidgetFromCustomUI(thisEntity<Player>, detailUI, Res.Detail[key])
+    }
+
+    func DeleteDetailUI() {
+        if(detailUI != nil) {
+            DestroyCustomUI(detailUI)
+            detailUI = nil
+        }
+    }
+
+    func UpdateDetailUI(fishID string) {
+        if(detailUI == nil) {
+            CreateDetailUI()
+        }
+        detailTxt<UIWidgetLabel>.Content = StringUtils.GetFishPassiveKey(fishID)
+        detailIcon<UIWidgetImage>.SpriteName = Res.Sprite[FishClass.FishClassMap[fishID]]
+    }
+
+    func ToggleDetailUI() {
+        detailPanel<UIWidget>.Active = !detailPanel<UIWidget>.Active
+    }
+
+}

@@ -1,0 +1,62 @@
+import "Animation.fcc" as Animation
+import "Playable.fcc" as Playable
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+
+[platform_client]
+graph PlayerVFX {
+    waterVFX entity<Effect>
+    coinVFX entity<Effect>
+    vfxMap Map<PlayerVFXType, entity<Effect>>
+
+    event OnAwake() {
+        vfxMap = Map<PlayerVFXType, entity<Effect>>{}
+        WaitForMillisecond(1000)
+        vfxMap[PlayerVFXType.Water] = CreateVFX(Res.Effect[EResKeyEffect.Water] as VFXType, #FFFFFF, Vector3{2, 2, 2})
+
+        vfxMap[PlayerVFXType.Coin] = CreateVFX(Res.Effect[EResKeyEffect.Coin] as VFXType, #FFBA00, Vector3{3, 3, 3})
+        vfxMap[PlayerVFXType.Coin]<Effect>.VFXTextureType = Res.Texture[EResKeyTexture.Coin]
+        
+        vfxMap[PlayerVFXType.Boom] = CreateVFX(Res.Effect[EResKeyEffect.Boom] as VFXType, #FFBA00, Vector3{3, 3, 3})
+        vfxMap[PlayerVFXType.Poison] = CreateVFX(Res.Effect[EResKeyEffect.Poison] as VFXType, #00BB2F, Vector3{5, 5, 5})
+    }
+
+    event OnPlayEffect(player entity<Player>, effectType int) {
+        SetActive(vfxMap[effectType as PlayerVFXType], true)
+        
+        Reset(vfxMap[effectType as PlayerVFXType])
+        Play(vfxMap[effectType as PlayerVFXType], true)
+        vfxMap[effectType as PlayerVFXType]<Transform>.Position = player<Player>.Position
+
+        WaitForMillisecond(2000)
+        SetActive(vfxMap[effectType as PlayerVFXType], false)
+    }
+
+    event OnPlayVFX(vfxType int, position Vector3) {
+        // if(thisEntity != GetLocalPlayer()) {
+        //     return
+        // }
+
+        WaitForNextFrame()
+        
+        var effectType = vfxType as PlayerVFXType
+        SetActive(vfxMap[effectType], true)
+
+        vfxMap[effectType]<Transform>.Position = position
+        Reset(vfxMap[effectType])
+        Play(vfxMap[effectType], true)
+        LogInfo("Play effect: " + effectType)
+        
+        WaitForMillisecond(2000)
+        SetActive(vfxMap[effectType], false)
+    }
+
+    func CreateVFX(vfxType VFXType, color Color, scale Vector3) entity<Effect> {
+        CreateEffectClient(out var _vfx, vfxType, LoopType.Once, false)
+        var effect = _vfx<Effect>
+        effect<Transform>.Scale = scale
+        effect<Effect>.Color = color
+        return effect
+    }
+}

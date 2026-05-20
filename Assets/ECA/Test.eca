@@ -1,0 +1,93 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "e",
+        "id": "-I%c:;]E[g{_E=dg1YF*",
+        "x": -235,
+        "y": 174,
+        "extraState": {
+          "X": 14,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnPlayerAdd",
+          "OT": null
+        },
+        "fields": {
+          "P1": {
+            "name": "Player",
+            "type": "Player"
+          }
+        }
+      },
+      {
+        "type": "e",
+        "id": "ODByr63y7jNYEx$iotjQ",
+        "x": -235,
+        "y": 135,
+        "extraState": {
+          "X": 972,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnUserQuitOrUserMacthEnd",
+          "OT": null
+        },
+        "fields": {
+          "P1": {
+            "name": "Player",
+            "type": "Player"
+          }
+        }
+      },
+      {
+        "type": "e",
+        "id": "WtODB!tOkl1dCn~,xLy~",
+        "x": -232,
+        "y": 94,
+        "extraState": {
+          "X": 7,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnUserQuit",
+          "OT": null
+        },
+        "fields": {
+          "P1": {
+            "name": "Player",
+            "type": "Player"
+          }
+        }
+      },
+      {
+        "type": "ipe",
+        "id": "7^uPwb2/?k7h9Wv)BSVs",
+        "x": -235,
+        "y": 56,
+        "extraState": 314,
+        "fields": {
+          "I": ""
+        }
+      }
+    ]
+  },
+  "graphData": {
+    "ownerType": "Entity",
+    "componentTypes": "Weapon",
+    "isStatic": false,
+    "platform": 1
+  }
+}
+//"{FE:{"v":"1.15.3997714","c":{"FF":5001},"s":100}

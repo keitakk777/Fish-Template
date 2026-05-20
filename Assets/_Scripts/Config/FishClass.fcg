@@ -1,0 +1,36 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+
+[platform_client]
+static graph FishClass {
+
+    FishClassMap Map<string,EResKeySprite> = Map<string,EResKeySprite>{
+        "F_01" : EResKeySprite.normal,
+        "F_02" : EResKeySprite.speed,
+        "F_03" : EResKeySprite.mana,
+        "F_04" : EResKeySprite.vision,
+        "F_05" : EResKeySprite.cooldown,
+        "F_06" : EResKeySprite.mana,
+        "F_07" : EResKeySprite.shield,
+        "F_08" : EResKeySprite.exp,
+        "F_09" : EResKeySprite.shield,
+        "F_10" : EResKeySprite.exp,
+        "F_11" : EResKeySprite.speed,
+        "F_12" : EResKeySprite.food,
+        "F_13" : EResKeySprite.mana,
+        "F_14" : EResKeySprite.speed,
+        "F_15" : EResKeySprite.food,
+        "F_16" : EResKeySprite.coin,
+        "F_17" : EResKeySprite.speed,
+        "F_18" : EResKeySprite.freeze,
+        "F_19" : EResKeySprite.exp,
+        "F_20" : EResKeySprite.poison,
+        "F_21" : EResKeySprite.coin,
+        "F_22" : EResKeySprite.mana,
+        "F_23" : EResKeySprite.coin,
+        "F_24" : EResKeySprite.coin,
+        "F_25" : EResKeySprite.mana,
+        "F_26" : EResKeySprite.power,
+    }
+
+}

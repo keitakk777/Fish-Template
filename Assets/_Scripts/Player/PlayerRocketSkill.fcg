@@ -1,0 +1,79 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Map.fcc" as Map
+import Res from "EditorGenLib.fcc"
+import "../Components/Rocket.fcg" as Rocket
+import "Playable.fcc" as Playable
+import "Math.fcc" as Math
+import "Workflow.fcc" as Workflow
+
+[platform_client]
+graph PlayerRocketSkill {
+    rocket entity<LevelObject>
+    rocketTween entity<Tween>
+    duration int = 10000
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(phase<Phase>.Index == PhaseEnum.Result) {
+            DestroyRocket()
+        }
+    }
+
+    event OnCreateRocket(owner entity<Player>) {
+        CreateRocket(owner)
+        CreateRocketTween()
+        PlayRocketTween()
+
+        WaitForMillisecond(duration)
+        DestroyRocket()
+    }
+
+    func CreateRocket(owner entity<Player>) {
+        CreateFromPrefab(out var _rocket, Res.Prefab[EResKeyPrefab.WaterRocket])
+        rocket = _rocket<LevelObject>
+
+        GetChildByIndex(rocket, 0)<WaterRocket>.Owner = owner<Player>
+
+        rocket<Transform>.Position = owner<Player>.Position
+        rocket<Transform>.Position = owner<Player>.Position
+
+        var quaternion = LookRotation(owner<Player>.Forward, Vector3{0, 1, 0})
+        rocket<Transform>.Rotation = QuaternionToEulerAngle(quaternion)
+        LogInfo("Rotation : " + rocket<Transform>.Rotation)
+    }
+
+    func CreateRocketTween() {
+        var rocketChild = GetChildByIndex(rocket, 0)
+
+        CreateTween(
+            rocketChild,
+            Transform.LocalPosition,
+            rocketChild<Transform>.LocalPosition,
+            rocketChild<Transform>.LocalPosition + Vector3{0, 0, 200},
+            TweenStyle.Once,
+            CreateCurve({0, 0, 1, 1}),
+            duration,
+            out var _tween,
+            false,
+        )
+        rocketTween = _tween<Tween>
+    }
+    
+    func PlayRocketTween() {
+        Reset(rocketTween)
+        Play(rocketTween, true)
+    }
+
+    func DestroyRocket() {
+        if(rocket != nil) {
+            Destroy(rocket)
+            rocket = nil
+        }
+
+        if(rocketTween != nil) {
+            Pause(rocketTween)
+            Destroy(rocketTween)
+            rocketTween = nil
+        }
+    }
+}

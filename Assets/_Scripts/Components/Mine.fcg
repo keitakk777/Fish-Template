@@ -1,0 +1,20 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "LevelObject.fcc" as LevelObject
+import "Physics.fcc" as Physics
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+
+[platform_client]
+graph Mine {
+
+    event OnPlayerEnter(player entity<Player>) {
+        if(player == thisEntity<NavalMine>.Owner<Player>) {
+            return
+        }
+
+        DispatchEventToEntity(OnMineDestroyed, thisEntity<NavalMine>.Owner<Player>, PlatformType.Server, List<object>{thisEntity<NavalMine>.Owner<Player>, player, thisEntity<LevelObject>})
+        GetLocalPlayer()<PlayerSFX>.PlaySFX(PlayerSFXType.MineExplosion)
+        player<PlayerSFX>.PlaySFX(PlayerSFXType.MineExplosion)
+    }
+
+}

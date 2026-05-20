@@ -1,0 +1,99 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Database.fcc" as Database
+import "./PlayerRankingData.fcg" as PlayerRankingData
+
+[platform_server]
+graph PlayerScoreData {
+    SheetName string = "Score"
+    KillKey string = "Elimination"
+    ScoreKey string = "Score"
+    MapCode string = ""
+
+    playerKill int = 0
+    playerScore int = 0
+
+    event OnAwake() {
+        ReadKillData()
+        ReadScoreData()
+
+        WaitForNextFrame()
+
+        thisEntity<PlayerRankingData>.ReadKillRankingData()
+        thisEntity<PlayerRankingData>.ReadScoreRankingData()
+    }
+
+    event OnSyncScoreData(killData int, scoreData int) {
+        playerKill = killData
+        playerScore = scoreData
+        WriteData()
+        thisEntity<PlayerRankingData>.WriteData()
+    }
+
+    async func ReadKillData() {
+        var result int = 0
+        var count int = 0
+
+        while(result == 0 && count < 10) {
+            ReadFromDataStore(SheetName, thisEntity<Player>.UserUID, KillKey, out var _result, MapCode, out var _statusCode)
+            result = _result as int
+            count++
+        }
+
+        if(result == 0) {
+            playerKill = 0
+        } else {
+            playerKill = result
+        }
+
+        DispatchEventToEntity(OnReadKillData, thisEntity<Player>, PlatformType.Client, List<object>{playerKill})
+    }
+
+    async func ReadScoreData() {
+        var result int = 0
+        var count int = 0
+
+        while(result == 0 && count < 10) {
+            ReadFromDataStore(SheetName, thisEntity<Player>.UserUID, ScoreKey, out var _result, MapCode, out var _statusCode)
+            result = _result as int
+            count++
+        }
+    
+        if(result == 0) {
+            playerScore = 0
+        } else {
+            playerScore = result
+        }
+
+        DispatchEventToEntity(OnReadScoreData, thisEntity<Player>, PlatformType.Client, List<object>{playerScore})
+    }
+
+    func WriteData() {
+        var result int = playerKill
+        var errorCode = StatusCode.DataStorageTimeout
+        var count int = 0
+
+        while(errorCode == StatusCode.DataStorageTimeout && count < 10) {
+            WriteToDataStore(SheetName, thisEntity<Player>.UserUID, KillKey, result, MapCode, out var _errorCode)
+            errorCode = _errorCode
+            count++
+        }
+
+        var scoreResult int = playerScore
+        errorCode = StatusCode.DataStorageTimeout
+        count = 0
+        while(errorCode == StatusCode.DataStorageTimeout && count < 10) {
+            WriteToDataStore(SheetName, thisEntity<Player>.UserUID, ScoreKey, scoreResult, MapCode, out var _errorCode)
+            errorCode = _errorCode
+            count++
+        }
+    }
+
+    func GetPlayerKill() int {
+        return playerKill
+    }
+
+    func GetPlayerScore() int {
+        return playerScore
+    }
+}

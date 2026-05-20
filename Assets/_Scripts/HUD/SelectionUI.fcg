@@ -1,0 +1,245 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as Hud
+import "../HUD/PlayerSelectionUI.fcg" as PlayerSelectionUI
+import "Math.fcc" as Math
+import "../Player/PlayerModel.fcg" as PlayerModel
+import "../Components/FishItem.fcg" as FishItem
+import "../Player/PlayerSFX.fcg" as PlayerSFX
+import "../Player/PlayerWallet.fcg" as PlayerWallet
+import "../Config/FishPriceConfig.fcg" as FishPriceConfig
+import "../Player/PlayerInventory.fcg" as PlayerInventory
+import "./DefaultUI.fcg" as DefaultUI
+import "../Components/EffectItem.fcg" as EffectItem
+import "../Player/PlayerDashEffect.fcg" as PlayerDashEffect
+import "../Config/EffectPriceConfig.fcg" as EffectPriceConfig
+
+[platform_client]
+graph SelectionUI {
+    currentFishItem entity<FishItemWidget>
+    currentEffectItem entity<EffectItemWidget>
+
+    event OnButtonClicked(player entity<Player>, button entity<UIWidgetButton>) {
+        if(button<UIWidgetButton>.IsFishButton && button<FishItemWidget>.FishID == "F_00") {
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+            return
+        }
+
+        if(button == player<PlayerSelectionUI>.GetWidget(EResKeyFishSelection.ReadyBtn)) {
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.ButtonClick)
+            DispatchEventToEntity(OnChangeFishModel, player<Player>, PlatformType.Server, List<object>{player<PlayerModel>.GetCurrentFishID()})
+            player<PlayerSelectionUI>.ToggleSelectionUI()
+            return
+        }
+
+        if(button == player<PlayerSelectionUI>.GetWidget(EResKeyFishSelection.NextBtn)) {
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.ButtonClick)
+            player<PlayerSelectionUI>.LoadNextFishPage()
+            return
+        }
+        
+        if(button == player<PlayerSelectionUI>.GetWidget(EResKeyFishSelection.PrevBtn)) {
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.ButtonClick)
+            player<PlayerSelectionUI>.LoadPreviousFishPage()
+            return
+        }
+
+        if(button<UIWidgetButton>.IsTabButton) {
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.ButtonClick)
+            player<PlayerSelectionUI>.ChangeTab(button<TabButtonWidget>.Tab)
+
+            if(button<TabButtonWidget>.Tab == TabType.Fish) {
+                player<PlayerSelectionUI>.SetNotUnlockedText(LocString{"TXT_FISH_NOT_UNLOCKED", {} })
+                if(currentFishItem == nil) {
+                    currentFishItem = player<PlayerSelectionUI>.GetFirstFishItem()
+                }
+                player<PlayerSelectionUI>.ToggleNotUnlockedText(!currentFishItem<FishItemWidget>.IsUnlocked)
+
+            } else if (button<TabButtonWidget>.Tab == TabType.Effect) {
+                player<PlayerSelectionUI>.SetNotUnlockedText(LocString{"TXT_EFFECT_NOT_UNLOCKED", {} })
+                if(currentEffectItem == nil) {
+                    currentEffectItem = player<PlayerSelectionUI>.GetFirstEffectItem()
+                }
+                player<PlayerSelectionUI>.ToggleNotUnlockedText(!currentEffectItem<EffectItemWidget>.IsUnlocked)
+            }
+
+            return
+        }
+
+        // Effect button
+        if(button<UIWidgetButton>.IsEffectButton) {
+            OnClickEffectButton(player, button)
+            return
+        }
+
+        // Fish button
+        if(button<UIWidgetButton>.IsFishButton) {
+            OnClickFishButton(player, button)
+            return
+        }
+
+        // Buy button
+        if(button<UIWidgetButton>.IsBuyButton) {
+            if(player<PlayerSelectionUI>.GetCurrentTab() == TabType.Effect) {
+                OnBuyEffect(player, button)
+                return
+                
+            } else if (player<PlayerSelectionUI>.GetCurrentTab() == TabType.Fish) {
+                OnBuyFish(player, button)
+                return
+            }
+        }
+    }
+
+    func OnClickFishButton(player entity<Player>, button entity<UIWidgetButton>) {
+        player<PlayerSFX>.PlaySFX(PlayerSFXType.ButtonClick)
+
+        // Get fish item from children button
+        var fishItem entity<FishItemWidget> = button<FishItemWidget>
+        var fishID string = fishItem<FishItemWidget>.FishID
+
+        if(fishItem<FishItemWidget>.IsUnlocked) {
+            // Change outline
+            if(currentFishItem != nil) {
+                currentFishItem<FishItem>.ChangeNormalOutline()
+
+            } else {
+                currentFishItem = player<PlayerSelectionUI>.GetFirstFishItem()
+                currentFishItem<FishItem>.ChangeNormalOutline()
+            }
+
+            currentFishItem = fishItem
+            currentFishItem<FishItem>.ChangeSelectedOutline()
+
+            // Change current fish ID
+            player<PlayerModel>.SetCurrentFishID(fishID)   
+        }
+
+        // Change passive display
+        player<PlayerSelectionUI>.UpdateFishContainer(fishID)
+        player<PlayerSelectionUI>.UpdatePassiveText(fishID)
+
+        // Toggle not unlocked text
+        player<PlayerSelectionUI>.ToggleNotUnlockedText(!fishItem<FishItemWidget>.IsUnlocked)
+    }
+
+    func OnClickEffectButton(player entity<Player>, button entity<UIWidgetButton>) {
+        player<PlayerSFX>.PlaySFX(PlayerSFXType.ButtonClick)
+
+        // Get effect item from children button
+        var effectItem entity<EffectItemWidget> = button<EffectItemWidget>
+        var effectID string = effectItem<EffectItemWidget>.EffectID
+
+        if(effectItem<EffectItemWidget>.IsUnlocked) {
+            // Change outline
+            if(currentEffectItem != nil) {
+                currentEffectItem<EffectItem>.ChangeNormalOutline()
+
+            } else {
+                currentEffectItem = player<PlayerSelectionUI>.GetFirstEffectItem()
+                currentEffectItem<EffectItem>.ChangeNormalOutline()
+            }
+
+            currentEffectItem = effectItem
+            currentEffectItem<EffectItem>.ChangeSelectedOutline()
+
+            // Change current effect ID
+            player<PlayerDashEffect>.SetCurrentEffectID(effectID)
+        }
+
+        // Change effect display
+        player<PlayerSelectionUI>.UpdateEffectContainer(effectID)
+
+        // Toggle not unlocked text
+        player<PlayerSelectionUI>.ToggleNotUnlockedText(!effectItem<EffectItemWidget>.IsUnlocked)
+    }
+
+    func OnBuyEffect(player entity<Player>, button entity<UIWidgetButton>) {
+        var effectItemButton = GetParent(button)<EffectItemWidget>
+        if(effectItemButton<EffectItemWidget>.IsUnlocked) {
+            return
+        }
+
+        var playerCoin int = player<PlayerWallet>.GetCoin()
+        var effectPrice int = EffectPriceConfig.EffectPrice[effectItemButton<EffectItemWidget>.EffectID]
+
+        if(playerCoin >= effectPrice) {
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.Unlocked)
+            player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_UNLOCK_SUCCESS", {} })
+
+            // Enough coin to unlock this fish
+            player<PlayerWallet>.SubtractCoin(effectPrice)
+            player<PlayerInventory>.AddEffect(effectItemButton<EffectItemWidget>.EffectID)
+            DispatchEventToEntity(OnSyncWalletData, player, PlatformType.Server, List<object>{player<PlayerWallet>.GetCoin()})
+            
+            effectItemButton<EffectItem>.CheckUnlockState()
+
+            // Change outline
+            if(currentEffectItem != nil) {
+                currentEffectItem<EffectItem>.ChangeNormalOutline()
+
+            } else {
+                currentEffectItem = player<PlayerSelectionUI>.GetFirstEffectItem()
+                currentEffectItem<EffectItem>.ChangeNormalOutline()
+            }
+
+            currentEffectItem = effectItemButton
+            currentEffectItem<EffectItem>.ChangeSelectedOutline()
+
+            // Change current effect ID
+            player<PlayerDashEffect>.SetCurrentEffectID(effectItemButton<EffectItemWidget>.EffectID)
+
+            // change effect display
+            player<PlayerSelectionUI>.UpdateEffectContainer(effectItemButton<EffectItemWidget>.EffectID)
+
+        } else {
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+            player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_UNLOCK_FAILED", {} })
+        }
+    }
+
+    func OnBuyFish(player entity<Player>, button entity<UIWidgetButton>) {
+        var fishItemButton = GetParent(button)<FishItemWidget>
+        if(fishItemButton<FishItemWidget>.IsUnlocked) {
+            return
+        }
+
+        var playerCoin int = player<PlayerWallet>.GetCoin()
+        var fishPrice int = FishPriceConfig.FishPrice[fishItemButton<FishItemWidget>.FishID]
+
+        if(playerCoin >= fishPrice) {
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.Unlocked)
+            player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_UNLOCK_SUCCESS", {} })
+
+            // Enough coin to unlock this fish
+            player<PlayerWallet>.SubtractCoin(fishPrice)
+            player<PlayerInventory>.AddFish(fishItemButton<FishItemWidget>.FishID)
+            DispatchEventToEntity(OnSyncWalletData, player, PlatformType.Server, List<object>{player<PlayerWallet>.GetCoin()})
+
+            fishItemButton<FishItem>.CheckUnlockState()
+
+            // Change outline
+            if(currentFishItem != nil) {
+                currentFishItem<FishItem>.ChangeNormalOutline()
+
+            } else {
+                currentFishItem = player<PlayerSelectionUI>.GetFirstFishItem()
+                currentFishItem<FishItem>.ChangeNormalOutline()
+            }
+
+            currentFishItem = fishItemButton
+            currentFishItem<FishItem>.ChangeSelectedOutline()
+
+            // Change current fish ID
+            player<PlayerModel>.SetCurrentFishID(fishItemButton<FishItemWidget>.FishID)
+
+            // change passive display
+            player<PlayerSelectionUI>.UpdateFishContainer(fishItemButton<FishItemWidget>.FishID)
+            player<PlayerSelectionUI>.UpdatePassiveText(fishItemButton<FishItemWidget>.FishID)
+
+        } else {
+            player<PlayerSFX>.PlaySFX(PlayerSFXType.DisableButton)
+            player<DefaultUI>.CreateTweenTipUI(LocString{"TXT_UNLOCK_FAILED", {} })
+        }
+    }
+} 

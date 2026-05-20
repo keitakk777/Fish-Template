@@ -1,0 +1,23 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+
+[platform_client]
+graph PlayerStreak {
+    streak int = 0
+
+    event OnBeDead() {
+        ResetStreak()
+    }
+
+    func GetStreak() int {
+        return streak
+    }
+
+    func AddStreak() {
+        streak += 1
+    }
+
+    func ResetStreak() {
+        streak = 0
+    }
+}

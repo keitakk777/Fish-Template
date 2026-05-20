@@ -1,0 +1,17 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+
+[platform_client]
+static graph DailyRewardConfig {
+
+    DailyReward Map<int, int> = Map<int, int>{
+        1 : 50,
+        2 : 75,
+        3 : 100,
+        4 : 125,
+        5 : 150,
+        6 : 200,
+        7 : 300,
+    }
+
+}

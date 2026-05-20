@@ -1,0 +1,32 @@
+{
+  "_tag": {
+    "type": "UGCPlayerEntity"
+  },
+  "_entityId": "jzeltymm",
+  "children": [],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "gender": 0,
+  "avatarRef": {
+    "fileId": "uruz6htzcy-m98dqmo6-3svxcmqm9t6",
+    "filePath": "Assets\\Art\\3D\\fishbones-rigged\\source\\fishbones_rigged.fbx",
+    "_tag": {
+      "type": "GFileRefer"
+    },
+    "fileType": "fbx"
+  },
+  "disableOtherAnimation": false,
+  "scale": 1.5,
+  "_preAnimClip": null,
+  "playerActionMap": {}
+}
+//"{FE:{"v":"1.14.3883376","c":{"FF":5001},"s":100}

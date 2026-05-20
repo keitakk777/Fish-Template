@@ -1,0 +1,322 @@
+{
+  "_tag": {
+    "type": "Prefab"
+  },
+  "_entityId": "sJEmuYUy",
+  "children": [
+    {
+      "_tag": {
+        "type": "UGCSceneEntity",
+        "resourceId": ""
+      },
+      "_entityId": "s7RUHSse",
+      "children": [],
+      "activeValue": {
+        "selfValue": true,
+        "valueTag": "activeValue"
+      },
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
+      "editorLockValue": false,
+      "editorVisibleValue": true,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "BTPath": [
+        null
+      ],
+      "visible": true,
+      "VisibilityLayer": 0,
+      "modelOptimization": 0,
+      "streamingLayer": "",
+      "attributes": [
+        2,
+        4
+      ],
+      "isTrigger": false,
+      "collidable": false,
+      "physicalLayer": 0,
+      "physicalMaterial": null,
+      "aoiSetting": 0,
+      "initialTypes": {},
+      "componentList": [
+        "AvatarAble",
+        "Collider",
+        "ColliderShape",
+        "AnimationControllerAble"
+      ],
+      "_filters": [],
+      "entityTagData": {
+        "tagPointers": []
+      },
+      "materials": [
+        null
+      ],
+      "colliders": [],
+      "IsNPC": false,
+      "Rigidbody": {
+        "Type": 3,
+        "Mass": 1,
+        "CenterOfMass": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "UseGravity": true,
+        "Drag": 0.05,
+        "AngularDrag": 0.05,
+        "FreezePosX": false,
+        "FreezePosY": false,
+        "FreezePosZ": false,
+        "FreezeRotX": false,
+        "FreezeRotY": false,
+        "FreezeRotZ": false
+      },
+      "isCreateAsEmpty": false,
+      "ecaScripts": [],
+      "ecaProps": {
+        "CustomLevelObject": {},
+        "LevelObject": {
+          "PROP_17285935": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "PROP_69172813": null,
+          "PROP_16669971": false,
+          "PROP_31633675": false,
+          "PROP_21860195": false,
+          "PROP_94229847": {
+            "type": "CustomEnum52864735",
+            "value": "E89369717"
+          }
+        },
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {},
+        "AvatarAble": {},
+        "MeshRender": {},
+        "CustomComponent63310057": {
+          "PROP_11732965": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "PROP_74279055": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "PROP_90382613": 0.75,
+          "PROP_63181978": 10,
+          "PROP_34471374": 20,
+          "PROP_31860490": -1,
+          "PROP_74357430": {
+            "type": "CustomEnum66122376",
+            "value": "E34274624"
+          }
+        },
+        "Rigidbody": {},
+        "Collider": {},
+        "ColliderShape": {},
+        "AnimationControllerAble": {
+          "acRef": {
+            "fileId": "sdgb45huy6-m8ighhx9-08uw2r0kglnb",
+            "filePath": "Assets\\Animations\\Fish Discus\\fish_discus_orange_blue.ac",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ac"
+          }
+        },
+        "CustomComponent38698421": {
+          "PROP_78694479": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "PROP_49592742": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "PROP_25842656": 0,
+          "PROP_57676638": true
+        }
+      },
+      "propsData": {},
+      "entityVersion": 3,
+      "_entityName": "fish-discus-blue-orange",
+      "skeleton": {
+        "fileId": "9nx8v6ifdkn-m85tguek-hn8m79tras-fish-discus-blue-orange.sk",
+        "filePath": "Assets\\Art\\3D\\Fish Package\\Source\\im_fbx\\discus\\fish-discus-blue-orange.fbx\\fish-discus-blue-orange.sk",
+        "_tag": {
+          "type": "GFileRefer"
+        },
+        "fileType": "sk"
+      },
+      "boneEntity": {
+        "_tag": {
+          "type": "BoneContentEntity"
+        },
+        "_entityId": "DI2a6pRV",
+        "children": [
+          {
+            "_tag": {
+              "type": "BoneMeshGroupEntity"
+            },
+            "_entityId": "nNAG0zy6",
+            "children": [
+              {
+                "_tag": {
+                  "type": "BoneMeshEntity"
+                },
+                "_entityId": "g26ocud8",
+                "children": [],
+                "activeValue": {
+                  "selfValue": true,
+                  "valueTag": "activeValue"
+                },
+                "unlockedValue": {
+                  "selfValue": true,
+                  "valueTag": "unlockedValue"
+                },
+                "editorLockValue": false,
+                "editorVisibleValue": true,
+                "_mesh": {
+                  "fileId": "9nx8v6ifdkn-m85tguek-hn8m79tras-discus-blue-orange.~@FFSKIN",
+                  "filePath": "Assets\\Art\\3D\\Fish Package\\Source\\im_fbx\\discus\\fish-discus-blue-orange.fbx\\discus-blue-orange.mesh",
+                  "_tag": {
+                    "type": "GFileRefer"
+                  },
+                  "fileType": "mesh"
+                },
+                "_cloth": null,
+                "partType": 0,
+                "causeAnimationTypeChange": false,
+                "outwardType": 0,
+                "materials": [
+                  {
+                    "fileId": "6qlufssah8-m85q518w-6sabti6y1gf",
+                    "filePath": "Assets\\Art\\3D\\Fish Package\\Texture\\FishMat.mat",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "material"
+                  }
+                ],
+                "avatarPartInfo": {
+                  "bone": "discus-blue-orange.001",
+                  "bindType": 0
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "_entityName": "discus-blue-orange.mesh",
+                "prefabVariant": null
+              }
+            ],
+            "activeValue": {
+              "selfValue": true,
+              "valueTag": "activeValue"
+            },
+            "unlockedValue": null,
+            "editorLockValue": false,
+            "editorVisibleValue": true,
+            "groupId": "",
+            "enable": true,
+            "_entityName": "Appearance Group",
+            "prefabVariant": null
+          }
+        ],
+        "activeValue": {
+          "selfValue": true,
+          "valueTag": "activeValue"
+        },
+        "unlockedValue": {
+          "selfValue": true,
+          "valueTag": "unlockedValue"
+        },
+        "editorLockValue": false,
+        "editorVisibleValue": true,
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "BTPath": [
+          null
+        ],
+        "visible": true,
+        "VisibilityLayer": 0,
+        "modelOptimization": 0,
+        "streamingLayer": "",
+        "attributes": [
+          2,
+          4
+        ],
+        "isTrigger": false,
+        "collidable": true,
+        "physicalLayer": 0,
+        "physicalMaterial": null,
+        "aoiSetting": 0,
+        "initialTypes": {},
+        "componentList": [],
+        "_filters": [],
+        "_entityName": "fish-discus-blue-orange",
+        "prefabVariant": null
+      },
+      "prefabVariant": null
+    }
+  ],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "discriminator": "ISceneLike",
+  "_entityName": "fish-discus-blue-orange"
+}
+//"{FE:{"v":"1.14.3883376","c":{"FF":5001},"s":100}

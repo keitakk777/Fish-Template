@@ -1,0 +1,95 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Playable.fcc" as Playable
+import "Workflow.fcc" as Workflow
+import "./PlayerModelData.fcg" as PlayerModelData
+import "./PlayerSnowSkill.fcg" as PlayerSnowSkill
+import "./PlayerPoisonSkill.fcg" as PlayerPoisonSkill
+
+[platform_server]
+graph PlayerSpeedData {
+    speedTween entity<Tween>
+    curve BezierCurve
+
+    baseRunSpeed float = 1.5
+    baseDashSpeed float = 10.0
+
+    isSpeedDown bool = false
+    duration int = 5
+
+    event OnAwake() {
+        thisEntity<Player>.RunSpeedScale = 1.5
+        curve = CreateCurve({0, 0, 0.58, 1})
+    }
+
+    event OnPlayerSpeedDown() {
+        duration = 5
+        if(isSpeedDown) {
+            return
+        }
+
+        isSpeedDown = true
+        
+        thisEntity<Player>.RunSpeedScale = 0.75
+        LogInfo("Current speed: " + thisEntity<Player>.RunSpeedScale)
+
+        while(isSpeedDown && duration > 0) {
+            duration -= 1
+            WaitForMillisecond(1000)
+        }
+
+        isSpeedDown = false
+        thisEntity<Player>.RunSpeedScale = baseRunSpeed
+        LogInfo("After speed: " + thisEntity<Player>.RunSpeedScale)
+    }
+
+    event OnPlayerSpeedUp() {
+        PlaySpeedTween()
+
+        if(thisEntity<PlayerModelData>.fishIDData == globalEntity<Global>.SnowFish) {
+            // Create snow
+            thisEntity<PlayerSnowSkill>.OnCreateSnow(thisEntity<Player>)
+
+        } else if (thisEntity<PlayerModelData>.fishIDData == globalEntity<Global>.PoisonFish) {
+            // Create posion
+            thisEntity<PlayerPoisonSkill>.OnCreatePoison(thisEntity<Player>)
+        }
+    }
+
+    event OnInitPlayerSpeed(runSpeed float, dashSpeed float) {
+        baseRunSpeed = runSpeed
+        baseDashSpeed = dashSpeed
+
+        LogInfo("Init player speed: " + runSpeed + " " + dashSpeed)
+        thisEntity<Player>.RunSpeedScale = baseRunSpeed
+    }
+    
+    event OnBoostBaseSpeed(speedData float) {
+        baseRunSpeed = speedData
+        thisEntity<Player>.RunSpeedScale = baseRunSpeed
+        LogInfo("[Server] Boost base speed: " + speedData)
+    }
+
+    func CreateSpeedTween() {
+        CreateTween(
+            thisEntity<Player>,
+            Player.RunSpeedScale,
+            baseDashSpeed,
+            baseRunSpeed,
+            TweenStyle.Once,
+            curve,
+            2000,
+            out var _tween,
+            false,
+        )
+        speedTween = _tween<Tween>
+    }
+
+    func PlaySpeedTween() {
+        if(speedTween == nil) {
+            CreateSpeedTween()
+        }
+
+        Play(speedTween, true)
+    }
+}

@@ -1,0 +1,298 @@
+import "Hud.fcc" as Hud
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "../Utils/TweenCurve.fcg" as TweenCurve
+import "Workflow.fcc" as Workflow
+import "Playable.fcc" as Playable
+import "../Player/PlayerModel.fcg" as PlayerModel
+import "../Player/PlayerScore.fcg" as PlayerScore
+
+[platform_client]
+graph PlayerSpecialSkillUI {
+    specialSkillUI entity<CustomUI>
+    passive entity<UIWidget>
+    passiveIcon entity<UIWidget>
+    passiveFill entity<UIWidget>
+    passiveFillTween entity<Tween>
+    passiveDuration int = 5000
+
+    // Mine skill
+    mineSkill entity<UIWidget>
+    mineBtn entity<UIWidget>
+    mineCD entity<UIWidget>
+    mineBlock entity<UIWidget>
+    isMineCooldown bool = false
+    mineDuration int = 5000
+    mineFillTween entity<Tween>
+
+    // Rocket skill
+    rocketSkill entity<UIWidget>
+    rocketBtn entity<UIWidget>
+    rocketCD entity<UIWidget>
+    rocketBlock entity<UIWidget>
+    isRocketCooldown bool = false
+    rocketDuration int = 10000
+    rocketFillTween entity<Tween>
+
+    blockDuration int = 5
+    isBlock bool = false
+
+    event OnBeDead() {
+        ToggleSpecialSkillUI(false)
+    }
+
+    event OnBeRevived() {
+        if(globalEntity<Global>.CurrentPhaseIndex == PhaseEnum.Result) {
+            return
+        }
+
+        ToggleSpecialSkillUI(true)
+        isMineCooldown = false
+        isRocketCooldown = false
+    }
+
+    event OnPhaseStart(phase entity<Phase>) {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        if(phase<Phase>.Index == PhaseEnum.Result) {
+            DeleteSpecialSkillUI()
+        }
+    }
+
+    event OnSetPlayerConfig() {
+        if(thisEntity != GetLocalPlayer()) {
+            return
+        }
+
+        WaitForNextFrame()
+        ShowActiveWidget()
+
+        if(thisEntity<PlayerModel>.GetCurrentFishID() == globalEntity<Global>.KillSpeedFish) {
+            passiveDuration = 5000
+
+        } else if (thisEntity<PlayerModel>.GetCurrentFishID() == globalEntity<Global>.PowerFish) {
+            passiveDuration = 3000
+        }
+    }
+
+    event OnBlockDash() {
+        blockDuration = 5
+        if(isBlock) {
+            return
+        }
+        isBlock = true
+        mineBlock<UIWidget>.Active = true
+        rocketBlock<UIWidget>.Active = true
+
+        while(isBlock && blockDuration > 0) {
+            WaitForMillisecond(1000)
+            blockDuration -= 1
+        }
+
+        isBlock = false
+        mineBlock<UIWidget>.Active = false
+        rocketBlock<UIWidget>.Active = false
+    }
+
+    event OnMineSkillCD() {
+        if(isMineCooldown) {
+            return
+        }
+
+        isMineCooldown = true
+        mineDuration = 5000
+        PlayMineFillTween()
+
+        while(isMineCooldown && mineDuration > 0) {
+            WaitForMillisecond(1000)
+            mineDuration -= 1000
+        }
+
+        PauseMineFillTween()
+        isMineCooldown = false
+    }
+
+    event OnRocketSkillCD() {
+        if(isRocketCooldown) {
+            return
+        }
+
+        isRocketCooldown = true
+        rocketDuration = 10000
+
+        PlayRocketFillTween()
+
+        while(isRocketCooldown && rocketDuration > 0) {
+            WaitForMillisecond(1000)
+            rocketDuration -= 1000
+        }
+
+        PauseRocketFillTween()
+        isRocketCooldown = false
+    }
+
+    func CreateSpecialSkillUI() {
+        CreateCustomUIClient(out var _hud, Res.UI[EResKeyUI.SpecialSkill])
+        specialSkillUI = _hud<CustomUI>
+        specialSkillUI<CustomUI>.IsVisible = true
+        specialSkillUI<CustomUI>.Depth = UILayer.Energy
+
+        // Passive skill
+        passive = GetWidget(EResKeySpecialSkill.Passive)
+        passive<UIWidget>.Active = false
+
+        passiveIcon = GetWidget(EResKeySpecialSkill.PassiveIcon)
+        passiveFill = GetWidget(EResKeySpecialSkill.PassiveFill)
+        passiveFill<UIWidgetImage>.FillAmount = 1.0
+        CreatePassiveFillTween()
+
+        // Mine skill
+        mineSkill = GetWidget(EResKeySpecialSkill.MineSkill)
+        mineBtn = GetWidget(EResKeySpecialSkill.MineBtn)
+        mineCD = GetWidget(EResKeySpecialSkill.MineCD)
+        mineCD<UIWidgetImage>.FillAmount = 0.0
+
+        mineBlock = GetWidget(EResKeySpecialSkill.MineBlock)
+
+        // Rocket skill
+        rocketSkill = GetWidget(EResKeySpecialSkill.RocketSkill)
+        rocketBtn = GetWidget(EResKeySpecialSkill.RocketBtn)
+        rocketCD = GetWidget(EResKeySpecialSkill.RocketCD)
+        rocketCD<UIWidgetImage>.FillAmount = 0.0
+
+        rocketBlock = GetWidget(EResKeySpecialSkill.RocketBlock)
+        CreateActiveFillTweens()
+    }
+
+    func DeleteSpecialSkillUI() {
+        if(specialSkillUI != nil) {
+            DestroyCustomUI(specialSkillUI)
+            specialSkillUI = nil
+        }
+    }
+
+    func GetWidget(key EResKeySpecialSkill) entity<UIWidget>{
+        return GetWidgetFromCustomUI(thisEntity<Player>, specialSkillUI, Res.SpecialSkill[key])
+    }
+
+    func ShowPassiveWidget(){
+        if(specialSkillUI == nil) {
+            CreateSpecialSkillUI()
+        }
+
+        passive<UIWidget>.Active = true
+        passiveFill<UIWidget>.Active = true
+    }
+
+    func CreatePassiveFillTween() {
+        CreateTween(
+            passiveFill<UIWidget>,
+            UIWidgetImage.FillAmount,
+            1.0,
+            0.0,
+            TweenStyle.Once,
+            TweenCurve.LinearCurve,
+            passiveDuration,
+            out var _tween,
+            false,
+        )
+        passiveFillTween = _tween<Tween>
+    }
+
+    func PlayPassiveFillTween() {
+        ShowPassiveWidget()
+        passiveFill<UIWidgetImage>.FillAmount = 1.0
+        Reset(passiveFillTween)
+        Play(passiveFillTween, true)
+    }
+
+    func HidePassiveWidget() {
+        passive<UIWidget>.Active = false
+        passiveFill<UIWidget>.Active = false
+    }
+
+    func CreateActiveFillTweens() {
+        CreateTween(
+            mineCD<UIWidget>,
+            UIWidgetImage.FillAmount,
+            1.0,
+            0.0,
+            TweenStyle.Once,
+            TweenCurve.LinearCurve,
+            mineDuration,
+            out var _tween,
+            false,
+        )
+        mineFillTween = _tween<Tween>
+
+        CreateTween(
+            rocketCD<UIWidget>,
+            UIWidgetImage.FillAmount,
+            1.0,
+            0.0,
+            TweenStyle.Once,
+            TweenCurve.LinearCurve,
+            rocketDuration,
+            out var _rocketTween,
+            false,
+        )
+        rocketFillTween = _rocketTween<Tween>
+    }
+
+    func ShowActiveWidget(){
+        if(specialSkillUI == nil) {
+            CreateSpecialSkillUI()
+        }
+
+        mineCD<UIWidget>.Active = true
+        rocketCD<UIWidget>.Active = true
+    }
+
+    func PlayMineFillTween() {
+        mineCD<UIWidget>.Active = true
+        mineCD<UIWidgetImage>.FillAmount = 1.0
+        Reset(mineFillTween)
+        Play(mineFillTween, true)
+    }
+    
+    
+    func PlayRocketFillTween() {
+        rocketCD<UIWidget>.Active = true
+        rocketCD<UIWidgetImage>.FillAmount = 1.0
+        Reset(rocketFillTween)
+        Play(rocketFillTween, true)
+    }
+
+    func PauseMineFillTween() {
+        mineCD<UIWidget>.Active = false
+        Pause(mineFillTween)
+    }
+
+    func PauseRocketFillTween() {
+        rocketCD<UIWidget>.Active = false
+        Pause(rocketFillTween)
+    }
+
+    func ToggleSpecialSkillUI(isShow bool) {
+        specialSkillUI<CustomUI>.IsVisible = isShow
+
+        mineBlock<UIWidget>.Active = false
+        rocketBlock<UIWidget>.Active = false
+        isBlock = false
+    }
+
+    func GetIsBlock() bool {
+        return isBlock
+    }
+
+    func GetIsMineCooldown() bool {
+        return isMineCooldown
+    }
+
+    func GetIsRocketCooldown() bool {
+        return isRocketCooldown
+    }
+}
